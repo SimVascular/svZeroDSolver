@@ -27,9 +27,11 @@ synthetic parameters and Fourier coefficients.
   functions accept optional `pi` (default full-precision pi) to reproduce a
   source's literal constant. When transferring Fortran parameters, respect the
   compiler's default-real rounding of literals lacking a `D` exponent.
-- `LinearElastanceChamber` is reused for the ventricle with `Emax=a`,
-  `Epass=Eoffset`, `Vrest=Vsv0`, and `genbc_fourier` activation. `Emax` is the
-  waveform multiplier, not necessarily the resulting peak elastance.
+- `GenBCVentricle`: `P=E(t)*(Vc-Vrest)`, with `Emax=a`, `Epass=Eoffset`,
+  `Vrest=Vsv0`, and `genbc_fourier` activation. `Emax` is the waveform
+  multiplier, not necessarily the resulting peak elastance. It enforces its
+  algebraic pressure law at the accepted timestep endpoint inside the solve.
+  See the boundary treatment below.
 - `GenBCAorticValve`: for `Pin>Pout`, returns the positive root of
   `Rmyo*Q+Kao*Q^2=Pin-Pout`; otherwise `Q=0`. The stable formula
   `2*deltaP/(Rmyo+sqrt(Rmyo^2+4*Kao*deltaP))` supports either coefficient being
@@ -39,7 +41,9 @@ synthetic parameters and Fourier coefficients.
   to obtain `Qao` and the aortic valve's `Rmyo`, without duplicating that parameter.
 
 Required topology for the current AV implementation is
-`atrium -> GenBCAVValve -> LinearElastanceChamber -> GenBCAorticValve -> aorta`.
+`atrium -> GenBCAVValve -> GenBCVentricle -> GenBCAorticValve -> aorta`.
+The older `LinearElastanceChamber` topology remains supported for compatibility;
+its original intermediate-stage behavior is unchanged.
 The ventricle and valves must have one inlet and one outlet with direct
 connections. Unsupported wiring raises an error instead of silently omitting the
 closure-pressure correction. Other vascular wiring remains configurable.
@@ -59,6 +63,44 @@ It is 240 mL from the provided initial state. Each CRL capacitor stores volume
 at its inlet pressure. Chamber intercepts enter the pressure law; changing an
 intercept does not justify silently changing conserved storage. This expression
 must be re-derived for another topology and is not measured total blood volume.
+
+## Ventricular pressure at a heartbeat boundary
+
+The source Fourier waveform need not have the same value just before a cycle
+ends and just after phase resets to zero. `GenBCVentricle` preserves that jump;
+it does not smooth, normalize, or alter the supplied coefficients or parameters.
+
+For generalized-alpha with `rho_infty=0.5`, `alpha_f=2/3`. Applying an algebraic
+PV equation only at the intermediate stage permits the exported endpoint
+pressure to violate the endpoint PV relation and oscillate after a jump.
+`GenBCVentricle` instead evaluates elastance at the step endpoint and assembles
+`alpha_f` times the endpoint PV equation in the solver's stage coordinates:
+
+```
+P_af - E_end*V_af
+  + (1-alpha_f)*(E_end*V_old-P_old)
+  + alpha_f*E_end*Vrest = 0
+```
+
+The pressure-equality row similarly constrains endpoint inlet/outlet pressure.
+The volume-continuity row retains the normal generalized-alpha time levels;
+there is no pressure overwrite, volume redistribution, or post-solve correction.
+The analytic Jacobian follows directly from the assembled linear PV row.
+The old state and interpolation weight are supplied at every step, including
+restarts, so no additional persistent block state needs to be saved.
+
+To migrate an earlier genBC JSON, change only the ventricular chamber's `type`
+from `LinearElastanceChamber` to `GenBCVentricle`. Keep its name, parameters,
+activation, initial states and derivatives. This is an opt-in discretization
+change: the generic `LinearElastanceChamber` is not modified.
+
+The existing genBC activation functions define near-integer cycle boundaries
+as phase zero (right-continuous wrap). Raw Fortran `MOD` with accumulated time
+can land on either side of the jump. Therefore compare both raw source output
+and evaluations on the same documented side of the boundary. Preserve the raw
+comparison; phase alignment is not permission to hide pressure/volume errors.
+Endpoint consistency does not mean an ordinary finite pressure derivative
+exists exactly at a discontinuity.
 
 ## AV closure: equation versus numerical implementation
 
@@ -115,7 +157,9 @@ coefficients, and finite-difference checks of the assembled analytic Jacobians.
 Python tests check input validation, the complete loop's conservation and
 periodicity, and compare a restarted cycle to an independent projected RK4
 integration of the genBC-form ODEs with 16,000 steps per cycle. The svZeroD tests
-use 2,000 and 4,000 steps and require decreasing waveform error. The synthetic
+use 2,000 and 4,000 steps and require decreasing waveform error. Additional tests retain discontinuous activation and check endpoint PV consistency,
+both valve flows, storage conservation, and a full first-cycle restart at the
+default integration setting. The synthetic
 waveform error thresholds are numerical test assumptions, not clinical criteria.
 The generalized-alpha scheme enforces state and derivative terms at different
 time levels; the continuity test accounts for this rather than interpreting an

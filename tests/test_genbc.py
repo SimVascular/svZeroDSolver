@@ -170,3 +170,50 @@ def test_pressure_unit_conversion_preserves_waveforms():
         if key.startswith('pressure:'):
             converted[key] /= factor
     np.testing.assert_allclose(converted, y, atol=2e-7, rtol=2e-7)
+
+
+@pytest.mark.parametrize('rho', [0., .5])
+@pytest.mark.parametrize('n', [1000, 2000])
+def test_discontinuous_activation_endpoint_pressure_and_conservation(rho, n):
+    """Check actual solver pressures, not a reconstructed output column.
+
+    This synthetic activation jumps at both the source cutoff and cycle wrap.
+    The algebraic PV relation must hold inside the solved circulation at every
+    accepted endpoint, including the first endpoint after each discontinuity.
+    """
+    c = json.loads(CASE.read_text())
+    c['simulation_parameters'].update(rho_infty=rho, number_of_cardiac_cycles=3,
+        number_of_time_pts_per_cardiac_cycle=n+1, output_all_cycles=True)
+    activation = c['chambers'][1]['activation_function']
+    activation.update(Tsvs=.2, real_coefficients=[.6, -.4])
+    y, dy = run(c)
+    time = y.index.to_numpy()
+    phase = np.remainder(time, 1.)
+    phase[np.isclose(time, np.round(time), atol=1e-14, rtol=0)] = 0.
+    phi = .6-.4*np.cos(2*np.pi*.3*phase/.2)
+    phi[phase/.2 > 3.33333] = 0.
+    expected = (.05+1.5*phi)*(y['Vc:VT'].to_numpy()-10.)
+    # The fixture does not prescribe an initially consistent ventricular
+    # pressure, so check every solved endpoint rather than its input t=0.
+    np.testing.assert_allclose(y['pressure:AV:VT'].to_numpy()[1:], expected[1:],
+                               atol=2e-8, rtol=0)
+    np.testing.assert_allclose(y['pressure:VT:AO'].to_numpy()[1:], expected[1:],
+                               atol=2e-8, rtol=0)
+    storage = y['Vc:AT']+y['Vc:VT']+y['pressure:AO:ART']+10*y['pressure:J0:VEN']
+    np.testing.assert_allclose(storage, 240., atol=2e-8, rtol=0)
+    assert y[['Vc:AT','Vc:VT']].min().min() > 0
+    assert y[['flow:AT:AV','flow:VT:AO']].min().min() >= -1e-9
+
+
+def test_endpoint_ventricle_unchanged_parameter_restart():
+    c = json.loads(CASE.read_text())
+    c['simulation_parameters']['rho_infty'] = .5
+    y, dy = run(c)
+    c['initial_condition'] = y.iloc[0].to_dict()
+    c['initial_condition_d'] = dy.iloc[0].to_dict()
+    c['simulation_parameters'].update(number_of_cardiac_cycles=1,
+                                      output_all_cycles=True)
+    restarted, _ = run(c)
+    # Compare the whole first restarted cycle, not recovery after many cycles.
+    np.testing.assert_allclose(restarted.to_numpy(), y.to_numpy(),
+                               atol=2e-7, rtol=2e-7)

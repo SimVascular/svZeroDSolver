@@ -76,7 +76,7 @@
     },
     {
       "name": "VT",
-      "type": "LinearElastanceChamber",
+      "type": "GenBCVentricle",
       "values": {
         "Vrest": 10.0,
         "Emax": 1.5,

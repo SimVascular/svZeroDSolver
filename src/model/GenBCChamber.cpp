@@ -43,3 +43,48 @@ void GenBCChamber::update_solution(SparseSystem& s, std::vector<double>& p,
   s.dC_dy.coeffRef(global_eqn_ids[0], global_var_ids[4]) =
       -active - c * d * std::exp(d * v);
 }
+
+void GenBCVentricle::setup_dofs(DOFHandler& h) {
+  if (inlet_nodes.size() != 1 || outlet_nodes.size() != 1)
+    throw std::runtime_error(
+        "GenBCVentricle requires one inlet and one outlet");
+  Block::setup_dofs_(h, 3, {"Vc"});
+}
+
+void GenBCVentricle::begin_timestep(const Eigen::VectorXd& y, double alpha_f) {
+  alpha_f_ = alpha_f;
+  old_pressure_ = y[global_var_ids[0]];
+  old_out_pressure_ = y[global_var_ids[2]];
+  old_volume_ = y[global_var_ids[4]];
+}
+
+void GenBCVentricle::update_constant(SparseSystem& s, std::vector<double>& p) {
+  for (int id : global_param_ids)
+    if (!std::isfinite(p[id]))
+      throw std::runtime_error(
+          "GenBCVentricle requires finite Emax/Epass/Vrest");
+  s.F.coeffRef(global_eqn_ids[0], global_var_ids[0]) = 1;
+  s.F.coeffRef(global_eqn_ids[1], global_var_ids[0]) = 1;
+  s.F.coeffRef(global_eqn_ids[1], global_var_ids[2]) = -1;
+  s.F.coeffRef(global_eqn_ids[2], global_var_ids[1]) = 1;
+  s.F.coeffRef(global_eqn_ids[2], global_var_ids[3]) = -1;
+  s.E.coeffRef(global_eqn_ids[2], global_var_ids[4]) = -1;
+}
+
+void GenBCVentricle::update_time(SparseSystem& s, std::vector<double>& p) {
+  if (!activation_)
+    throw std::runtime_error("GenBCVentricle requires activation");
+  const double endpoint =
+      model->time + (1 - alpha_f_) * model->get_time_step_size();
+  const double elastance =
+      p[global_param_ids[1]] +
+      p[global_param_ids[0]] * activation_->compute(endpoint);
+  if (!std::isfinite(elastance))
+    throw std::runtime_error("GenBCVentricle elastance is not finite");
+  s.F.coeffRef(global_eqn_ids[0], global_var_ids[4]) = -elastance;
+  s.C(global_eqn_ids[0]) =
+      (1 - alpha_f_) * (elastance * old_volume_ - old_pressure_) +
+      alpha_f_ * elastance * p[global_param_ids[2]];
+  s.C(global_eqn_ids[1]) =
+      -(1 - alpha_f_) * (old_pressure_ - old_out_pressure_);
+}

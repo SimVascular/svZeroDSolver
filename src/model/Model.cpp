@@ -13,6 +13,7 @@ Model::Model() {
   // Add all implemented blocks to factory
   block_factory_map = {
       {"GenBCChamber", block_factory<GenBCChamber>()},
+      {"GenBCVentricle", block_factory<GenBCVentricle>()},
       {"GenBCAVValve", block_factory<GenBCAVValve>()},
       {"GenBCAorticValve", block_factory<GenBCAorticValve>()},
       {"BloodVessel", block_factory<BloodVessel>()},

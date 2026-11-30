@@ -83,6 +83,38 @@ int main() {
       close(as.C[0], -(t == .95 ? 15. / 8 : 0) - .5 * std::expm1(.6));
       jacobian(at, as, ap, ay, ad);
     }
+    // A discontinuous source waveform: phi=0 just before T, phi=.2 at T.
+    // The PV relation must hold at the accepted endpoint even though the
+    // generalized-alpha stage is still on the left side of that jump.
+    Model cm;
+    cm.set_time_step_size(.03);
+    GenBCVentricle vt(0, &cm);
+    vt.global_var_ids = {0, 1, 2, 3, 4};
+    vt.global_eqn_ids = {0, 1, 2};
+    vt.setup_params_({0, 1, 2});
+    auto va = std::make_unique<GenBCFourierActivation>(1.);
+    va->set_param("Tsvs", .2);
+    va->set_param_vector("real_coefficients", {.6, -.4});
+    va->set_param_vector("imag_coefficients", {0., 0.});
+    va->finalize();
+    vt.set_activation_function(std::move(va));
+    std::vector<double> cp{1.5, .05, 10.};
+    SparseSystem cs(5);
+    Eigen::VectorXd old_v(5), new_v(5), stage_v(5), stage_d(5);
+    old_v << 1.5, 2, 1.5, 1, 40;
+    new_v << 11.2, 2, 11.2, 1, 42;
+    stage_d << 0, 0, 0, 0, 1;
+    vt.update_constant(cs, cp);
+    for (double af : {1., 2. / 3.}) {
+      vt.begin_timestep(old_v, af);
+      cm.time = 1. - (1 - af) * cm.get_time_step_size();
+      vt.update_time(cs, cp);
+      stage_v = (1 - af) * old_v + af * new_v;
+      auto residual = (cs.E * stage_d + cs.F * stage_v + cs.C).eval();
+      for (int i : vt.global_eqn_ids) close(residual[i], 0.);
+      jacobian(vt, cs, cp, stage_v, stage_d);
+    }
+
     Model vm;
     vm.add_block("FLOW", {}, "IN");
     vm.add_block("GenBCAVValve", {0, 1}, "AV");

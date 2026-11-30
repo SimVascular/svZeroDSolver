@@ -59,10 +59,12 @@ void GenBCAVValve::setup_dofs(DOFHandler& h) {
 }
 void GenBCAVValve::setup_model_dependent_params() {
   auto* vent = outlet_nodes[0]->outlet_eles.at(0);
-  if (vent->block_type != BlockType::linear_elastance_chamber ||
+  if ((vent->block_type != BlockType::linear_elastance_chamber &&
+       vent->block_type != BlockType::genbc_ventricle) ||
       vent->outlet_nodes.size() != 1)
     throw std::runtime_error(
-        "GenBCAVValve must feed a LinearElastanceChamber with one outlet");
+        "GenBCAVValve must feed a GenBCVentricle or LinearElastanceChamber "
+        "with one outlet");
   auto* ao = vent->outlet_nodes[0]->outlet_eles.at(0);
   if (ao->block_type != BlockType::genbc_aortic_valve)
     throw std::runtime_error(

@@ -30,7 +30,8 @@ class GenBCAorticValve : public Block {
  * Open: Lav*dQ/dt=Pin-Pout-Kav*Q^2. Closed source predicate:
  * Q==0 && Pin<Pout-Rmyo*Qao. Negative trial flows select Q=0.
  * The closed active set enforces Q=0; it does not add a leakage resistance.
- * Must connect directly to a LinearElastanceChamber whose sole outlet
+ * Must connect directly to a GenBCVentricle (or legacy
+ * LinearElastanceChamber) whose sole outlet
  * connects directly to GenBCAorticValve, making Qao/Rmyo unambiguous.
  * Lav: pressure*time/flow; Kav: pressure/flow^2.
  */

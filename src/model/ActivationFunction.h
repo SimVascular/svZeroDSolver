@@ -338,7 +338,7 @@ class PiecewiseRateActivation : public ActivationFunction {
 /** Unnormalized genBC Fourier activation; preserves coefficient amplitudes.
  * Tsvs and phase_shift are seconds; cutoff is tau/Tsvs (default 3.33333).
  * real_coefficients and imag_coefficients include the k=0 coefficient.
- * Use with LinearElastanceChamber Emax=a, Epass=Eoffset, Vrest=Vsv0.
+ * Use with GenBCVentricle Emax=a, Epass=Eoffset, Vrest=Vsv0.
  */
 class GenBCFourierActivation : public ActivationFunction {
  public:

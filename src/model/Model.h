@@ -30,6 +30,8 @@
 #include "ClosedLoopRCRBC.h"
 #include "DOFHandler.h"
 #include "FlowReferenceBC.h"
+#include "GenBCChamber.h"
+#include "GenBCValves.h"
 #include "ImpedanceBC.h"
 #include "Junction.h"
 #include "LinearElastanceChamber.h"

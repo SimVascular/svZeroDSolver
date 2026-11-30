@@ -1,0 +1,50 @@
+// SPDX-FileCopyrightText: Copyright (c) Stanford University, The Regents of the
+// University of California, and others. SPDX-License-Identifier: BSD-3-Clause
+
+#ifndef SVZERODSOLVER_GENBCVALVES_HPP_
+#define SVZERODSOLVER_GENBCVALVES_HPP_
+#include "Block.h"
+
+/** Forward aortic valve: deltaP=Rmyo*Q+Kao*Q^2 for deltaP>0;
+ * Q=0 otherwise. Rmyo: pressure/flow; Kao: pressure/flow^2.
+ */
+class GenBCAorticValve : public Block {
+ public:
+  GenBCAorticValve(int id, Model* model)
+      : Block(id, model, BlockType::genbc_aortic_valve, BlockClass::valve,
+              {{"Rmyo", InputParameter()},
+               {"Kao", InputParameter()},
+               {"upstream_block", InputParameter(false, false, false)},
+               {"downstream_block", InputParameter(false, false, false)}}) {}
+  void setup_dofs(DOFHandler&) override;
+  void update_constant(SparseSystem&, std::vector<double>&) override;
+  void update_solution(SparseSystem&, std::vector<double>&,
+                       const Eigen::VectorXd&, const Eigen::VectorXd&) override;
+};
+
+/** Inertial AV valve from genBC USER.f, issue #269.
+ * Open: Lav*dQ/dt=Pin-Pout-Kav*Q^2. Closed source predicate:
+ * Q==0 && Pin<Pout-Rmyo*Qao. Negative trial flows select Q=0.
+ * The closed active set enforces Q=0; it does not add a leakage resistance.
+ * Must connect directly to a LinearElastanceChamber whose sole outlet
+ * connects directly to GenBCAorticValve, making Qao/Rmyo unambiguous.
+ * Lav: pressure*time/flow; Kav: pressure/flow^2.
+ */
+class GenBCAVValve : public Block {
+ public:
+  GenBCAVValve(int id, Model* model)
+      : Block(id, model, BlockType::genbc_av_valve, BlockClass::valve,
+              {{"Lav", InputParameter()},
+               {"Kav", InputParameter()},
+               {"upstream_block", InputParameter(false, false, false)},
+               {"downstream_block", InputParameter(false, false, false)}}) {}
+  void setup_dofs(DOFHandler&) override;
+  void setup_model_dependent_params() override;
+  void update_constant(SparseSystem&, std::vector<double>&) override;
+  void update_solution(SparseSystem&, std::vector<double>&,
+                       const Eigen::VectorXd&, const Eigen::VectorXd&) override;
+
+ private:
+  int aortic_flow_id_ = -1, rmyo_param_id_ = -1;
+};
+#endif

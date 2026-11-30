@@ -36,7 +36,9 @@ void ChamberSphere::setup_dofs(DOFHandler& dofhandler) {
              : "normalized (e.g. half_cosine)") +
         " activation function, but got a " +
         (provided_signal == ActivationSignalType::rate ? "rate-type"
-                                                       : "normalized") +
+         : provided_signal == ActivationSignalType::unnormalized
+             ? "unnormalized"
+             : "normalized") +
         " one.");
   }
 

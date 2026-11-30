@@ -12,6 +12,9 @@ BlockFactoryFunc block_factory() {
 Model::Model() {
   // Add all implemented blocks to factory
   block_factory_map = {
+      {"GenBCChamber", block_factory<GenBCChamber>()},
+      {"GenBCAVValve", block_factory<GenBCAVValve>()},
+      {"GenBCAorticValve", block_factory<GenBCAorticValve>()},
       {"BloodVessel", block_factory<BloodVessel>()},
       {"ChamberSphere", block_factory<ChamberSphere>()},
       {"BloodVesselJunction", block_factory<BloodVesselJunction>()},

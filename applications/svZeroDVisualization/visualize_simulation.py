@@ -563,18 +563,9 @@ def update_graphs(clickData):
             # Add valve information
             elif node_name.startswith('valve'):
                 valve_params = valve_info[node_name]
-                info_text = [
-                    html.B("Valve information", style={'fontSize': '22px', "text-decoration": "underline"}), html.Br(),
-                    html.B("Valve ID: "), f"{node_name}", html.Br(),
-                    "\n",
-                    html.B("Valve Paramaters", style={'fontSize': '22px', "text-decoration": "underline"}),
-                    html.Br(),
-                    html.B("Rmax: "), f"{valve_params['Rmax']}, ", html.Br(),
-                    html.B("Rmin: "), f"{valve_params['Rmin']}, ", html.Br(),
-                    html.B("Steepness: "), f"{valve_params['Steepness']}, ", html.Br(),
-                    html.B("Upstream Block: "), f"{valve_params['upstream_block'].capitalize()}, ", html.Br(),
-                    html.B("Downstream Block: "), f"{valve_params['downstream_block'].capitalize()}", html.Br()
-                ]
+                info_text = [html.B("Valve parameters"), html.Br()]
+                for key, value in valve_params.items():
+                    info_text.extend([html.B(f"{key}: "), str(value), html.Br()])
             elif node_name.startswith('BC'):
                 real_node_name = bc_nodename_to_realname[node_name]
                 info_text = [
@@ -585,20 +576,9 @@ def update_graphs(clickData):
             # elif not node_name.startswith('BC'):
             else:
                 chamber_params = chamber_info[node_name]
-                info_text = [
-                    html.B("Chamber information", style={'fontSize': '22px', "text-decoration": "underline"}), html.Br(),
-                    html.B("Chamber Name: "), f"{node_name.capitalize()}", html.Br(),
-                    "\n",
-                    html.B("Chamber Paramaters", style={'fontSize': '22px', "text-decoration": "underline"}),
-                    html.Br(),
-                    html.B("Emax: "), f"{chamber_params['Emax']}, ", html.Br(),
-                    html.B("Emin: "), f"{chamber_params['Emin']}, ", html.Br(),
-                    html.B("Vrd: "), f"{chamber_params['Vrd']}, ", html.Br(),
-                    html.B("Vrs: "), f"{chamber_params['Vrs']}, ", html.Br(),
-                    html.B("t_active: "), f"{chamber_params['t_active']}, ", html.Br(),
-                    html.B("t_twitch: "), f"{chamber_params['t_twitch']}, ", html.Br(),
-                    html.B("Impedance: "), f"{chamber_params['Impedance']}", html.Br(),
-                ]
+                info_text = [html.B("Chamber parameters"), html.Br()]
+                for key, value in chamber_params.items():
+                    info_text.extend([html.B(f"{key}: "), str(value), html.Br()])
 
             group = grouped_data.get_group(node_name)
 

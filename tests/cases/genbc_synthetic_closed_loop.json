@@ -1,0 +1,127 @@
+{
+  "simulation_parameters": {
+    "number_of_cardiac_cycles": 30,
+    "number_of_time_pts_per_cardiac_cycle": 2001,
+    "cardiac_period": 1.0,
+    "steady_initial": false,
+    "output_variable_based": true,
+    "output_derivative": true,
+    "output_all_cycles": false,
+    "absolute_tolerance": 1e-09,
+    "maximum_nonlinear_iterations": 100,
+    "rho_infty": 0.0
+  },
+  "boundary_conditions": [],
+  "vessels": [
+    {
+      "vessel_id": 0,
+      "vessel_name": "ART",
+      "vessel_length": 1.0,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 1.0,
+        "C": 1.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 1,
+      "vessel_name": "VEN",
+      "vessel_length": 1.0,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.2,
+        "C": 10.0,
+        "L": 0.0
+      }
+    }
+  ],
+  "junctions": [
+    {
+      "junction_name": "J0",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": [
+        "ART"
+      ],
+      "outlet_blocks": [
+        "VEN"
+      ]
+    },
+    {
+      "junction_name": "J1",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": [
+        "VEN"
+      ],
+      "outlet_blocks": [
+        "AT"
+      ]
+    }
+  ],
+  "chambers": [
+    {
+      "name": "AT",
+      "type": "GenBCChamber",
+      "values": {
+        "V0": 5.0,
+        "CC": 8.0,
+        "c": 0.5,
+        "d": 0.04
+      },
+      "activation_function": {
+        "type": "genbc_atrial",
+        "Tsas": 0.15,
+        "T1": 0.04
+      }
+    },
+    {
+      "name": "VT",
+      "type": "LinearElastanceChamber",
+      "values": {
+        "Vrest": 10.0,
+        "Emax": 1.5,
+        "Epass": 0.05
+      },
+      "activation_function": {
+        "type": "genbc_fourier",
+        "Tsvs": 0.3,
+        "real_coefficients": [
+          0.5,
+          -0.5
+        ],
+        "imag_coefficients": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "valves": [
+    {
+      "name": "AV",
+      "type": "GenBCAVValve",
+      "params": {
+        "Lav": 0.01,
+        "Kav": 0.001,
+        "upstream_block": "AT",
+        "downstream_block": "VT"
+      }
+    },
+    {
+      "name": "AO",
+      "type": "GenBCAorticValve",
+      "params": {
+        "Rmyo": 0.02,
+        "Kao": 0.002,
+        "upstream_block": "VT",
+        "downstream_block": "ART"
+      }
+    }
+  ],
+  "initial_condition": {
+    "Vc:AT": 20.0,
+    "Vc:VT": 60.0,
+    "pressure:AO:ART": 60.0,
+    "pressure:J0:VEN": 10.0
+  }
+}

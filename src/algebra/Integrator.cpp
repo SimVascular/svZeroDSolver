@@ -3,12 +3,18 @@
 
 #include "Integrator.h"
 
+#include <limits>
 #include <sstream>
 
 Integrator::Integrator(Model* model, double time_step_size, double rho,
                        double atol, int max_iter,
                        bool max_iter_error_to_warning) {
   this->model = model;
+  for (int i = 0; i < model->get_num_blocks(true); ++i) {
+    auto type = model->get_block(i)->block_type;
+    genbc_backtracking |= type == BlockType::genbc_av_valve ||
+                          type == BlockType::genbc_aortic_valve;
+  }
   alpha_m = 0.5 * (3.0 - rho) / (1.0 + rho);
   alpha_f = 1.0 / (1.0 + rho);
   gamma = 0.5 + alpha_m - alpha_f;
@@ -70,6 +76,9 @@ void Integrator::evaluate_residual(const State& old_state,
 }
 
 State Integrator::step(const State& old_state, double time) {
+  for (int i = 0; i < model->get_num_blocks(true); ++i)
+    model->get_block(i)->begin_timestep(old_state.y, alpha_f);
+
   // Predictor: Constant y, consistent ydot
   State new_state = State::Zero(size);
   new_state.ydot += old_state.ydot * ydot_init_coeff;
@@ -111,9 +120,40 @@ State Integrator::step(const State& old_state, double time) {
     // Perform post-solve actions on blocks
     model->post_solve(new_state.y);
 
-    // Update the solution
-    new_state.ydot.head(num_equations) += system.dydot;
-    new_state.y.head(num_equations) += system.dydot * y_coeff;
+    // A nearly ideal genBC aortic valve has a very large root derivative
+    // near opening. Safeguard Newton without changing its constitutive law.
+    // Legacy models retain the existing full-Newton path.
+    if (genbc_backtracking) {
+      const Eigen::VectorXd increment = system.dydot;
+      double fraction = 1.0;
+      State trial = new_state;
+      bool accepted = false;
+      for (int backtrack = 0; backtrack < 40; ++backtrack) {
+        trial = new_state;
+        trial.ydot.head(num_equations) += fraction * increment;
+        trial.y.head(num_equations) += fraction * increment * y_coeff;
+        double norm = std::numeric_limits<double>::infinity();
+        try {
+          evaluate_residual(old_state, trial);
+          if (system.residual.allFinite())
+            norm = system.residual.cwiseAbs().maxCoeff();
+        } catch (const std::runtime_error&) {
+          // An overflowing exponential atrial law is an invalid trial.
+        }
+        if (norm < atol || norm <= (1 - 1e-4 * fraction) * res_this_step) {
+          accepted = true;
+          break;
+        }
+        fraction *= .5;
+      }
+      if (!accepted)
+        throw std::runtime_error("GenBC Newton backtracking failed at time " +
+                                 std::to_string(time));
+      new_state = trial;
+    } else {
+      new_state.ydot.head(num_equations) += system.dydot;
+      new_state.y.head(num_equations) += system.dydot * y_coeff;
+    }
 
     // Count total number of nonlinear iterations
     n_nonlin_iter++;

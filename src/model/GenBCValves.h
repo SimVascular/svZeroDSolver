@@ -16,10 +16,14 @@ class GenBCAorticValve : public Block {
                {"Kao", InputParameter()},
                {"upstream_block", InputParameter(false, false, false)},
                {"downstream_block", InputParameter(false, false, false)}}) {}
+  void begin_timestep(const Eigen::VectorXd&, double) override;
   void setup_dofs(DOFHandler&) override;
   void update_constant(SparseSystem&, std::vector<double>&) override;
   void update_solution(SparseSystem&, std::vector<double>&,
                        const Eigen::VectorXd&, const Eigen::VectorXd&) override;
+
+ private:
+  double af_ = 1., old_dp_ = 0., old_q_ = 0.;
 };
 
 /** Inertial AV valve from genBC USER.f, issue #269.
@@ -38,6 +42,7 @@ class GenBCAVValve : public Block {
                {"Kav", InputParameter()},
                {"upstream_block", InputParameter(false, false, false)},
                {"downstream_block", InputParameter(false, false, false)}}) {}
+  void begin_timestep(const Eigen::VectorXd&, double) override;
   void setup_dofs(DOFHandler&) override;
   void setup_model_dependent_params() override;
   void update_constant(SparseSystem&, std::vector<double>&) override;
@@ -46,5 +51,6 @@ class GenBCAVValve : public Block {
 
  private:
   int aortic_flow_id_ = -1, rmyo_param_id_ = -1;
+  double af_ = 1., old_q_ = 0.;
 };
 #endif

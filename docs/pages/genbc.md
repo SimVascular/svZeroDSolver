@@ -23,7 +23,10 @@ synthetic parameters and Fourier coefficients.
   `tau=mod(t-phase_shift,cardiac_period)`. `phase_shift` defaults to zero seconds;
   `cutoff` defaults to the literal source ratio 3.33333. Activation is zero when
   `tau/Tsvs>cutoff`. Cycle boundaries within floating-point roundoff map to phase
-  zero. The supplied 20-coefficient array can be passed unchanged.
+  zero. The supplied 20-coefficient array can be passed unchanged. Both new activation
+  functions accept optional `pi` (default full-precision pi) to reproduce a
+  source's literal constant. When transferring Fortran parameters, respect the
+  compiler's default-real rounding of literals lacking a `D` exponent.
 - `LinearElastanceChamber` is reused for the ventricle with `Emax=a`,
   `Epass=Eoffset`, `Vrest=Vsv0`, and `genbc_fourier` activation. `Emax` is the
   waveform multiplier, not necessarily the resulting peak elastance.
@@ -70,18 +73,33 @@ flow, not a literal port of the Fortran integrator's state mutation.
 The unusual interval `Pout-Rmyo*Qao <= Pin < Pout` can give a negative derivative
 at zero flow in the original source. This interval is tested at the equation
 level and has not been silently replaced with a standard `Pin<Pout` switch.
-More complete source comparisons must examine this interval and valve transitions;
-Newton cycling is possible. In the supplied synthetic test, `rho_infty=0`
-converges, whereas the default `rho_infty=0.5` encounters Newton nonconvergence
-near 1.145 s at 2,000 steps/cycle. Use the explicitly configured `rho_infty=0`
-for this experimental example. Generalized-alpha valve-transition robustness
-remains an open implementation/verification item before production use. See
-issue #228. A passing synthetic test does not
-prove equivalence for every parameter set or establish physiological validity.
+The generalized-alpha solver evaluates state terms at an intermediate stage.
+Closing only the stage flow permits a negative endpoint flow when `alpha_f<1`.
+The new `begin_timestep` hook supplies the accepted old state and `alpha_f`.
+For a closed AV valve the assembled equation is
+`Q_alpha=(1-alpha_f)*Q_old`, enforcing `Q_new=0` inside the coupled solve
+rather than clipping it after convergence. The open inertial equation remains
+at its normal generalized-alpha time levels. The source closure pressure
+predicate is retained, with a floating-point roundoff tolerance for zero flow.
+
+The aortic valve's algebraic root is evaluated at the reconstructed endpoint
+pressure difference, with its residual transformed back to stage coordinates.
+A safeguarded Newton backtracking step is enabled only for models containing
+these genBC valve blocks. This handles the steep root at opening without adding
+leakage resistance or modifying physiological parameters. Other models retain
+the existing full-Newton path. Tests cover both `rho_infty=0` and the default
+`0.5`, including a nearly ideal aortic valve and timestep refinement.
+
+This is not bitwise equivalence to genBC's RK integrator. Its stage-local clipping
+can retain a small negative raw AV state between calls; the implicit valve
+instead enforces a forward endpoint flow. Source activation may also jump at
+cycle wrap. Compare phase conventions explicitly, retain raw endpoint differences,
+and do not hide a discontinuity by reporting only cycle means. Passing these
+numerical tests does not establish physiological validity.
 
 ## Running and testing
 
-`tests/cases/genbc_synthetic_closed_loop.json` is a runnable standalone example.
+`tests/cases/genbc/synthetic_closed_loop.json` is a runnable standalone example.
 It uses a two-mode synthetic Fourier waveform, two CRL vessels, an atrium, a
 ventricle, and the two valves. Run it with the CLI or Python `svzerod.simulate`.
 

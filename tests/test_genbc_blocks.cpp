@@ -147,6 +147,33 @@ int main() {
       ao->update_solution(vs, vp, vy, vd);
       close((vs.E * vd + vs.F * vy + vs.C)[ao->global_eqn_ids[0]], 0);
     }
+    // At rho=.5, alpha_f=2/3. Closing the alpha-stage flow to zero would
+    // produce a NEGATIVE endpoint flow when the old flow was positive.
+    // Instead constrain q_stage=(1-alpha_f)*q_old inside the coupled solve.
+    vp = {.01, .002, .02, .003};
+    auto old = vy;
+    old[av->global_var_ids[1]] = 3.;
+    av->begin_timestep(old, 2. / 3.);
+    vy[av->global_var_ids[0]] = 1.;
+    vy[av->global_var_ids[2]] = 5.;
+    vy[av->global_var_ids[1]] = 1.;
+    vy[ao->global_var_ids[1]] = 0.;
+    av->update_solution(vs, vp, vy, vd);
+    close((vs.E * vd + vs.F * vy + vs.C)[av->global_eqn_ids[0]], 0.);
+    close(vs.E.coeff(av->global_eqn_ids[0], av->global_var_ids[1]), 0.);
+    // The aortic valve must likewise use the endpoint pressure difference.
+    old[ao->global_var_ids[0]] = 18.;
+    old[ao->global_var_ids[2]] = 10.;
+    old[ao->global_var_ids[1]] = 3.;
+    ao->begin_timestep(old, 2. / 3.);
+    vy[ao->global_var_ids[0]] = 12.;  // stage dp=2, endpoint dp=-1
+    vy[ao->global_var_ids[2]] = 10.;
+    vy[ao->global_var_ids[1]] = 1.;
+    ao->update_solution(vs, vp, vy, vd);
+    close((vs.E * vd + vs.F * vy + vs.C)[ao->global_eqn_ids[0]], 0.);
+    jacobian(*ao, vs, vp, vy, vd);
+    vy[ao->global_var_ids[0]] = 10. + 8. / 3. + 4. * 2. / 3.;
+    jacobian(*ao, vs, vp, vy, vd);
     std::cout << "GenBC equations, activation boundaries, valve branches, "
                  "input validation and Jacobians passed\n";
   } catch (const std::exception& e) {

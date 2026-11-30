@@ -348,7 +348,9 @@ class GenBCFourierActivation : public ActivationFunction {
                      {"real_coefficients", InputParameter(false, true)},
                      {"imag_coefficients", InputParameter(false, true)},
                      {"phase_shift", InputParameter(true, false, true, 0)},
-                     {"cutoff", InputParameter(true, false, true, 3.33333)}}) {}
+                     {"cutoff", InputParameter(true, false, true, 3.33333)},
+                     {"pi", InputParameter(true, false, true,
+                                           3.14159265358979323846)}}) {}
   void finalize() override;
   double compute(double time) override;
   ActivationSignalType signal_type() const override {
@@ -360,8 +362,11 @@ class GenBCFourierActivation : public ActivationFunction {
 class GenBCAtrialActivation : public ActivationFunction {
  public:
   explicit GenBCAtrialActivation(double period)
-      : ActivationFunction(
-            period, {{"Tsas", InputParameter()}, {"T1", InputParameter()}}) {}
+      : ActivationFunction(period,
+                           {{"Tsas", InputParameter()},
+                            {"T1", InputParameter()},
+                            {"pi", InputParameter(true, false, true,
+                                                  3.14159265358979323846)}}) {}
   void finalize() override;
   double compute(double time) override;
 };

@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 import svzerod
 
-CASE = Path(__file__).parent / 'cases' / 'genbc_synthetic_closed_loop.json'
+CASE = Path(__file__).parent / 'cases' / 'genbc' / 'synthetic_closed_loop.json'
 
 
 def run(config):
@@ -90,7 +90,8 @@ def source_cycle(initial, n=16000):
     return out
 
 
-def test_waveforms_against_genbc_formulas_under_refinement(periodic):
+@pytest.mark.parametrize("rho", [0., .5])
+def test_waveforms_against_genbc_formulas_under_refinement(periodic, rho):
     config, y, dy = periodic
     names = ['Vc:AT','Vc:VT','flow:AT:AV','pressure:AO:ART','pressure:J0:VEN']
     initial = y.iloc[0][names].to_numpy()
@@ -98,7 +99,7 @@ def test_waveforms_against_genbc_formulas_under_refinement(periodic):
     errors = []
     for n in [2000, 4000]:
         c = copy.deepcopy(config)
-        c['simulation_parameters'].update(number_of_cardiac_cycles=1,
+        c['simulation_parameters'].update(rho_infty=rho, number_of_cardiac_cycles=1,
             number_of_time_pts_per_cardiac_cycle=n+1, output_all_cycles=True)
         c['initial_condition'] = y.iloc[0].to_dict()
         c['initial_condition_d'] = dy.iloc[0].to_dict()
@@ -127,8 +128,45 @@ def test_invalid_inputs(change):
     with pytest.raises(RuntimeError): svzerod.simulate(c)
 
 
-@pytest.mark.xfail(strict=True, reason="GenBC AV active-set switching with rho_infty=0.5: unresolved Newton cycling (see #228)")
-def test_default_generalized_alpha_switching():
+@pytest.mark.parametrize("rmyo", [.02, 1e-6])
+def test_default_generalized_alpha_switching(rmyo):
     c = json.loads(CASE.read_text())
     c['simulation_parameters']['rho_infty'] = .5
-    run(c)
+    c['valves'][1]['params']['Rmyo'] = rmyo
+    y, dy = run(c)
+    assert y[['flow:AT:AV', 'flow:VT:AO']].min().min() >= -1e-10
+    storage = y['Vc:AT'] + y['Vc:VT'] + y['pressure:AO:ART'] + 10*y['pressure:J0:VEN']
+    np.testing.assert_allclose(storage, 240., atol=2e-8, rtol=0)
+    np.testing.assert_allclose(y.iloc[0], y.iloc[-1], atol=2e-5, rtol=2e-5)
+    assert y[['Vc:AT', 'Vc:VT']].min().min() > 0
+
+
+def test_pressure_unit_conversion_preserves_waveforms():
+    """Same synthetic model in mmHg and cgs pressure, including valve units."""
+    native = json.loads(CASE.read_text())
+    native['simulation_parameters']['rho_infty'] = .5
+    y, _ = run(native)
+    cgs = copy.deepcopy(native)
+    factor = 1334.
+    for vessel in cgs['vessels']:
+        values = vessel['zero_d_element_values']
+        values['R_poiseuille'] *= factor
+        values['L'] *= factor
+        values['C'] /= factor
+    atrium, ventricle = cgs['chambers']
+    atrium['values']['CC'] /= factor
+    atrium['values']['c'] *= factor
+    ventricle['values']['Emax'] *= factor
+    ventricle['values']['Epass'] *= factor
+    for valve in cgs['valves']:
+        for key in ['Lav', 'Kav', 'Rmyo', 'Kao']:
+            if key in valve['params']:
+                valve['params'][key] *= factor
+    for key in cgs['initial_condition']:
+        if key.startswith('pressure:'):
+            cgs['initial_condition'][key] *= factor
+    converted, _ = run(cgs)
+    for key in converted.columns:
+        if key.startswith('pressure:'):
+            converted[key] /= factor
+    np.testing.assert_allclose(converted, y, atol=2e-7, rtol=2e-7)

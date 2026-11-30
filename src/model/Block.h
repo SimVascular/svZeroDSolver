@@ -263,6 +263,11 @@ class Block {
    *
    * @param y Current solution
    */
+  // Supply the accepted start state and interpolation weight to nonsmooth
+  // blocks that constrain the endpoint (rather than only the alpha stage).
+  // Default is a no-op, so existing blocks keep their integration scheme.
+  virtual void begin_timestep(const Eigen::VectorXd&, double) {}
+
   virtual void post_solve(Eigen::Matrix<double, Eigen::Dynamic, 1>& y);
 
   /**

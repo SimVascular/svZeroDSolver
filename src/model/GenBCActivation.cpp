@@ -8,7 +8,6 @@
 #include "ActivationFunction.h"
 
 namespace {
-constexpr double pi = 3.14159265358979323846;
 // Snap only floating-point roundoff at an integer cycle to phase zero.
 // This convention is shared by both new activation functions.
 double phase(double t, double period) {
@@ -24,7 +23,8 @@ void GenBCFourierActivation::finalize() {
   const double ts = params_.at("Tsvs"), cutoff = params_.at("cutoff");
   const auto& re = params_vec_.at("real_coefficients");
   const auto& im = params_vec_.at("imag_coefficients");
-  if (!std::isfinite(cardiac_period_) || cardiac_period_ <= 0 ||
+  if (!std::isfinite(params_.at("pi")) || params_.at("pi") <= 0 ||
+      !std::isfinite(cardiac_period_) || cardiac_period_ <= 0 ||
       !std::isfinite(ts) || ts <= 0 || !std::isfinite(cutoff) || cutoff <= 0 ||
       !std::isfinite(params_.at("phase_shift")) || re.empty() ||
       re.size() != im.size())
@@ -38,7 +38,7 @@ void GenBCFourierActivation::finalize() {
 double GenBCFourierActivation::compute(double t) {
   const double tau = phase(t - params_.at("phase_shift"), cardiac_period_);
   if (tau / params_.at("Tsvs") > params_.at("cutoff")) return 0;
-  const double angle = 2 * pi * 0.3 * tau / params_.at("Tsvs");
+  const double angle = 2 * params_.at("pi") * 0.3 * tau / params_.at("Tsvs");
   const auto& re = params_vec_.at("real_coefficients");
   const auto& im = params_vec_.at("imag_coefficients");
   double a = 0;
@@ -48,7 +48,8 @@ double GenBCFourierActivation::compute(double t) {
 }
 void GenBCAtrialActivation::finalize() {
   const double ts = params_.at("Tsas"), t1 = params_.at("T1");
-  if (!std::isfinite(cardiac_period_) || cardiac_period_ <= 0 ||
+  if (!std::isfinite(params_.at("pi")) || params_.at("pi") <= 0 ||
+      !std::isfinite(cardiac_period_) || cardiac_period_ <= 0 ||
       !std::isfinite(ts) || ts <= 0 || ts > cardiac_period_ ||
       !std::isfinite(t1) || t1 < 0 || t1 > ts)
     throw std::runtime_error(
@@ -58,8 +59,9 @@ double GenBCAtrialActivation::compute(double t) {
   const double tau = phase(t, cardiac_period_), ts = params_.at("Tsas"),
                t1 = params_.at("T1");
   const double td = cardiac_period_ - ts;
-  if (tau <= t1) return 0.5 * (1 - std::cos(2 * pi * (tau - t1 + ts) / ts));
+  if (tau <= t1)
+    return 0.5 * (1 - std::cos(2 * params_.at("pi") * (tau - t1 + ts) / ts));
   if (tau >= t1 + td)
-    return 0.5 * (1 - std::cos(2 * pi * (tau - t1 - td) / ts));
+    return 0.5 * (1 - std::cos(2 * params_.at("pi") * (tau - t1 - td) / ts));
   return 0;
 }

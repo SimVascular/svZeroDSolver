@@ -465,6 +465,8 @@ SimulationParameters load_simulation_params(const nlohmann::json& config) {
   sim_params.output_mean_only = sim_config.value("output_mean_only", false);
   sim_params.output_derivative = sim_config.value("output_derivative", false);
   sim_params.output_all_cycles = sim_config.value("output_all_cycles", false);
+  sim_params.output_convergence_history =
+      sim_config.value("output_convergence_history", false);
   sim_params.sim_cardiac_period = sim_config.value("cardiac_period", -1.0);
   DEBUG_MSG("Finished loading simulation parameters");
   return sim_params;
@@ -950,7 +952,7 @@ void create_chambers(
 
 State load_initial_condition(const nlohmann::json& config, Model& model) {
   // Read initial condition
-  auto initial_state = State::Zero(model.dofhandler.size());
+  auto initial_state = State::Zero(model.dofhandler.get_num_variables());
 
   if (config.contains("initial_condition")) {
     const auto& initial_condition = config["initial_condition"];
@@ -967,7 +969,7 @@ State load_initial_condition(const nlohmann::json& config, Model& model) {
     }
 
     // Loop through variables and check for initial conditions.
-    for (size_t i = 0; i < model.dofhandler.size(); i++) {
+    for (size_t i = 0; i < model.dofhandler.get_num_variables(); i++) {
       std::string var_name = model.dofhandler.variables[i];
       double default_val = 0.0;
       // If initial condition is not specified for this variable,
@@ -993,7 +995,7 @@ State load_initial_condition(const nlohmann::json& config, Model& model) {
     DEBUG_MSG("Reading initial condition derivative");
     const auto& initial_condition_d = config["initial_condition_d"];
     // Loop through variables and check for initial conditions.
-    for (size_t i = 0; i < model.dofhandler.size(); i++) {
+    for (size_t i = 0; i < model.dofhandler.get_num_variables(); i++) {
       std::string var_name = model.dofhandler.variables[i];
       if (!initial_condition_d.contains(var_name)) {
         DEBUG_MSG("No initial condition derivative found for " << var_name);

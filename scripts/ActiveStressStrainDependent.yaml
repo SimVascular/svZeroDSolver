@@ -1,6 +1,6 @@
 # Active stress law strain_dependent (Caruel et al. 2013) at a material point:
-# states tau, e_c, tau_c, k_c, omega, sigma_c, sigma_s, e_s and the fiber
-# stretch lam.
+# states tau, e_c, tau_c, k_c, omega and the fiber stretch lam. The
+# post-processing variables sigma_c, sigma_s, e_s enter no equation.
 # python scripts/chamber_tangents.py active_stress scripts/ActiveStressStrainDependent.yaml
 variables:
   - tau
@@ -8,9 +8,6 @@ variables:
   - tau_c
   - k_c
   - omega
-  - sigma_c
-  - sigma_s
-  - e_s
   - lam
 
 derivatives:
@@ -19,9 +16,6 @@ derivatives:
   - dtau_c_dt
   - dk_c_dt
   - domega_dt
-  - dsigma_c_dt
-  - dsigma_s_dt
-  - de_s_dt
   - dlam_dt
 
 constants:
@@ -56,6 +50,3 @@ residuals:
   - de_c_dt * k_c + n0 * sigma_0 * u_plus - tau_c * decay() - u_plus * tau_c - dtau_c_dt
   - k_0 * n0 * u_plus - k_c * decay() - u_plus * k_c - dk_c_dt
   - m0 - omega - alpha_r * domega_dt
-  - mu * de_c_dt + tau_c - sigma_c
-  - tau * (1 + 2 * e_c) - sigma_s
-  - sigma_s / E_s - e_s

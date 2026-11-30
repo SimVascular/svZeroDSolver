@@ -50,6 +50,14 @@
  * \f$x = 0\f$). Each law below lists its residuals in the order of its
  * states and their nonzero derivatives.
  *
+ * ### Post-processing variables
+ *
+ * A law may report further quantities at a material point that appear in
+ * none of its equations (output_names()). The blocks register them as
+ * post-processing variables, which are not solved for (see \ref
+ * Block::update_outputs), and fill them from the converged states with
+ * outputs().
+ *
  * Types (JSON `active_stress` object): `strain_independent`,
  * `strain_dependent`, `linear_series_spring`.
  */
@@ -76,6 +84,26 @@ class ActiveStress : public ParameterHolder {
    * @return State names in order
    */
   virtual std::vector<std::string> state_names() const = 0;
+
+  /**
+   * @brief Names of the post-processing variables at a material point
+   *
+   * @return Output names in order, empty if the law has none
+   */
+  virtual std::vector<std::string> output_names() const { return {}; }
+
+  /**
+   * @brief Post-processing variables at a material point
+   *
+   * @param a Converged states
+   * @param adot Converged state rates
+   * @param out Values, one per name in output_names()
+   */
+  virtual void outputs(const double* a, const double* adot, double* out) const {
+    (void)a;
+    (void)adot;
+    (void)out;
+  }
 
   /**
    * @brief Type of activation signal this law needs
@@ -178,7 +206,7 @@ class StrainIndependentActiveStress : public ActiveStress {
 /**
  * @brief Strain-dependent active stress model from \cite caruel13
  *
- * States \f$\tau, e_c, \tau_c, k_c, \omega, \sigma_c, \sigma_s, e_s\f$:
+ * States \f$\tau, e_c, \tau_c, k_c, \omega\f$:
  * \f[
  * \tau = E_s \frac{e_{1D} - e_c}{(1 + 2 e_c)^2}
  * \f]
@@ -198,8 +226,8 @@ class StrainIndependentActiveStress : public ActiveStress {
  * \dot{\tau}_c = -(|u|_+ + \omega |u|_- + \alpha |\dot{e}_c|) \tau_c + n_0
  * \sigma_0 |u|_+ + k_c \dot{e}_c
  * \f]
- * and the additional outputs (sarcomere stress, series element stress and
- * strain)
+ * and the post-processing variables `sigma_c`, `sigma_s`, `e_s` (sarcomere
+ * stress, series element stress and strain)
  * \f[
  * \sigma_c = \tau_c + \mu \dot{e}_c, \quad
  * \sigma_s = \tau (1 + 2 e_c), \quad
@@ -239,14 +267,7 @@ class StrainIndependentActiveStress : public ActiveStress {
  *   \f$\partial_\omega R_3 = -|u|_- k_c\f$;
  * - \f$R_4 = m_0 - \omega - \alpha_r\dot\omega\f$:
  *   \f$\partial_{e_c} R_4 = m_0'\f$, \f$\partial_\omega R_4 = -1\f$,
- *   \f$\partial_{\dot\omega} R_4 = -\alpha_r\f$;
- * - \f$R_5 = \mu\dot e_c + \tau_c - \sigma_c\f$:
- *   \f$\partial_{\dot e_c} R_5 = \mu\f$, \f$\partial_{\tau_c} R_5 = 1\f$,
- *   \f$\partial_{\sigma_c} R_5 = -1\f$;
- * - \f$R_6 = \tau g - \sigma_s\f$: \f$\partial_\tau R_6 = g\f$,
- *   \f$\partial_{e_c} R_6 = 2\tau\f$, \f$\partial_{\sigma_s} R_6 = -1\f$;
- * - \f$R_7 = \sigma_s/E_s - e_s\f$: \f$\partial_{\sigma_s} R_7 = 1/E_s\f$,
- *   \f$\partial_{e_s} R_7 = -1\f$.
+ *   \f$\partial_{\dot\omega} R_4 = -\alpha_r\f$.
  *
  * Parameters: `E_s`, `mu`, `alpha_r`, `alpha`, `k_0`, `sigma_0`, `n0_e_c`,
  * `n0_values`, `m0_e_c`, `m0_values`
@@ -265,11 +286,14 @@ class StrainDependentActiveStress : public ActiveStress {
                       {"m0_e_c", InputParameter(false, true)},
                       {"m0_values", InputParameter(false, true)}}) {}
 
-  int num_states() const override { return 8; }
+  int num_states() const override { return 5; }
   std::vector<std::string> state_names() const override {
-    return {"active_stress", "e_c",     "tau_c",   "k_c",
-            "omega",         "sigma_c", "sigma_s", "e_s"};
+    return {"active_stress", "e_c", "tau_c", "k_c", "omega"};
   }
+  std::vector<std::string> output_names() const override {
+    return {"sigma_c", "sigma_s", "e_s"};
+  }
+  void outputs(const double* a, const double* adot, double* out) const override;
   ActivationSignalType required_signal_type() const override {
     return ActivationSignalType::rate;
   }

@@ -209,6 +209,10 @@
  *   DOFs \f$w=\dot\zeta\f$
  * * `pmix_<e>` - Element hydrostatic pressure \f$p_e\f$ (P0 mixed u/p)
  *
+ * The post-processing variables of the active stress law follow at each
+ * quadrature point (e.g. `sigma_c_<q>`, `sigma_s_<q>`, `e_s_<q>` for
+ * `strain_dependent`); they appear in no equation.
+ *
  * (node index `A` runs from 0 at the endocardium \f$R_i\f$ to `num_elements`
  * at the epicardium \f$R_e\f$.)
  */
@@ -285,6 +289,17 @@ class ChamberCylinder : public Block {
       SparseSystem& system, std::vector<double>& parameters,
       const Eigen::Matrix<double, Eigen::Dynamic, 1>& y,
       const Eigen::Matrix<double, Eigen::Dynamic, 1>& dy) override;
+
+  /**
+   * @brief Compute the post-processing variables of the active stress law
+   * from the converged state
+   *
+   * @param y Accepted state vector
+   * @param ydot Accepted derivative of the state vector
+   */
+  void update_outputs(
+      Eigen::Matrix<double, Eigen::Dynamic, 1>& y,
+      const Eigen::Matrix<double, Eigen::Dynamic, 1>& ydot) override;
 
   /**
    * @brief Number of triplets of element

@@ -165,13 +165,18 @@
  * * `stress` - Spherical stress \f$S\f$
  * * `active_stress` - Active stress \f$\tau\f$
  * * `volume` - Chamber volume \f$V\f$
+ *
+ * Active stress models may introduce additional internal variables (e.g.
+ * `e_c`, `tau_c`, `k_c`, `omega` for the `strain_dependent` model, see
+ * \ref ActiveStress).
+ *
+ * ### Post-processing variables
+ *
  * * `passive_stress` - Passive (elastic + viscous) stress
  * \f$S_\text{pas} = S - \tau\f$
  *
- * Active stress models may introduce additional internal variables (e.g.
- * `e_c`, `tau_c`, `k_c`, `omega`, `sigma_c`, `sigma_s`, `e_s` for the
- * `strain_dependent` model, see
- * \ref ActiveStress).
+ * The `strain_dependent` active stress model adds `sigma_c`, `sigma_s`
+ * and `e_s`. None of these appears in a governing equation.
  *
  */
 class ChamberSphere : public Block {
@@ -246,6 +251,16 @@ class ChamberSphere : public Block {
       const Eigen::Matrix<double, Eigen::Dynamic, 1>& y,
       const Eigen::Matrix<double, Eigen::Dynamic, 1>& dy) override;
 
+  /**
+   * @brief Compute the post-processing variables from the converged state
+   *
+   * @param y Accepted state vector
+   * @param ydot Accepted derivative of the state vector
+   */
+  void update_outputs(
+      Eigen::Matrix<double, Eigen::Dynamic, 1>& y,
+      const Eigen::Matrix<double, Eigen::Dynamic, 1>& ydot) override;
+
   void set_activation_function(std::unique_ptr<ActivationFunction> af) override;
 
   void set_active_stress(std::unique_ptr<ActiveStress> as) override;
@@ -262,9 +277,9 @@ class ChamberSphere : public Block {
   std::unique_ptr<Material> material_;
 
   /// Global variable index of state i of the active stress law: state 0 is
-  /// active_stress (7), the further states follow the 10 core variables. The
-  /// law's equations follow the 7 core equations.
-  int law_var(int i) const { return global_var_ids[i == 0 ? 7 : 10 + i - 1]; }
+  /// active_stress (7), the further states follow the 9 core variables. The
+  /// law's equations follow the 6 core equations.
+  int law_var(int i) const { return global_var_ids[i == 0 ? 7 : 9 + i - 1]; }
 
   /**
    * @brief Number of triplets of element

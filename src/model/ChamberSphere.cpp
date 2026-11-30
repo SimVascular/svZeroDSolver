@@ -71,16 +71,24 @@ void ChamberSphere::setup_dofs(DOFHandler& dofhandler) {
         " one.");
   }
 
-  std::list<std::string> internal_var_names = {
-      "radius", "velo", "stress", "active_stress", "volume", "passive_stress"};
+  std::list<std::string> internal_var_names = {"radius", "velo", "stress",
+                                               "active_stress", "volume"};
   const std::vector<std::string> states = active_stress_->state_names();
   for (size_t i = 1; i < states.size(); i++) {
     internal_var_names.push_back(states[i]);
   }
 
-  const int num_equations = 7 + active_stress_->num_states();
+  // The passive stress is the total minus the active one, and the active
+  // stress law may add more quantities that no equation reads back
+  std::list<std::string> output_var_names = {"passive_stress"};
+  for (const auto& name : active_stress_->output_names()) {
+    output_var_names.push_back(name);
+  }
 
-  Block::setup_dofs_(dofhandler, num_equations, internal_var_names);
+  const int num_equations = 6 + active_stress_->num_states();
+
+  Block::setup_dofs_(dofhandler, num_equations, internal_var_names,
+                     output_var_names);
 }
 
 void ChamberSphere::update_constant(SparseSystem& system,
@@ -110,11 +118,6 @@ void ChamberSphere::update_constant(SparseSystem& system,
   // pressure equality
   system.F.coeffRef(global_eqn_ids[5], global_var_ids[0]) = 1;
   system.F.coeffRef(global_eqn_ids[5], global_var_ids[2]) = -1;
-
-  // passive stress (total stress minus active stress)
-  system.F.coeffRef(global_eqn_ids[6], global_var_ids[9]) = -1;
-  system.F.coeffRef(global_eqn_ids[6], global_var_ids[6]) = 1;
-  system.F.coeffRef(global_eqn_ids[6], global_var_ids[7]) = -1;
 }
 
 void ChamberSphere::update_time(SparseSystem& system,
@@ -190,13 +193,40 @@ void ChamberSphere::update_solution(
   ActiveStress::Linearization lin;
   active_stress_->linearize(a.data(), adot.data(), lambda, lin);
   for (int i = 0; i < n; i++) {
-    const int eqn = global_eqn_ids[7 + i];
+    const int eqn = global_eqn_ids[6 + i];
     system.C.coeffRef(eqn) = lin.R[i];
     for (int j = 0; j < n; j++) {
       system.dC_dy.coeffRef(eqn, law_var(j)) = lin.dR_da[i * n + j];
       system.dC_dydot.coeffRef(eqn, law_var(j)) = lin.dR_dadot[i * n + j];
     }
     system.dC_dy.coeffRef(eqn, global_var_ids[4]) = lin.dR_dlambda[i] / radius0;
+  }
+}
+
+void ChamberSphere::update_outputs(
+    Eigen::Matrix<double, Eigen::Dynamic, 1>& y,
+    const Eigen::Matrix<double, Eigen::Dynamic, 1>& ydot) {
+  // The post-processing variables are the last entries of global_var_ids,
+  // this block's own first and the active stress law's after it
+  const int base =
+      static_cast<int>(global_var_ids.size() - output_var_names.size());
+
+  // passive stress (total stress minus active stress)
+  y[global_var_ids[base]] = y[global_var_ids[6]] - y[global_var_ids[7]];
+
+  const int n = active_stress_->num_states();
+  const int n_out = static_cast<int>(output_var_names.size()) - 1;
+  if (n_out == 0) {
+    return;
+  }
+  std::vector<double> a(n), adot(n), out(n_out);
+  for (int i = 0; i < n; i++) {
+    a[i] = y[law_var(i)];
+    adot[i] = ydot[law_var(i)];
+  }
+  active_stress_->outputs(a.data(), adot.data(), out.data());
+  for (int i = 0; i < n_out; i++) {
+    y[global_var_ids[base + 1 + i]] = out[i];
   }
 }
 

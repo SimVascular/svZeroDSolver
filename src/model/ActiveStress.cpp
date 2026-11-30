@@ -87,8 +87,7 @@ void StrainDependentActiveStress::linearize(const double* a, const double* adot,
   const auto& n0_v = params_vec_.at("n0_values");
   const auto& m0_e = params_vec_.at("m0_e_c");
   const auto& m0_v = params_vec_.at("m0_values");
-  const double tau = a[0], e_c = a[1], tau_c = a[2], k_c = a[3], omega = a[4],
-               sigma_c = a[5], sigma_s = a[6], e_s = a[7];
+  const double tau = a[0], e_c = a[1], tau_c = a[2], k_c = a[3], omega = a[4];
   const double de_c_dt = adot[1];
   const double n0 = linear_interpolate(e_c, n0_e, n0_v);
   const double dn0 = linear_interpolate_slope(e_c, n0_e, n0_v);
@@ -101,7 +100,7 @@ void StrainDependentActiveStress::linearize(const double* a, const double* adot,
   const double um = std::abs(u_minus_);
   const double decay = alpha * std::abs(de_c_dt) + omega * um;
   const double sgn = alpha * sign(de_c_dt);
-  const int n = 8;
+  const int n = 5;
   lin.reset(n);
   // active stress
   lin.R[0] = E_s * (e_1D - e_c) / g2 - tau;
@@ -137,20 +136,19 @@ void StrainDependentActiveStress::linearize(const double* a, const double* adot,
   lin.dR_da[4 * n + 1] = dm0;
   lin.dR_da[4 * n + 4] = -1.0;
   lin.dR_dadot[4 * n + 4] = -alpha_r;
+}
+
+void StrainDependentActiveStress::outputs(const double* a, const double* adot,
+                                          double* out) const {
+  const double E_s = params_.at("E_s");
+  const double mu = params_.at("mu");
+  const double tau = a[0], e_c = a[1], tau_c = a[2];
   // sarcomere stress
-  lin.R[5] = mu * de_c_dt + tau_c - sigma_c;
-  lin.dR_dadot[5 * n + 1] = mu;
-  lin.dR_da[5 * n + 2] = 1.0;
-  lin.dR_da[5 * n + 5] = -1.0;
+  out[0] = tau_c + mu * adot[1];
   // series element stress
-  lin.R[6] = tau * g - sigma_s;
-  lin.dR_da[6 * n + 0] = g;
-  lin.dR_da[6 * n + 1] = 2.0 * tau;
-  lin.dR_da[6 * n + 6] = -1.0;
+  out[1] = tau * (1.0 + 2.0 * e_c);
   // series element strain
-  lin.R[7] = sigma_s / E_s - e_s;
-  lin.dR_da[7 * n + 6] = 1.0 / E_s;
-  lin.dR_da[7 * n + 7] = -1.0;
+  out[2] = out[1] / E_s;
 }
 
 // ============================================================

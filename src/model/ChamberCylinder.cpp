@@ -231,7 +231,14 @@ void ChamberCylinder::setup_dofs(DOFHandler& dofhandler) {
   const int n_vel = 3 * n_node + 2;
   const int n_pmix = n_ele;
   n_eqn = 3 * n_node + 2 + n_active_var() + 3 + n_vel + n_pmix;
-  Block::setup_dofs_(dofhandler, n_eqn, int_names);
+
+  // Post-processing variables of the active stress law per quadrature point
+  std::list<std::string> out_names;
+  for (int q = 0; q < n_quad; q++) {
+    for (const auto& name : active_stress_->output_names())
+      out_names.push_back(name + "_" + std::to_string(q));
+  }
+  Block::setup_dofs_(dofhandler, n_eqn, int_names, out_names);
   n_var = 4 + 3 * n_node + 2 + n_active_var() + 1 + n_vel + n_pmix;
 
   // Local tangents; their sparsity pattern is recorded by the first assembly
@@ -712,6 +719,30 @@ void ChamberCylinder::update_solution(
     system.dC_dydot.coeffRef(global_eqn_ids[i / n_var],
                              global_var_ids[i % n_var]) = Kd_[i];
     Kd_[i] = 0.0;
+  }
+}
+
+void ChamberCylinder::update_outputs(
+    Eigen::Matrix<double, Eigen::Dynamic, 1>& y,
+    const Eigen::Matrix<double, Eigen::Dynamic, 1>& ydot) {
+  // Post-processing variables of the active stress law at each quadrature
+  // point, the last entries of global_var_ids
+  const int n_out = static_cast<int>(active_stress_->output_names().size());
+  if (n_out == 0) {
+    return;
+  }
+  const int base =
+      static_cast<int>(global_var_ids.size() - output_var_names.size());
+  std::vector<double> a(n_law), adot(n_law), out(n_out);
+  for (int q = 0; q < n_quad; q++) {
+    for (int i = 0; i < n_law; i++) {
+      a[i] = y[global_var_ids[i_law(q, i)]];
+      adot[i] = ydot[global_var_ids[i_law(q, i)]];
+    }
+    active_stress_->outputs(a.data(), adot.data(), out.data());
+    for (int k = 0; k < n_out; k++) {
+      y[global_var_ids[base + n_out * q + k]] = out[k];
+    }
   }
 }
 

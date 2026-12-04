@@ -571,21 +571,21 @@
   ],
   "valves": [
     {
-      "type": "PiecewiseValve",
+      "type": "ValveDiode",
       "name": "TV",
       "params": {
-        "Rmin": 6.666,
-        "Rmax": 10000.0,
+        "R_forward": 6.666,
+        "R_reverse": 10000.0,
         "upstream_block": "RA",
         "downstream_block": "RV"
       }
     },
     {
-      "type": "PiecewiseValve",
+      "type": "ValveDiode",
       "name": "PV",
       "params": {
-        "Rmin": 6.666,
-        "Rmax": 10000.0,
+        "R_forward": 6.666,
+        "R_reverse": 10000.0,
         "upstream_block": "RV",
         "downstream_block": "MPA"
       }

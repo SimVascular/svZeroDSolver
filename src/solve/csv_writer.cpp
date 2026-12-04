@@ -47,7 +47,7 @@ std::string to_vessel_csv(const std::vector<double>& times,
         dynamic_cast<const ChamberSphere*>(block) == nullptr &&
         dynamic_cast<const ChamberCylinder*>(block) == nullptr &&
         dynamic_cast<const LinearElastanceChamber*>(block) == nullptr &&
-        dynamic_cast<const PiecewiseValve*>(block) == nullptr &&
+        dynamic_cast<const ValveDiode*>(block) == nullptr &&
         dynamic_cast<const BloodVesselCRL*>(block) == nullptr) {
       continue;
     }

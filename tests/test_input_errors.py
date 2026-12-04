@@ -106,7 +106,7 @@ def test_misspelled_bc_type_connected_to_coupling_block():
             "closed_loop_type",
             "ClosedLoopHeartAndPulmonary",
         ),
-        ("chamber_sphere", "valves", 0, "type", "PiecewiseValve, ValveTanh"),
+        ("chamber_sphere", "valves", 0, "type", "ValveDiode, ValveTanh"),
         ("chamber_sphere", "chambers", 0, "type", None),
         (COUPLED_CASE, "external_solver_coupling_blocks", 0, "type", None),
     ],
@@ -182,3 +182,35 @@ def test_coupling_block_invalid_location():
         "'inelt'. Valid location values are: inlet, outlet."
         in load_error_message(config)
     )
+
+
+@pytest.mark.parametrize(
+    "params, expected",
+    [
+        ({"R_forward": 0.0}, "'valve': R_forward must be positive, got 0."),
+        ({"R_forward": -100.0}, "'valve': R_forward must be positive, got -100."),
+        # A non-positive R_reverse used to be read as a valve that does not
+        # leak, silently ignoring what the user asked for
+        (
+            {"R_reverse": 0.0},
+            "'valve': R_reverse must exceed R_forward, got R_reverse = 0.",
+        ),
+        (
+            {"R_reverse": -2000.0},
+            "'valve': R_reverse must exceed R_forward, got R_reverse = -2000.",
+        ),
+        (
+            {"R_reverse": 100.0},
+            "'valve': R_reverse must exceed R_forward, got R_reverse = 100.",
+        ),
+        # eps only ever enters as eps^2, so a negative one would run and give
+        # the same answer as its absolute value
+        ({"eps": -1.0}, "'valve': eps must not be negative, got -1."),
+    ],
+)
+def test_valve_diode_invalid_parameters(params, expected):
+    """ValveDiode rejects resistances and a smoothing pressure it cannot use."""
+    config = load_case("valve_diode_regurgitant")
+    config["valves"][0]["params"].update(params)
+    message = load_error_message(config)
+    assert "ValveDiode " + expected in message

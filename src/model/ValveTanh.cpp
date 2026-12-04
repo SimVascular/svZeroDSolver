@@ -19,12 +19,12 @@ void ValveTanh::update_constant(SparseSystem& system,
   // global_eqn_ids: number of rows in the matrix, set in setup_dofs
   // global_var_ids: number of columns, organized as pressure and flow of all
   // inlets and then all outlets of the block
-  double Rmin = parameters[global_param_ids[ParamId::RMIN]];
-  double Rmax = parameters[global_param_ids[ParamId::RMAX]];
+  double R_forward = parameters[global_param_ids[ParamId::R_FORWARD]];
+  double R_reverse = parameters[global_param_ids[ParamId::R_REVERSE]];
   system.F.coeffRef(global_eqn_ids[0], global_var_ids[0]) = 1.0;
   system.F.coeffRef(global_eqn_ids[0], global_var_ids[2]) = -1.0;
   system.F.coeffRef(global_eqn_ids[0], global_var_ids[1]) =
-      -0.5 * (Rmax + Rmin);
+      -0.5 * (R_reverse + R_forward);
   system.F.coeffRef(global_eqn_ids[1], global_var_ids[1]) = 1.0;
   system.F.coeffRef(global_eqn_ids[1], global_var_ids[3]) = -1.0;
 }
@@ -51,21 +51,22 @@ void ValveTanh::update_solution(
   double p_out = y[global_var_ids[2]];
   double q_in = y[global_var_ids[1]];
   // Get parameters
-  double Rmin = parameters[global_param_ids[ParamId::RMIN]];
-  double Rmax = parameters[global_param_ids[ParamId::RMAX]];
+  double R_forward = parameters[global_param_ids[ParamId::R_FORWARD]];
+  double R_reverse = parameters[global_param_ids[ParamId::R_REVERSE]];
   double steep = parameters[global_param_ids[ParamId::STEEPNESS]];
 
   // Helper function
   double fun_tanh = tanh(steep * (p_out - p_in));
 
   // Nonlinear term
-  system.C(global_eqn_ids[0]) = -0.5 * q_in * (Rmax - Rmin) * fun_tanh;
+  system.C(global_eqn_ids[0]) =
+      -0.5 * q_in * (R_reverse - R_forward) * fun_tanh;
 
   // Derivatives of non-linear terms
   system.dC_dy.coeffRef(global_eqn_ids[0], global_var_ids[0]) =
-      0.5 * q_in * (Rmax - Rmin) * steep * (1.0 - pow(fun_tanh, 2));
+      0.5 * q_in * (R_reverse - R_forward) * steep * (1.0 - pow(fun_tanh, 2));
   system.dC_dy.coeffRef(global_eqn_ids[0], global_var_ids[1]) =
-      -0.5 * (Rmax - Rmin) * fun_tanh;
+      -0.5 * (R_reverse - R_forward) * fun_tanh;
   system.dC_dy.coeffRef(global_eqn_ids[0], global_var_ids[2]) =
-      -0.5 * q_in * (Rmax - Rmin) * steep * (1.0 - pow(fun_tanh, 2));
+      -0.5 * q_in * (R_reverse - R_forward) * steep * (1.0 - pow(fun_tanh, 2));
 }

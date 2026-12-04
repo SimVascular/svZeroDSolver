@@ -41,7 +41,7 @@ def test_parameter_handler_rejects_unknown_parameter_names(tmp_path):
                         "vessel_length": 10.0,
                     }
                 ],
-                "valves": [{"name": "MV", "params": {"Rmin": 0.1}}],
+                "valves": [{"name": "MV", "params": {"R_forward": 0.1}}],
                 "boundary_conditions": [{"bc_name": "OUT", "bc_values": {"R": 5.0}}],
                 "simulation_parameters": {"density": 1.06},
                 "initial_condition": {"pressure": 80.0},

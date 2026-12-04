@@ -189,7 +189,8 @@
  * `activation_function` object (see \ref ActivationFunction). With the
  * active stress `linear_series_spring`, \f$\alpha>0\f$ (its velocity-dependent
  * bond destruction, 12 in the paper) and piecewise-linear valves
- * (PiecewiseValve), plain generalized-\f$\alpha\f$ may not converge: both
+ * (\ref ValveDiode with `eps` = 0), plain generalized-\f$\alpha\f$ may not
+ * converge: both
  * switch abruptly, at
  * \f$\dot e_c=0\f$ and at valve opening and closing. The simulation parameter
  * `"integrator": "stiff"` (StiffIntegrator) then converges.

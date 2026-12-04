@@ -8,7 +8,7 @@
 #define SVZERODSOLVER_MODEL_VALVEDIODE_HPP_
 
 #include <math.h>
-x
+
 #include <limits>
 
 #include "Block.h"

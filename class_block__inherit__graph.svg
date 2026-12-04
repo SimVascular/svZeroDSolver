@@ -272,9 +272,9 @@
 <!-- Node20 -->
 <g id="Node000020" class="node">
 <title>Node20</title>
-<g id="a_Node000020"><a xlink:href="class_piecewise_valve.html" target="_top" xlink:title="Valve (tanh) block.">
-<polygon fill="white" stroke="#666666" points="188.38,-204.25 102.62,-204.25 102.62,-185 188.38,-185 188.38,-204.25"/>
-<text text-anchor="middle" x="145.5" y="-190.75" font-family="Helvetica,sans-Serif" font-size="10.00">PiecewiseValve</text>
+<g id="a_Node000020"><a xlink:href="class_pressure_reference_b_c.html" target="_top" xlink:title="Pressure reference boundary condition.">
+<polygon fill="white" stroke="#666666" points="201.88,-204.25 89.12,-204.25 89.12,-185 201.88,-185 201.88,-204.25"/>
+<text text-anchor="middle" x="145.5" y="-190.75" font-family="Helvetica,sans-Serif" font-size="10.00">PressureReferenceBC</text>
 </a>
 </g>
 </g>
@@ -282,7 +282,7 @@
 <g id="edge19_Node000001_Node000020" class="edge">
 <title>Node1&#45;&gt;Node20</title>
 <g id="a_edge19_Node000001_Node000020"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M23.26,-339.47C27.27,-307.31 39.6,-246.29 76.75,-212.62 83.87,-206.17 93.05,-201.98 102.34,-199.28"/>
+<path fill="none" stroke="#63b8ff" d="M23.26,-339.47C27.27,-307.31 39.6,-246.29 76.75,-212.62 80.36,-209.36 84.49,-206.67 88.9,-204.46"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="19.81,-338.8 22.22,-349.12 26.77,-339.55 19.81,-338.8"/>
 </a>
 </g>
@@ -290,9 +290,9 @@
 <!-- Node21 -->
 <g id="Node000021" class="node">
 <title>Node21</title>
-<g id="a_Node000021"><a xlink:href="class_pressure_reference_b_c.html" target="_top" xlink:title="Pressure reference boundary condition.">
-<polygon fill="white" stroke="#666666" points="201.88,-167.25 89.12,-167.25 89.12,-148 201.88,-148 201.88,-167.25"/>
-<text text-anchor="middle" x="145.5" y="-153.75" font-family="Helvetica,sans-Serif" font-size="10.00">PressureReferenceBC</text>
+<g id="a_Node000021"><a xlink:href="class_resistance_b_c.html" target="_top" xlink:title="Resistance boundary condition.">
+<polygon fill="white" stroke="#666666" points="184.62,-167.25 106.38,-167.25 106.38,-148 184.62,-148 184.62,-167.25"/>
+<text text-anchor="middle" x="145.5" y="-153.75" font-family="Helvetica,sans-Serif" font-size="10.00">ResistanceBC</text>
 </a>
 </g>
 </g>
@@ -300,7 +300,7 @@
 <g id="edge20_Node000001_Node000021" class="edge">
 <title>Node1&#45;&gt;Node21</title>
 <g id="a_edge20_Node000001_Node000021"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M21.38,-339.49C22.58,-301.2 30.78,-220.18 76.75,-175.62 80.25,-172.24 84.3,-169.47 88.66,-167.21"/>
+<path fill="none" stroke="#63b8ff" d="M21.38,-339.49C22.58,-301.2 30.78,-220.18 76.75,-175.62 84.61,-168 95.32,-163.51 105.9,-160.9"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="17.88,-339.36 21.22,-349.41 24.88,-339.47 17.88,-339.36"/>
 </a>
 </g>
@@ -308,9 +308,9 @@
 <!-- Node22 -->
 <g id="Node000022" class="node">
 <title>Node22</title>
-<g id="a_Node000022"><a xlink:href="class_resistance_b_c.html" target="_top" xlink:title="Resistance boundary condition.">
-<polygon fill="white" stroke="#666666" points="184.62,-130.25 106.38,-130.25 106.38,-111 184.62,-111 184.62,-130.25"/>
-<text text-anchor="middle" x="145.5" y="-116.75" font-family="Helvetica,sans-Serif" font-size="10.00">ResistanceBC</text>
+<g id="a_Node000022"><a xlink:href="class_resistive_junction.html" target="_top" xlink:title="ResistiveJunction.">
+<polygon fill="white" stroke="#666666" points="192.12,-130.25 98.88,-130.25 98.88,-111 192.12,-111 192.12,-130.25"/>
+<text text-anchor="middle" x="145.5" y="-116.75" font-family="Helvetica,sans-Serif" font-size="10.00">ResistiveJunction</text>
 </a>
 </g>
 </g>
@@ -318,7 +318,7 @@
 <g id="edge21_Node000001_Node000022" class="edge">
 <title>Node1&#45;&gt;Node22</title>
 <g id="a_edge21_Node000001_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M23.93,-339.26C30.33,-289.37 48.54,-167.26 76.75,-138.62 84.52,-130.73 95.33,-126.18 106.03,-123.58"/>
+<path fill="none" stroke="#63b8ff" d="M23.93,-339.26C30.33,-289.37 48.54,-167.26 76.75,-138.62 82.73,-132.56 90.5,-128.46 98.64,-125.71"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="20.48,-338.68 22.72,-349.03 27.42,-339.54 20.48,-338.68"/>
 </a>
 </g>
@@ -326,9 +326,9 @@
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="class_resistive_junction.html" target="_top" xlink:title="ResistiveJunction.">
-<polygon fill="white" stroke="#666666" points="192.12,-93.25 98.88,-93.25 98.88,-74 192.12,-74 192.12,-93.25"/>
-<text text-anchor="middle" x="145.5" y="-79.75" font-family="Helvetica,sans-Serif" font-size="10.00">ResistiveJunction</text>
+<g id="a_Node000023"><a xlink:href="class_valve_diode.html" target="_top" xlink:title="Valve (regularized diode) block.">
+<polygon fill="white" stroke="#666666" points="178.25,-93.25 112.75,-93.25 112.75,-74 178.25,-74 178.25,-93.25"/>
+<text text-anchor="middle" x="145.5" y="-79.75" font-family="Helvetica,sans-Serif" font-size="10.00">ValveDiode</text>
 </a>
 </g>
 </g>
@@ -336,7 +336,7 @@
 <g id="edge22_Node000001_Node000023" class="edge">
 <title>Node1&#45;&gt;Node23</title>
 <g id="a_edge22_Node000001_Node000023"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M23.09,-339.49C28,-283.99 43.95,-136.07 76.75,-101.62 82.62,-95.46 90.35,-91.31 98.48,-88.55"/>
+<path fill="none" stroke="#63b8ff" d="M23.09,-339.49C28,-283.99 43.95,-136.07 76.75,-101.62 85.98,-91.93 99.79,-87.24 112.53,-85.05"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="19.62,-338.91 22.26,-349.17 26.6,-339.5 19.62,-338.91"/>
 </a>
 </g>

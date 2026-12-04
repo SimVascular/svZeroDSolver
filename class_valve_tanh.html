@@ -115,9 +115,9 @@ Inheritance diagram for ValveTanh:</div>
 <tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
 Public Types</h2></td></tr>
 <tr class="memitem:aed587a7809bf2e7f74cc5fa0100c1be1" id="r_aed587a7809bf2e7f74cc5fa0100c1be1"><td class="memItemLeft">enum &#160;</td><td class="memItemRight"><a class="el" href="#aed587a7809bf2e7f74cc5fa0100c1be1">ParamId</a> { <br />
-&#160;&#160;<b>RMAX</b> = 0
+&#160;&#160;<b>R_REVERSE</b> = 0
 , <br />
-&#160;&#160;<b>RMIN</b> = 1
+&#160;&#160;<b>R_FORWARD</b> = 1
 , <br />
 &#160;&#160;<b>STEEPNESS</b> = 2
 <br />
@@ -216,83 +216,83 @@ Public Attributes</h2></td></tr>
 <div class="textblock"><p>Valve (tanh) block. </p>
 <p>Models the pressure drop across a diode-like valve, which is implemented as a non-linear hyperbolic-tangent resistor. See <a class="el" href="citelist.html#CITEREF_pfaller2019importance">[7]</a> (equations 16 and 22).</p>
 <p class="formulaDsp">
-<picture><source srcset="form_154_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\begin{circuitikz} \draw
+<picture><source srcset="form_210_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\begin{circuitikz} \draw
 node[left] {$Q_{in}$} [-latex] (0,0) -- (0.8,0);
 \draw (1,0) node[anchor=south]{$P_{in}$}
 to [D, l=$R_v$, *-*] (3,0)
 node[anchor=south]{$P_{out}$};
 \end{circuitikz}
-\&zwj;]" src="form_154.png" width="212" height="62"/></picture>
+\&zwj;]" src="form_210.png" width="212" height="62"/></picture>
 </p>
 <h3>Governing equations</h3>
 <p class="formulaDsp">
-<picture><source srcset="form_183_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[P_{in}-P_{out}-Q_{in}\left[R_{min} +
-(R_{max}-R_{min})\frac{1}{2}\left[1+tanh\{k(P_{out}-P{in})\}\right]\right]=0
-\&zwj;]" src="form_183.png" width="617" height="47"/></picture>
+<picture><source srcset="form_211_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[P_{in}-P_{out}-Q_{in}\left[R_{fwd} +
+(R_{rev}-R_{fwd})\frac{1}{2}\left[1+tanh\{k(P_{out}-P{in})\}\right]\right]=0
+\&zwj;]" src="form_211.png" width="609" height="47"/></picture>
 </p>
 <p class="formulaDsp">
-<picture><source srcset="form_156_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[Q_{in}-Q_{out}=0
-\&zwj;]" src="form_156.png" width="126" height="19"/></picture>
+<picture><source srcset="form_202_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[Q_{in}-Q_{out}=0
+\&zwj;]" src="form_202.png" width="126" height="19"/></picture>
 </p>
 <p class="formulaDsp">
-<picture><source srcset="form_184_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\text{valve\_status} = \frac{1}{2}\left(1+tanh\{k(P_{out}-P{in})\}\right)
-\&zwj;]" src="form_184.png" width="356" height="39"/></picture>
+<picture><source srcset="form_212_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\text{valve\_status} = \frac{1}{2}\left(1+tanh\{k(P_{out}-P{in})\}\right)
+\&zwj;]" src="form_212.png" width="356" height="39"/></picture>
 </p>
 <h3>Local contributions</h3>
 <p class="formulaDsp">
-<picture><source srcset="form_185_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\mathbf{y}^{e}=\left[\begin{array}{llll}P_{in} &amp; Q_{in} &amp;
-P_{out} &amp; Q_{out} \end{array}\right]^{T} \&zwj;]" src="form_185.png" width="278" height="28"/></picture>
+<picture><source srcset="form_204_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\mathbf{y}^{e}=\left[\begin{array}{llll}P_{in} &amp; Q_{in} &amp;
+P_{out} &amp; Q_{out} \end{array}\right]^{T} \&zwj;]" src="form_204.png" width="278" height="28"/></picture>
 </p>
 <p class="formulaDsp">
-<picture><source srcset="form_186_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\mathbf{E}^{e}=\mathbf{0}
-\&zwj;]" src="form_186.png" width="58" height="15"/></picture>
+<picture><source srcset="form_205_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\mathbf{E}^{e}=\mathbf{0}
+\&zwj;]" src="form_205.png" width="58" height="15"/></picture>
 </p>
 <p class="formulaDsp">
-<picture><source srcset="form_187_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\mathbf{F}^{e}=\left[\begin{array}{cccc}
-1 &amp; -(R_{max}+R_{min})/2.0 &amp; -1 &amp; 0\\
+<picture><source srcset="form_213_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\mathbf{F}^{e}=\left[\begin{array}{cccc}
+1 &amp; -(R_{rev}+R_{fwd})/2.0 &amp; -1 &amp; 0\\
 0 &amp;      1                 &amp;  0 &amp; -1
 \end{array}\right]
-\&zwj;]" src="form_187.png" width="366" height="47"/></picture>
+\&zwj;]" src="form_213.png" width="360" height="47"/></picture>
 </p>
 <p class="formulaDsp">
-<picture><source srcset="form_188_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\mathbf{c}^{e}=\left[\begin{array}{c}
--\frac{1}{2}Q_{in}(R_{max}-R_{min})tanh\{k(P_{out}-P_{in})\} \\
+<picture><source srcset="form_214_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\mathbf{c}^{e}=\left[\begin{array}{c}
+-\frac{1}{2}Q_{in}(R_{rev}-R_{fwd})tanh\{k(P_{out}-P_{in})\} \\
 0
 \end{array}\right]
-\&zwj;]" src="form_188.png" width="426" height="47"/></picture>
+\&zwj;]" src="form_214.png" width="418" height="47"/></picture>
 </p>
 <p class="formulaDsp">
-<picture><source srcset="form_189_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\left(\frac{\partial\mathbf{c}}{\partial\mathbf{y}}\right)^{e} =
+<picture><source srcset="form_215_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\left(\frac{\partial\mathbf{c}}{\partial\mathbf{y}}\right)^{e} =
 \left[\begin{array}{cccc}
 A &amp; B &amp;  C &amp; 0\\
 0 &amp; 0 &amp;  0 &amp; 0
-\end{array}\right] \&zwj;]" src="form_189.png" width="229" height="49"/></picture>
+\end{array}\right] \&zwj;]" src="form_215.png" width="229" height="49"/></picture>
 </p>
 <p> where,    </p><p class="formulaDsp">
-<picture><source srcset="form_190_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[A = \frac{1}{2} k Q_{in}
-(R_{max}-R_{min})\left[1-tanh^2\{k(P_{out}-P_{in})\}\right] \\
-\&zwj;]" src="form_190.png" width="443" height="39"/></picture>
+<picture><source srcset="form_216_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[A = \frac{1}{2} k Q_{in}
+(R_{rev}-R_{fwd})\left[1-tanh^2\{k(P_{out}-P_{in})\}\right] \\
+\&zwj;]" src="form_216.png" width="435" height="39"/></picture>
 </p>
    <p class="formulaDsp">
-<picture><source srcset="form_191_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[B = -\frac{1}{2}(R_{max}-R_{min})tanh\{k(P_{out}-P_{in})\} \\
-\&zwj;]" src="form_191.png" width="362" height="39"/></picture>
+<picture><source srcset="form_217_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[B = -\frac{1}{2}(R_{rev}-R_{fwd})tanh\{k(P_{out}-P_{in})\} \\
+\&zwj;]" src="form_217.png" width="354" height="39"/></picture>
 </p>
     <p class="formulaDsp">
-<picture><source srcset="form_192_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[C = -\frac{1}{2} k Q_{in}
-(R_{max}-R_{min})\left[1-tanh^2\{k(P_{out}-P_{in})\}\right]
-\&zwj;]" src="form_192.png" width="458" height="39"/></picture>
+<picture><source srcset="form_218_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[C = -\frac{1}{2} k Q_{in}
+(R_{rev}-R_{fwd})\left[1-tanh^2\{k(P_{out}-P_{in})\}\right]
+\&zwj;]" src="form_218.png" width="450" height="39"/></picture>
 </p>
 <p>The valve status is a post-processing variable, see <a class="el" href="class_d_o_f_handler.html#ae6c75682c800e3e4acea7b6253ecfa20" title="Register a new post-processing variable at the DOFHandler.">DOFHandler::register_output_variable</a>: it has no equation and is computed from the converged state in <a class="el" href="#a5225193bbb34d663be09f26b5514dd43" title="update_outputs">update_outputs</a>.</p>
 <p class="formulaDsp">
-<picture><source srcset="form_193_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\left(\frac{\partial\mathbf{c}}{\partial\dot{\mathbf{y}}}\right)^{e} =
+<picture><source srcset="form_219_dark.png" media="(prefers-color-scheme: dark)"/><img class="formulaDsp" alt="\&zwj;[\left(\frac{\partial\mathbf{c}}{\partial\dot{\mathbf{y}}}\right)^{e} =
  \mathbf{E}^{e}=\mathbf{0}
-\&zwj;]" src="form_193.png" width="143" height="49"/></picture>
+\&zwj;]" src="form_219.png" width="143" height="49"/></picture>
 </p>
 <h3>Parameters</h3>
 <p><a class="el" href="class_parameter.html" title="Model Parameter.">Parameter</a> sequence for constructing this block</p>
 <ul>
-<li><span class="tt">0</span> Rmax: Maximum (closed) valve resistance</li>
-<li><span class="tt">1</span> Rmin: Minimum (open) valve resistance</li>
+<li><span class="tt">0</span> R_reverse: Resistance to reverse flow, i.e. of the closed valve</li>
+<li><span class="tt">1</span> R_forward: Resistance to forward flow, i.e. of the open valve</li>
 <li><span class="tt">2</span> Steepness: Steepness of sigmoid function</li>
 <li><span class="tt">3</span> upstream_block: Name of block connected upstream</li>
 <li><span class="tt">4</span> downstream_block: Name of block connected downstream</li>
@@ -303,8 +303,8 @@ A &amp; B &amp;  C &amp; 0\\
         "type": "ValveTanh",
         "name": "valve",
         "params": {
-            "Rmax": 100000.0,
-            "Rmin": 100.0,
+            "R_reverse": 100000.0,
+            "R_forward": 100.0,
             "Steepness": 100.0,
             "upstream_block": "upstream_vessel",
             "downstream_block": "downstream_vessel"

@@ -104,7 +104,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
 <div class="textblock"><h1 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
 right_heart_pa example</h1>
 <p>For full svZeroDTuner usage and configuration guidance, see the svZeroDTuner guide on the docs site: <a href="https://simvascular.github.io/svZeroDSolver/tuner.html">https://simvascular.github.io/svZeroDSolver/tuner.html</a>.</p>
-<p>This example couples a prescribed venous inflow waveform to a right atrium and right ventricle model using <span class="tt"><a class="el" href="class_linear_elastance_chamber.html" title="Cardiac chamber with linear elastance (no inductor).">LinearElastanceChamber</a></span> blocks with <span class="tt">piecewise_cosine</span> activation and <span class="tt"><a class="el" href="class_piecewise_valve.html" title="Valve (tanh) block.">PiecewiseValve</a></span> blocks. The right ventricle ejects into a reduced-order pulmonary artery model with:</p>
+<p>This example couples a prescribed venous inflow waveform to a right atrium and right ventricle model using <span class="tt"><a class="el" href="class_linear_elastance_chamber.html" title="Cardiac chamber with linear elastance (no inductor).">LinearElastanceChamber</a></span> blocks with <span class="tt">piecewise_cosine</span> activation and <span class="tt"><a class="el" href="class_valve_diode.html" title="Valve (regularized diode) block.">ValveDiode</a></span> blocks. The right ventricle ejects into a reduced-order pulmonary artery model with:</p>
 <ul>
 <li>MPA: constant resistance</li>
 <li>RPA/LPA: resistance + stenosis coefficient + inductance</li>

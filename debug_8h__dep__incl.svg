@@ -146,9 +146,9 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="_piecewise_valve_8h.html" target="_top" xlink:title="model::PiecewiseValve source file">
-<polygon fill="white" stroke="#666666" points="328.25,-262.75 205.75,-262.75 205.75,-243.5 328.25,-243.5 328.25,-262.75"/>
-<text text-anchor="middle" x="267" y="-249.25" font-family="Helvetica,sans-Serif" font-size="10.00">model/PiecewiseValve.h</text>
+<g id="a_Node000013"><a xlink:href="_valve_diode_8h.html" target="_top" xlink:title="model::ValveDiode source file">
+<polygon fill="white" stroke="#666666" points="320.12,-262.75 217.88,-262.75 217.88,-243.5 320.12,-243.5 320.12,-262.75"/>
+<text text-anchor="middle" x="269" y="-249.25" font-family="Helvetica,sans-Serif" font-size="10.00">model/ValveDiode.h</text>
 </a>
 </g>
 </g>
@@ -156,8 +156,8 @@
 <g id="edge21_Node000001_Node000013" class="edge">
 <title>Node1&#45;&gt;Node13</title>
 <g id="a_edge21_Node000001_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M493.6,-297.84C442.81,-288.05 364.29,-272.9 314.29,-263.25"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="492.66,-301.23 503.14,-299.68 493.98,-294.35 492.66,-301.23"/>
+<path fill="none" stroke="#63b8ff" d="M493.34,-297.72C442.87,-287.91 365.27,-272.83 315.84,-263.23"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="492.64,-301.15 503.13,-299.63 493.98,-294.28 492.64,-301.15"/>
 </a>
 </g>
 </g>
@@ -365,8 +365,8 @@
 <g id="edge22_Node000013_Node000005" class="edge">
 <title>Node13&#45;&gt;Node5</title>
 <g id="a_edge22_Node000013_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M264.56,-231.88C263.71,-215.29 265.32,-192.14 278,-177 301.07,-149.46 341.62,-138.83 372.09,-134.77"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="261.05,-231.9 265.41,-241.55 268.02,-231.28 261.05,-231.9"/>
+<path fill="none" stroke="#63b8ff" d="M265.94,-231.94C264.6,-215.38 265.56,-192.25 278,-177 300.78,-149.07 341.59,-138.5 372.2,-134.57"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="262.43,-232.07 267.09,-241.59 269.38,-231.24 262.43,-232.07"/>
 </a>
 </g>
 </g>

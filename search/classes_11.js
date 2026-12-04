@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['valvetanh_0',['ValveTanh',['../class_valve_tanh.html',1,'']]]
+  ['valvediode_0',['ValveDiode',['../class_valve_diode.html',1,'']]],
+  ['valvetanh_1',['ValveTanh',['../class_valve_tanh.html',1,'']]]
 ];

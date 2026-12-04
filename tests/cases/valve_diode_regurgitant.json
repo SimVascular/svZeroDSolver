@@ -7,7 +7,7 @@
       "Pressure: P(t) = 2.5*SIN(2*PI()*t) + 2.2",
       "outlet:",
       "Resistance: Rd = 1000, Pd = 1.00",
-      "valve: Q = max(dP,0)/Rmin + min(dP,0)/Rmax, Rmin = 100, Rmax = 2000"
+      "valve: Q = max(dP,0)/R_forward + min(dP,0)/R_reverse, R_forward = 100, R_reverse = 2000"
     ]
   },
   "simulation_parameters": {
@@ -112,8 +112,8 @@
       "type": "ValveDiode",
       "name": "valve",
       "params": {
-        "Rmin": 100.0,
-        "Rmax": 2000.0,
+        "R_forward": 100.0,
+        "R_reverse": 2000.0,
         "upstream_block": "upstream_vessel",
         "downstream_block": "downstream_vessel"
       }

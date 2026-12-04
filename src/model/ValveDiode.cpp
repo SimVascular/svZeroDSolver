@@ -5,18 +5,37 @@
 #include "Model.h"
 
 double ValveDiode::get_beta(const std::vector<double>& parameters) const {
-  double rmin = parameters[global_param_ids[ParamId::RMIN]];
-  double rmax = parameters[global_param_ids[ParamId::RMAX]];
-  // A non-positive Rmax means an ideal closed valve: no reverse flow
-  return rmax > 0.0 ? rmin / rmax : 0.0;
+  double r_fwd = parameters[global_param_ids[ParamId::R_FORWARD]];
+  double r_rev = parameters[global_param_ids[ParamId::R_REVERSE]];
+  // R_reverse defaults to infinity, an ideal closed valve. IEEE-754 gives
+  // finite/infinity as exactly +0, so that valve does not leak at all
+  return r_fwd / r_rev;
 }
 
 void ValveDiode::setup_model_dependent_params() {
-  double rmin = model->get_parameter_value(global_param_ids[ParamId::RMIN]);
-  double rmax = model->get_parameter_value(global_param_ids[ParamId::RMAX]);
-  if (rmin <= 0.0 || (rmax > 0.0 && rmax <= rmin)) {
+  double r_fwd =
+      model->get_parameter_value(global_param_ids[ParamId::R_FORWARD]);
+  double r_rev =
+      model->get_parameter_value(global_param_ids[ParamId::R_REVERSE]);
+  double eps = model->get_parameter_value(global_param_ids[ParamId::EPS]);
+  if (r_fwd <= 0.0) {
     throw std::runtime_error("ValveDiode '" + get_name() +
-                             "': need Rmin > 0 and, if given, Rmax > Rmin.");
+                             "': R_forward must be positive, got " +
+                             std::to_string(r_fwd) + ".");
+  }
+  // R_reverse defaults to infinity, so this also rejects a negative or zero
+  // one instead of silently turning it into a valve that does not leak
+  if (r_rev <= r_fwd) {
+    throw std::runtime_error(
+        "ValveDiode '" + get_name() +
+        "': R_reverse must exceed R_forward, got R_reverse = " +
+        std::to_string(r_rev) + " and R_forward = " + std::to_string(r_fwd) +
+        ". Leave R_reverse out for a valve that does not leak.");
+  }
+  if (eps < 0.0) {
+    throw std::runtime_error("ValveDiode '" + get_name() +
+                             "': eps must not be negative, got " +
+                             std::to_string(eps) + ".");
   }
 }
 
@@ -28,13 +47,13 @@ void ValveDiode::setup_dofs(DOFHandler& dofhandler) {
 
 void ValveDiode::update_constant(SparseSystem& system,
                                  std::vector<double>& parameters) {
-  double rmin = parameters[global_param_ids[ParamId::RMIN]];
+  double r_fwd = parameters[global_param_ids[ParamId::R_FORWARD]];
   double beta = get_beta(parameters);
 
-  // Eqn 0: Rmin*q_in - 0.5*(1+beta)*dp - 0.5*(1-beta)*sqrt(dp^2 + 4 eps^2)
+  // Eqn 0: R_forward*q_in - 0.5*(1+beta)*dp - 0.5*(1-beta)*sqrt(dp^2 + 4 eps^2)
   system.F.coeffRef(global_eqn_ids[0], global_var_ids[0]) = -0.5 * (1.0 + beta);
   system.F.coeffRef(global_eqn_ids[0], global_var_ids[2]) = 0.5 * (1.0 + beta);
-  system.F.coeffRef(global_eqn_ids[0], global_var_ids[1]) = rmin;
+  system.F.coeffRef(global_eqn_ids[0], global_var_ids[1]) = r_fwd;
 
   // Eqn 1: q_in - q_out = 0
   system.F.coeffRef(global_eqn_ids[1], global_var_ids[1]) = 1.0;

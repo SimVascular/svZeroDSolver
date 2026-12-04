@@ -92,7 +92,7 @@
       "type": "ValveDiode",
       "name": "inlet_valve",
       "params": {
-        "Rmin": 3.5e6,
+        "R_forward": 3.5e6,
         "upstream_block": "upstream_vessel",
         "downstream_block": "ventricle"
       }
@@ -101,7 +101,7 @@
       "type": "ValveDiode",
       "name": "outlet_valve",
       "params": {
-        "Rmin": 5.6e6,
+        "R_forward": 5.6e6,
         "upstream_block": "ventricle",
         "downstream_block": "downstream_vessel"
       }

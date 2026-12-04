@@ -157,8 +157,8 @@
       "type": "ValveDiode",
       "name": "MV",
       "params": {
-        "Rmin": 6.666e5,
-        "Rmax": 6.666e9,
+        "R_forward": 6.666e5,
+        "R_reverse": 6.666e9,
         "upstream_block": "LA",
         "downstream_block": "LV"
       }
@@ -167,8 +167,8 @@
       "type": "ValveDiode",
       "name": "AV",
       "params": {
-        "Rmin": 6.666e5,
-        "Rmax": 6.666e9,
+        "R_forward": 6.666e5,
+        "R_reverse": 6.666e9,
         "upstream_block": "LV",
         "downstream_block": "AR_SYS"
       }
@@ -177,8 +177,8 @@
       "type": "ValveDiode",
       "name": "TV",
       "params": {
-        "Rmin": 6.666e5,
-        "Rmax": 6.666e9,
+        "R_forward": 6.666e5,
+        "R_reverse": 6.666e9,
         "upstream_block": "RA",
         "downstream_block": "RV"
       }
@@ -187,8 +187,8 @@
       "type": "ValveDiode",
       "name": "PV",
       "params": {
-        "Rmin": 6.666e5,
-        "Rmax": 6.666e9,
+        "R_forward": 6.666e5,
+        "R_reverse": 6.666e9,
         "upstream_block": "RV",
         "downstream_block": "AR_PUL"
       }

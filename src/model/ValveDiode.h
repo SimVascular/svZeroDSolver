@@ -8,6 +8,8 @@
 #define SVZERODSOLVER_MODEL_VALVEDIODE_HPP_
 
 #include <math.h>
+x
+#include <limits>
 
 #include "Block.h"
 #include "SparseSystem.h"
@@ -16,28 +18,31 @@
 /**
  * @brief Valve (regularized diode) block.
  *
- * Models a check valve as a resistor with two slopes, \f$R_{min}\f$
- * forward and \f$R_{max}\f$ in reverse,
+ * Models a check valve as a resistor with two slopes, \f$R_{fwd}\f$
+ * forward and \f$R_{rev}\f$ in reverse,
  *
  * \f[
- * Q = \frac{\max(\Delta p, 0)}{R_{min}} + \frac{\min(\Delta p, 0)}
- * {R_{max}}, \qquad \Delta p = P_{in} - P_{out}.
+ * Q = \frac{\max(\Delta p, 0)}{R_{fwd}} + \frac{\min(\Delta p, 0)}
+ * {R_{rev}}, \qquad \Delta p = P_{in} - P_{out}.
  * \f]
  *
- * A stenosis raises \f$R_{min}\f$ and a regurgitant valve lowers
- * \f$R_{max}\f$. Leaving \f$R_{max}\f$ out gives the ideal check valve
- * \f$R_{min} Q = \max(\Delta p, 0)\f$, which is the complementarity
- * condition \f$Q \geq 0\f$, \f$R_{min} Q - \Delta p \geq 0\f$,
- * \f$Q\,(R_{min} Q - \Delta p) = 0\f$.
+ * The two names say in which direction each resistance acts:
+ * \f$R_{fwd}\f$ for forward flow through the open valve, raised by a
+ * stenosis, and \f$R_{rev}\f$ for reverse flow through the closed valve,
+ * lowered by a regurgitant valve. The default \f$R_{rev} = \infty\f$ is a
+ * valve that does not leak and gives the ideal check valve
+ * \f$R_{fwd} Q = \max(\Delta p, 0)\f$, which is the complementarity
+ * condition \f$Q \geq 0\f$, \f$R_{fwd} Q - \Delta p \geq 0\f$,
+ * \f$Q\,(R_{fwd} Q - \Delta p) = 0\f$.
  *
  * Replacing the maximum by the smoothed
  * \f$\max_{\varepsilon}(x) = \frac{1}{2}(x + \sqrt{x^2 +
- * 4\varepsilon^2})\f$ and writing \f$\beta = R_{min}/R_{max} \in
+ * 4\varepsilon^2})\f$ and writing \f$\beta = R_{fwd}/R_{rev} \in
  * [0,1)\f$ for the reverse-to-forward conductance ratio, the governing
  * equation becomes
  *
  * \f[
- * R_{min}Q_{in} - \frac{1}{2}(1+\beta)\,\Delta p
+ * R_{fwd}Q_{in} - \frac{1}{2}(1+\beta)\,\Delta p
  * - \frac{1}{2}(1-\beta)\sqrt{\Delta p^2 + 4\varepsilon^2} = 0.
  * \f]
  *
@@ -45,14 +50,14 @@
  * between open and closed. At \f$\varepsilon = 0\f$ the exact two-slope
  * valve is recovered and Newton becomes a semi-smooth (active-set)
  * iteration; for \f$\varepsilon > 0\f$ the equation is smooth and the
- * valve leaks at most \f$\varepsilon / R_{min}\f$ at \f$\Delta p =
- * 0\f$, decaying like \f$\varepsilon^2 / (R_{min}|\Delta p|)\f$ once
+ * valve leaks at most \f$\varepsilon / R_{fwd}\f$ at \f$\Delta p =
+ * 0\f$, decaying like \f$\varepsilon^2 / (R_{fwd}|\Delta p|)\f$ once
  * firmly closed.
  *
  * Compared with \ref ValveTanh, the derivative with respect to
  * \f$\Delta p\f$ stays between \f$-1\f$ and \f$-\beta\f$ whatever
- * \f$R_{max}/R_{min}\f$ is, instead of growing with
- * \f$k\,Q\,(R_{max}-R_{min})\f$ at the transition; there is no steepness
+ * \f$R_{rev}/R_{fwd}\f$ is, instead of growing with
+ * \f$k\,Q\,(R_{rev}-R_{fwd})\f$ at the transition; there is no steepness
  * whose units have to be tracked across unit systems; and the solution
  * converges to the ideal valve as \f$\varepsilon \to 0\f$ instead of
  * changing qualitatively. Since \f$\beta\f$ enters linearly, the equation
@@ -64,7 +69,7 @@
  * \begin{circuitikz} \draw
  * node[left] {$Q_{in}$} [-latex] (0,0) -- (0.8,0);
  * \draw (1,0) node[anchor=south]{$P_{in}$}
- * to [D, l=$R_{min}$, *-*] (3,0)
+ * to [D, l=$R_{fwd}$, *-*] (3,0)
  * node[anchor=south]{$P_{out}$};
  * \end{circuitikz}
  * \f]
@@ -72,7 +77,7 @@
  * ### Governing equations
  *
  * \f[
- * R_{min}Q_{in} - \frac{1}{2}(1+\beta)\left(P_{in}-P_{out}\right)
+ * R_{fwd}Q_{in} - \frac{1}{2}(1+\beta)\left(P_{in}-P_{out}\right)
  * - \frac{1}{2}(1-\beta)\sqrt{(P_{in}-P_{out})^2 + 4\varepsilon^2} = 0
  * \f]
  *
@@ -100,7 +105,7 @@
  *
  * \f[
  * \mathbf{F}^{e}=\left[\begin{array}{cccc}
- * -(1+\beta)/2 & R_{min} &  (1+\beta)/2 & 0\\
+ * -(1+\beta)/2 & R_{fwd} &  (1+\beta)/2 & 0\\
  * 0            & 1       &  0            & -1
  * \end{array}\right]
  * \f]
@@ -133,12 +138,13 @@
  *
  * Parameter sequence for constructing this block
  *
- * * `0` Rmin: Resistance of the open valve, raised by a stenosis (must be
- *   positive)
- * * `1` Rmax: Resistance of the closed valve, lowered by a regurgitant
- *   valve. Optional and must exceed `Rmin`; left out, the valve does not
- *   leak.
- * * `2` eps: Smoothing pressure, optional, defaults to 0 (exact valve)
+ * * `0` R_forward: Resistance to forward flow, i.e. of the open valve, raised
+ *   by a stenosis. Must be positive.
+ * * `1` R_reverse: Resistance to reverse flow, i.e. of the closed valve,
+ *   lowered by a regurgitant valve. Optional, defaults to infinity, a valve
+ *   that does not leak. Must exceed `R_forward`.
+ * * `2` eps: Smoothing pressure, optional, defaults to 0 (exact valve). Must
+ *   not be negative.
  * * `3` upstream_block: Name of block connected upstream
  * * `4` downstream_block: Name of block connected downstream
  *
@@ -149,14 +155,15 @@
  *             "type": "ValveDiode",
  *             "name": "valve",
  *             "params": {
- *                 "Rmin": 0.005,
+ *                 "R_forward": 0.005,
  *                 "upstream_block": "upstream_vessel",
  *                 "downstream_block": "downstream_vessel"
  *             }
  *         }
  *     ]
  *
- * A stenotic valve raises `Rmin`; a regurgitant one adds a finite `Rmax`.
+ * A stenotic valve raises `R_forward`; a regurgitant one adds a finite
+ * `R_reverse`.
  *
  * ### Internal variables
  *
@@ -171,8 +178,8 @@ class ValveDiode : public Block {
    *
    */
   enum ParamId {
-    RMIN = 0,
-    RMAX = 1,
+    R_FORWARD = 0,
+    R_REVERSE = 1,
     EPS = 2,
   };
 
@@ -184,8 +191,10 @@ class ValveDiode : public Block {
    */
   ValveDiode(int id, Model* model)
       : Block(id, model, BlockType::valve_diode, BlockClass::valve,
-              {{"Rmin", InputParameter()},
-               {"Rmax", InputParameter(true, false, true, 0.0)},
+              {{"R_forward", InputParameter()},
+               {"R_reverse",
+                InputParameter(true, false, true,
+                               std::numeric_limits<double>::infinity())},
                {"eps", InputParameter(true, false, true, 0.0)},
                {"upstream_block", InputParameter(false, false, false)},
                {"downstream_block", InputParameter(false, false, false)}}) {}
@@ -199,7 +208,8 @@ class ValveDiode : public Block {
   void setup_dofs(DOFHandler& dofhandler) override;
 
   /**
-   * @brief Check the resistances once, after the parameters are loaded
+   * @brief Check the resistances and the smoothing once, after the
+   * parameters are loaded
    */
   void setup_model_dependent_params() override;
 
@@ -239,9 +249,9 @@ class ValveDiode : public Block {
 
  private:
   /**
-   * @brief Reverse-to-forward conductance ratio Rmin / Rmax
+   * @brief Reverse-to-forward conductance ratio R_forward / R_reverse
    *
-   * Zero for a valve that does not leak, i.e. a non-positive Rmax.
+   * Zero for a valve that does not leak, i.e. an infinite R_reverse.
    *
    * @param parameters Parameters of the model
    * @return Conductance ratio in [0, 1)

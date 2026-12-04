@@ -569,8 +569,8 @@ def update_graphs(clickData):
                     "\n",
                     html.B("Valve Paramaters", style={'fontSize': '22px', "text-decoration": "underline"}),
                     html.Br(),
-                    html.B("Rmax: "), f"{valve_params['Rmax']}, ", html.Br(),
-                    html.B("Rmin: "), f"{valve_params['Rmin']}, ", html.Br(),
+                    html.B("R_reverse: "), f"{valve_params['R_reverse']}, ", html.Br(),
+                    html.B("R_forward: "), f"{valve_params['R_forward']}, ", html.Br(),
                     html.B("Steepness: "), f"{valve_params['Steepness']}, ", html.Br(),
                     html.B("Upstream Block: "), f"{valve_params['upstream_block'].capitalize()}, ", html.Br(),
                     html.B("Downstream Block: "), f"{valve_params['downstream_block'].capitalize()}", html.Br()

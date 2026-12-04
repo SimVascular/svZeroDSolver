@@ -6,7 +6,8 @@
       "inlet:",
       "Pressure: P(t) = 2.5*SIN(2*PI()*t) + 2.2",
       "outlet:",
-      "Resistance: Rd = 1000, Pd = 1.00"
+      "Resistance: Rd = 1000, Pd = 1.00",
+      "valve: Q = max_eps(dP)/R_forward, R_forward = 100, eps = 0.05"
     ]
   },
   "simulation_parameters": {
@@ -111,7 +112,8 @@
       "type": "ValveDiode",
       "name": "valve",
       "params": {
-        "Rmin": 100.0,
+        "R_forward": 100.0,
+        "eps": 0.05,
         "upstream_block": "upstream_vessel",
         "downstream_block": "downstream_vessel"
       }

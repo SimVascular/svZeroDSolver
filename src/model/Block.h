@@ -111,8 +111,12 @@ class Block {
   /**
    * @brief Destroy the Block object
    *
+   * Virtual because blocks are created as derived types but owned and
+   * deleted through `Block` pointers. Otherwise deleting a block runs only
+   * this destructor and leaks the members of the derived class, e.g. a
+   * chamber's activation function.
    */
-  ~Block();
+  virtual ~Block();
 
   /**
    * @brief Copy the Block object

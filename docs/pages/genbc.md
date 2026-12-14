@@ -9,6 +9,11 @@ No private source files, clinical parameters, or patient waveforms are distribut
 with this contribution. The example and automated integration fixture use
 synthetic parameters and Fourier coefficients.
 
+These components coexist with upstream `ValveDiode`. That block provides an
+algebraic two-resistance diode law with optional smoothing; it does not implement
+the genBC AV inertance, quadratic valve losses, or source-specific closure
+pressure dependency. The genBC blocks remain opt-in and do not replace it.
+
 ## Components
 
 - `GenBCChamber`: additive atrial pressure law

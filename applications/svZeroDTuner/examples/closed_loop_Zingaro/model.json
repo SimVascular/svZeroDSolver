@@ -222,41 +222,41 @@
   ],
   "valves": [
     {
-      "type": "PiecewiseValve",
+      "type": "ValveDiode",
       "name": "MV",
       "params": {
-        "Rmin": 999915.0,
-        "Rmax": 6.666e9,
+        "R_forward": 999915.0,
+        "R_reverse": 6.666e9,
         "upstream_block": "LA",
         "downstream_block": "LV"
       }
     },
     {
-      "type": "PiecewiseValve",
+      "type": "ValveDiode",
       "name": "AV",
       "params": {
-        "Rmin": 4732931.0,
-        "Rmax": 6.666e9,
+        "R_forward": 4732931.0,
+        "R_reverse": 6.666e9,
         "upstream_block": "LV",
         "downstream_block": "L_AV"
       }
     },
     {
-      "type": "PiecewiseValve",
+      "type": "ValveDiode",
       "name": "TV",
       "params": {
-        "Rmin": 999915.0,
-        "Rmax": 6.666e9,
+        "R_forward": 999915.0,
+        "R_reverse": 6.666e9,
         "upstream_block": "RA",
         "downstream_block": "RV"
       }
     },
     {
-      "type": "PiecewiseValve",
+      "type": "ValveDiode",
       "name": "PV",
       "params": {
-        "Rmin": 2453124.8,
-        "Rmax": 6.666e9,
+        "R_forward": 2453124.8,
+        "R_reverse": 6.666e9,
         "upstream_block": "RV",
         "downstream_block": "L_PV"
       }

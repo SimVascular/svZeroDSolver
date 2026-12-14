@@ -41,7 +41,7 @@ class ParameterHandler:
         Supports formats like:
         - "LV.Emax" -> chambers[name="LV"].values.Emax
         - "AR_SYS.C" -> vessels[name="AR_SYS"].zero_d_element_values.C
-        - "MV.Rmin" -> valves[name="MV"].params.Rmin
+        - "MV.R_forward" -> valves[name="MV"].params.R_forward
         
         Args:
             param_name: Parameter name in format "BlockName.ParameterName"

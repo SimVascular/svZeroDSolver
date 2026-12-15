@@ -13,6 +13,11 @@
  */
 class GenBCChamber : public Block {
  public:
+  /**
+   * @brief Construct the genBC active/passive atrial chamber
+   * @param id Unique block identifier
+   * @param model Owning model
+   */
   GenBCChamber(int id, Model* model)
       : Block(id, model, BlockType::genbc_chamber, BlockClass::chamber,
               {{"V0", InputParameter()},
@@ -23,8 +28,16 @@ class GenBCChamber : public Block {
   }
   void setup_dofs(DOFHandler&) override;
   void update_constant(SparseSystem&, std::vector<double>&) override;
-  void update_solution(SparseSystem&, std::vector<double>&,
-                       const Eigen::VectorXd&, const Eigen::VectorXd&) override;
+  /**
+   * @brief Assemble the atrial pressure-volume residual and Jacobian
+   * @param s Sparse system receiving contributions
+   * @param p Current model parameter values
+   * @param y Current solution at the integration stage
+   * @param dy Current solution time derivative at the integration stage
+   */
+  void update_solution(SparseSystem& s, std::vector<double>& p,
+                       const Eigen::VectorXd& y,
+                       const Eigen::VectorXd& dy) override;
   void set_activation_function(std::unique_ptr<ActivationFunction> a) override {
     activation_ = std::move(a);
   }
@@ -46,6 +59,11 @@ class GenBCChamber : public Block {
  */
 class GenBCVentricle : public Block {
  public:
+  /**
+   * @brief Construct the endpoint-consistent genBC ventricular chamber
+   * @param id Unique block identifier
+   * @param model Owning model
+   */
   GenBCVentricle(int id, Model* model)
       : Block(id, model, BlockType::genbc_ventricle, BlockClass::chamber,
               {{"Emax", InputParameter()},
@@ -54,7 +72,12 @@ class GenBCVentricle : public Block {
     num_triplets = {6, 1, 0};
   }
   void setup_dofs(DOFHandler&) override;
-  void begin_timestep(const Eigen::VectorXd&, double) override;
+  /**
+   * @brief Save the accepted pressures and volume for endpoint assembly
+   * @param y Accepted solution at the start of the time step
+   * @param alpha_f Generalized-alpha state interpolation weight
+   */
+  void begin_timestep(const Eigen::VectorXd& y, double alpha_f) override;
   void update_constant(SparseSystem&, std::vector<double>&) override;
   void update_time(SparseSystem&, std::vector<double>&) override;
   void set_activation_function(std::unique_ptr<ActivationFunction> a) override {

@@ -342,6 +342,10 @@ class PiecewiseRateActivation : public ActivationFunction {
  */
 class GenBCFourierActivation : public ActivationFunction {
  public:
+  /**
+   * @brief Construct the unnormalized genBC Fourier activation
+   * @param period Cardiac period in seconds
+   */
   explicit GenBCFourierActivation(double period)
       : ActivationFunction(
             period, {{"Tsvs", InputParameter()},
@@ -361,6 +365,10 @@ class GenBCFourierActivation : public ActivationFunction {
 /** Source genBC wrapping atrial activation in seconds. */
 class GenBCAtrialActivation : public ActivationFunction {
  public:
+  /**
+   * @brief Construct the wrapping genBC atrial activation
+   * @param period Cardiac period in seconds
+   */
   explicit GenBCAtrialActivation(double period)
       : ActivationFunction(period,
                            {{"Tsas", InputParameter()},

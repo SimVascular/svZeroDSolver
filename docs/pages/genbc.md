@@ -146,7 +146,7 @@ numerical tests does not establish physiological validity.
 
 ## Running and testing
 
-The [validation inventory](../../tests/cases/genbc/README.md) lists all test
+The [validation inventory](https://github.com/SimVascular/svZeroDSolver/blob/master/tests/cases/genbc/README.md) lists all test
 instances, reproduction commands, numerical tolerances and existing suite XFAILs.
 
 `tests/cases/genbc/synthetic_closed_loop.json` is a runnable standalone example.

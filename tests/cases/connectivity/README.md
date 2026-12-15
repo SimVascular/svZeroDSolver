@@ -8,11 +8,15 @@ them.
 Run one with:
 
 ```bash
-svzerodsolver tests/cases/errors/vessel_not_connected.json out.csv
+svzerodsolver tests/cases/connectivity/vessel_not_connected.json out.csv
 ```
 
 Every file carries its mistake and the error it produces under `description`.
 The solver reports the error and exits with code 1; none of them run.
+
+`test_connectivity_case` in `tests/test_input_errors.py` runs every file here
+and checks that the solver still gives the error the file records, so adding
+an example needs no new test.
 
 | File | Mistake |
 | --- | --- |

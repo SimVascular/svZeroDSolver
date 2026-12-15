@@ -200,8 +200,9 @@ void read_component_params(const nlohmann::json& j, ParameterHolder& comp,
 int generate_block(Model& model, const nlohmann::json& block_params_json,
                    const std::string& block_type, const std::string_view& name,
                    bool internal, bool periodic) {
-  // Generate block from factory
-  auto block = model.create_block(block_type);
+  // Generate block from factory. Owned here until the model takes it below, so
+  // it is freed if reading its parameters throws.
+  std::unique_ptr<Block> block(model.create_block(block_type));
 
   // Read block input parameters
   std::vector<int> block_param_ids;
@@ -291,8 +292,8 @@ int generate_block(Model& model, const nlohmann::json& block_params_json,
     }
   }
 
-  // Add block to model (with parameter IDs)
-  return model.add_block(block, name, block_param_ids, internal);
+  // Add block to model (with parameter IDs), which takes ownership
+  return model.add_block(block.release(), name, block_param_ids, internal);
 }
 
 std::unique_ptr<ActivationFunction> generate_activation_function(

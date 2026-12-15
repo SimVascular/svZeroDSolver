@@ -1,0 +1,71 @@
+{
+  "historical_svzerod_commit": "4c117c2b21c3df67eb192e45edd344d5bb19fe37",
+  "base_dt_s": 0.000455996352029184,
+  "steps_per_nominal_cycle": 1000,
+  "mesh_scale_to_cm": 0.1,
+  "pressure_conversion": 1334.0,
+  "port_order": ["IVC", "SVC", "LPA", "RPA"],
+  "port_map": {
+    "IVC": "BC_IVC",
+    "SVC": "BC_CON",
+    "LPA": "BC_LPA",
+    "RPA": "BC_RPA"
+  },
+  "geometry_cgs": {
+    "IVC": {
+      "point_count": 495,
+      "polygon_count": 930,
+      "z_min_cm": -7.0,
+      "z_max_cm": -7.0,
+      "area_cm2": 1.0510203960596898,
+      "equivalent_diameter_cm": 1.1568062632033118
+    },
+    "SVC": {
+      "point_count": 364,
+      "polygon_count": 679,
+      "z_min_cm": 2.666670036315918,
+      "z_max_cm": 2.666670036315918,
+      "area_cm2": 0.6705889643414047,
+      "equivalent_diameter_cm": 0.9240240189856941
+    },
+    "LPA": {
+      "point_count": 196,
+      "polygon_count": 357,
+      "z_min_cm": -0.29493126869201663,
+      "z_max_cm": 0.29794113636016845,
+      "area_cm2": 0.28769166093019793,
+      "equivalent_diameter_cm": 0.6052275600027381
+    },
+    "RPA": {
+      "point_count": 194,
+      "polygon_count": 357,
+      "z_min_cm": -0.30799574851989747,
+      "z_max_cm": 0.31038138866424564,
+      "area_cm2": 0.2992313063416621,
+      "equivalent_diameter_cm": 0.6172464112953318
+    }
+  },
+  "sha256": {
+    "genbc/include/initial_values_final.f": "c0effa2c6012b647720ed4c171cbdcca93f396302dfd14ab73595ae1b393eb0a",
+    "genbc/include/parameters_final.f": "ac6e489af0d5e8f8c4cf15e8e809f174638ba88f4f914817219ca148540f46ea",
+    "genbc/include/pulmonary_groups.f": "32cf18c03d61dd25cc7ad190fda7b9248287fe3594e9326131c327ebb136d934",
+    "genbc/src/GenBC.f": "833f63ef541bae5e8b4521a7a1a916c6ab53d02867c50f39618fb9b98dc89698",
+    "genbc/src/Modules.f": "30eef9ffb88d7094e35ef870fa7ead002b99f35f3274b41151cbf225833162b5",
+    "genbc/src/USER.f": "b7f3b8e62186210bfad24e2b83b5d7e41681066e5b176509c4e75e7620aea2b9",
+    "mesh/IVC.vtp": "26e928130f9f2cd13f25957e38ed84fb9f160a68db172b8bb4cc7b2c81e2206e",
+    "mesh/LPA.vtp": "053d4935fc9d19e9a40696ea5407c9c39881bc3d70d3fe8d767ddf6f11fa1ac5",
+    "mesh/RPA.vtp": "b076b9406ae0d808248ab4f6521c559ebeed86bcd6bcc99b2efeabc343756f73",
+    "mesh/SVC.vtp": "e52996d61deacf26fcc3d840641aaa28392ca5274bdcc1f07335cf18d766b8b4",
+    "mesh/volume.vtu": "ee6cecf2a21e7b02e88ce7e31e2500676460e5dc91706cee1ab6b97741f28cec",
+    "mesh/wall.vtp": "51e71a492232f60a3b598821db861a4540b8609f05d56e08f860c2a614319430",
+    "solver_genbc.xml": "55091ea11a7463cf4575773b65af944dc98b77ebcf41e09eca5472c569a6d705",
+    "solver_svzerod.xml": "77234d26ebb4ba82ed10bbc213acbedfd6d8b8b6009821d37c311786ed8eddcf",
+    "svzerod/model.json": "462cdc3049ceee4a3cb0db33dcef1d295dd7247352cc2ecce008cdaa779a1b58"
+  },
+  "deidentification": [
+    "Removed original case label and contact emails from Fortran comments.",
+    "Retained numerical parameters, initial states, executable Fortran statements and mesh bytes.",
+    "Replaced case-specific filenames with generic names and relative paths.",
+    "No clinical notes, personal paths, job accounts or prebuilt binaries included."
+  ]
+}

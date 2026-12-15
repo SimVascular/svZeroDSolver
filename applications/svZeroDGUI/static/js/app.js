@@ -288,8 +288,8 @@ document.addEventListener('DOMContentLoaded', function() {
                     type: 'ValveTanh',
                     name: data.name,
                     params: {
-                        Rmax: "",
-                        Rmin: "",
+                        R_reverse: "",
+                        R_forward: "",
                         Steepness: "",
                         upstream_block: getUpstream(node),
                         downstream_block: getDownstream(node)

@@ -66,6 +66,9 @@ struct SimulationParameters {
   bool output_mean_only{false};   ///< Output only the mean value
   bool output_derivative{false};  ///< Output derivatives
   bool output_all_cycles{false};  ///< Output all cardiac cycles
+  bool output_convergence_history{
+      false};  ///< Write the Newton convergence history of every time step to
+               ///< a csv file next to the result file
 
   bool sim_coupled{
       false};  ///< Running 0D simulation coupled with external solver
@@ -465,8 +468,8 @@ void create_closed_loop(
  * @brief Handle the creation of valves and their associated connections
  *
  * The block type is read from `type` and must be a block of class
- * BlockClass::valve. Currently these are `ValveTanh` (ValveTanh) and
- * `PiecewiseValve` (PiecewiseValve).
+ * BlockClass::valve. Currently these are `ValveDiode` (ValveDiode) and
+ * `ValveTanh` (ValveTanh).
  *
  * @param model The model the block is associated with
  * @param connections Vector storing the connections between blocks

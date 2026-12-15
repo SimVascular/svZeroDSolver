@@ -32,8 +32,8 @@
  * ### Governing equations
  *
  * \f[
- * P_{in}-P_{out}-Q_{in}\left[R_{min} +
- * (R_{max}-R_{min})\frac{1}{2}\left[1+tanh\{k(P_{out}-P{in})\}\right]\right]=0
+ * P_{in}-P_{out}-Q_{in}\left[R_{fwd} +
+ * (R_{rev}-R_{fwd})\frac{1}{2}\left[1+tanh\{k(P_{out}-P{in})\}\right]\right]=0
  * \f]
  *
  * \f[
@@ -56,14 +56,14 @@
  *
  * \f[
  * \mathbf{F}^{e}=\left[\begin{array}{cccc}
- * 1 & -(R_{max}+R_{min})/2.0 & -1 & 0\\
+ * 1 & -(R_{rev}+R_{fwd})/2.0 & -1 & 0\\
  * 0 &      1                 &  0 & -1
  * \end{array}\right]
  * \f]
  *
  * \f[
  * \mathbf{c}^{e}=\left[\begin{array}{c}
- * -\frac{1}{2}Q_{in}(R_{max}-R_{min})tanh\{k(P_{out}-P_{in})\} \\
+ * -\frac{1}{2}Q_{in}(R_{rev}-R_{fwd})tanh\{k(P_{out}-P_{in})\} \\
  * 0
  * \end{array}\right]
  * \f]
@@ -77,14 +77,14 @@
  * where,
  * \f[
  * A = \frac{1}{2} k Q_{in}
- * (R_{max}-R_{min})\left[1-tanh^2\{k(P_{out}-P_{in})\}\right] \\
+ * (R_{rev}-R_{fwd})\left[1-tanh^2\{k(P_{out}-P_{in})\}\right] \\
  * \f]
  * \f[
- * B = -\frac{1}{2}(R_{max}-R_{min})tanh\{k(P_{out}-P_{in})\} \\
+ * B = -\frac{1}{2}(R_{rev}-R_{fwd})tanh\{k(P_{out}-P_{in})\} \\
  * \f]
  * \f[
  * C = -\frac{1}{2} k Q_{in}
- * (R_{max}-R_{min})\left[1-tanh^2\{k(P_{out}-P_{in})\}\right]
+ * (R_{rev}-R_{fwd})\left[1-tanh^2\{k(P_{out}-P_{in})\}\right]
  * \f]
  *
  * The valve status is a post-processing variable, see
@@ -100,8 +100,8 @@
  *
  * Parameter sequence for constructing this block
  *
- * * `0` Rmax: Maximum (closed) valve resistance
- * * `1` Rmin: Minimum (open) valve resistance
+ * * `0` R_reverse: Resistance to reverse flow, i.e. of the closed valve
+ * * `1` R_forward: Resistance to forward flow, i.e. of the open valve
  * * `2` Steepness: Steepness of sigmoid function
  * * `3` upstream_block: Name of block connected upstream
  * * `4` downstream_block: Name of block connected downstream
@@ -113,8 +113,8 @@
  *             "type": "ValveTanh",
  *             "name": "valve",
  *             "params": {
- *                 "Rmax": 100000.0,
- *                 "Rmin": 100.0,
+ *                 "R_reverse": 100000.0,
+ *                 "R_forward": 100.0,
  *                 "Steepness": 100.0,
  *                 "upstream_block": "upstream_vessel",
  *                 "downstream_block": "downstream_vessel"
@@ -135,8 +135,8 @@ class ValveTanh : public Block {
    *
    */
   enum ParamId {
-    RMAX = 0,
-    RMIN = 1,
+    R_REVERSE = 0,
+    R_FORWARD = 1,
     STEEPNESS = 2,
   };
 
@@ -148,8 +148,8 @@ class ValveTanh : public Block {
    */
   ValveTanh(int id, Model* model)
       : Block(id, model, BlockType::valve_tanh, BlockClass::valve,
-              {{"Rmax", InputParameter()},
-               {"Rmin", InputParameter()},
+              {{"R_reverse", InputParameter()},
+               {"R_forward", InputParameter()},
                {"Steepness", InputParameter()},
                {"upstream_block", InputParameter(false, false, false)},
                {"downstream_block", InputParameter(false, false, false)}}) {}

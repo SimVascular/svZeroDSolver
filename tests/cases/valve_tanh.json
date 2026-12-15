@@ -1,6 +1,6 @@
 {
   "description": {
-    "description of test case": "pulsatile pressure -> RC vessel -> valve -> RC vessel -> R BC",
+    "description of test case": "pulsatile pressure -> RC vessel -> tanh valve -> RC vessel -> R BC",
     "analytical results": [
       "Boundary conditions:",
       "inlet:",
@@ -111,8 +111,8 @@
       "type": "ValveTanh",
       "name": "valve",
       "params": {
-        "Rmax": 100000.0,
-        "Rmin": 100.0,
+        "R_reverse": 100000.0,
+        "R_forward": 100.0,
         "Steepness": 100.0,
         "upstream_block": "upstream_vessel",
         "downstream_block": "downstream_vessel"

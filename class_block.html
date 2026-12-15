@@ -115,7 +115,7 @@ Inheritance diagram for Block:</div>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a2fe80c4d04a82a550f41d8b89ac3bcb9" id="r_a2fe80c4d04a82a550f41d8b89ac3bcb9"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a2fe80c4d04a82a550f41d8b89ac3bcb9">Block</a> (int id, <a class="el" href="class_model.html">Model</a> *model, <a class="el" href="_block_type_8h.html#a54420623f26ab6bb61042b41cccf37a3">BlockType</a> block_type, <a class="el" href="_block_type_8h.html#aef4629c3f968cbb691cddca5b9d3e950">BlockClass</a> block_class, std::vector&lt; std::pair&lt; std::string, <a class="el" href="struct_input_parameter.html">InputParameter</a> &gt; &gt; input_params)</td></tr>
 <tr class="memdesc:a2fe80c4d04a82a550f41d8b89ac3bcb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a new <a class="el" href="class_block.html" title="Base class for 0D model components.">Block</a> object.  <br /></td></tr>
-<tr class="memitem:a19d1bd0e1cef6a865ed2745a2e648405" id="r_a19d1bd0e1cef6a865ed2745a2e648405"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a19d1bd0e1cef6a865ed2745a2e648405">~Block</a> ()</td></tr>
+<tr class="memitem:a19d1bd0e1cef6a865ed2745a2e648405" id="r_a19d1bd0e1cef6a865ed2745a2e648405"><td class="memItemLeft">virtual&#160;</td><td class="memItemRight"><a class="el" href="#a19d1bd0e1cef6a865ed2745a2e648405">~Block</a> ()</td></tr>
 <tr class="memdesc:a19d1bd0e1cef6a865ed2745a2e648405"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy the <a class="el" href="class_block.html" title="Base class for 0D model components.">Block</a> object.  <br /></td></tr>
 <tr class="memitem:a0b82be82678747aaf1dc304df9edc1be" id="r_a0b82be82678747aaf1dc304df9edc1be"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a0b82be82678747aaf1dc304df9edc1be">Block</a> (const <a class="el" href="class_block.html">Block</a> &amp;)=delete</td></tr>
 <tr class="memdesc:a0b82be82678747aaf1dc304df9edc1be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy the <a class="el" href="class_block.html" title="Base class for 0D model components.">Block</a> object.  <br /></td></tr>
@@ -258,6 +258,9 @@ Public Attributes</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">Block::~Block </td>
@@ -266,9 +269,15 @@ Public Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 <p>Destroy the <a class="el" href="class_block.html" title="Base class for 0D model components.">Block</a> object. </p>
+<p>Virtual because blocks are created as derived types but owned and deleted through <span class="tt"><a class="el" href="class_block.html" title="Base class for 0D model components.">Block</a></span> pointers. Otherwise deleting a block runs only this destructor and leaks the members of the derived class, e.g. a chamber's activation function. </p>
 
 </div>
 </div>

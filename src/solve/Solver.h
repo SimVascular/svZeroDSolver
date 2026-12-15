@@ -181,7 +181,7 @@ class Solver {
   State state;
   std::vector<double> times;
   double time;
-  Integrator integrator;
+  std::unique_ptr<Integrator> integrator;
   ConvergenceHistory steady_history;  ///< History of the steady initialization
 
   void sanity_checks();

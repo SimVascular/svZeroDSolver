@@ -75,12 +75,47 @@ tests/test_solver.py::test_solver[closedLoopHeart_singleVessel_mistmatchPeriod.j
 tests/test_solver.py::test_solver[pulsatileFlow_R_RCR_mismatchPeriod.json]
 ```
 
-The spelling `mistmatchPeriod` is the existing fixture filename. Both entries
-are already in upstream `tests/test_solver.py::EXPECTED_FAILURES`. That test
-calls `pytest.xfail("Known failure for test case: ...")` before executing the
-solver/reference comparison for these cases. They therefore are not two newly
-observed solver failures, and this contribution neither fixes them nor adds
-expected-failure exemptions. Their root causes are not diagnosed by this run.
+The spelling `mistmatchPeriod` is the existing fixture filename. Both fixtures
+and their XFAIL entries were introduced upstream in commit `85ccad59` (PR #127),
+which added the simulation-level cardiac-period option.
+
+| Fixture | Simulation period | Conflicting model input |
+|---|---:|---|
+| `closedLoopHeart_singleVessel_mistmatchPeriod.json` | 0.67 s | Heart block period: 1.0169 s |
+| `pulsatileFlow_R_RCR_mismatchPeriod.json` | 1.2 s | Prescribed inflow period: 1.0 s |
+
+The resolver rejects a simulation period that differs from the period established
+by model inputs. Direct calls to `svzerod.simulate` for both fixtures were checked
+separately from pytest and raised the intended error:
+
+```text
+Inconsistent cardiac cycle period defined in parameters
+```
+
+The existing `tests/test_solver.py` calls `pytest.xfail` before executing these
+solver/reference comparisons. Thus the suite's two XFAILs do not themselves
+verify rejection. They are intentionally inconsistent-input fixtures, not
+evidence that the new genBC equations failed.
+
+For future test maintenance, move these fixtures from the successful-solution
+comparison parametrization into invalid-input tests and assert the exception:
+
+```python
+with pytest.raises(RuntimeError, match="Inconsistent cardiac cycle period defined in parameters"):
+    svzerod.simulate(config)
+```
+
+In this repository, the `load_error_message` helper in `test_input_errors.py`
+also supports the coverage-instrumented CLI path. After adding executable error
+checks, remove the corresponding XFAIL exemptions. The intended rejection then
+counts as a passing test; do not generate successful-solution baselines for these
+invalid inputs. This contribution leaves the upstream XFAIL mechanism unchanged.
+
+For valid simulations, use mutually consistent periods or omit the redundant
+simulation-level period so it can be inferred. Setting `cardiac_period` is not
+an instruction to retime a prescribed waveform or override a heart block's
+activation schedule. To change heart rate, update the relevant model timing and
+time-dependent inputs consistently.
 
 This suite validates the included component equations and synthetic circulation.
 It does not establish universal genBC compatibility, physiological validity, or

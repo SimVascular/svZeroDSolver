@@ -146,6 +146,9 @@ numerical tests does not establish physiological validity.
 
 ## Running and testing
 
+The [validation inventory](../../tests/cases/genbc/README.md) lists all test
+instances, reproduction commands, numerical tolerances and existing suite XFAILs.
+
 `tests/cases/genbc/synthetic_closed_loop.json` is a runnable standalone example.
 It uses a two-mode synthetic Fourier waveform, two CRL vessels, an atrium, a
 ventricle, and the two valves. Run it with the CLI or Python `svzerod.simulate`.

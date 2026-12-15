@@ -115,17 +115,25 @@ def test_waveforms_against_genbc_formulas_under_refinement(periodic, rho):
     assert errors[1] < 5e-6
 
 
-@pytest.mark.parametrize('change', ['bad_coefficients','bad_timing','bad_compliance','bad_valve','bad_topology'])
-def test_invalid_inputs(change):
+@pytest.mark.parametrize(('change', 'message'), [
+    ('bad_coefficients', 'genbc_fourier requires positive period/Tsvs/cutoff'),
+    ('bad_timing', 'genbc_fourier requires positive period/Tsvs/cutoff'),
+    ('bad_compliance', 'GenBCChamber requires finite V0, CC>0'),
+    ('bad_valve', 'GenBCAVValve requires finite Lav>0'),
+    ('bad_topology', 'GenBCAVValve requires GenBCAorticValve directly after the ventricle'),
+])
+def test_invalid_inputs(change, message):
     c = json.loads(CASE.read_text())
     if change == 'bad_coefficients': c['chambers'][1]['activation_function']['imag_coefficients'] = [0.]
     if change == 'bad_timing': c['chambers'][1]['activation_function']['Tsvs'] = 0.
     if change == 'bad_compliance': c['chambers'][0]['values']['CC'] = 0.
     if change == 'bad_valve': c['valves'][0]['params']['Lav'] = 0.
     if change == 'bad_topology':
-        c['valves'][1]['type'] = 'PiecewiseValve'
-        c['valves'][1]['params'] = {'Rmin':.02,'Rmax':1e6,'upstream_block':'VT','downstream_block':'ART'}
-    with pytest.raises(RuntimeError): svzerod.simulate(c)
+        # Use a registered, valid valve so this exercises the AV dependency,
+        # rather than failing earlier on an unknown block type.
+        c['valves'][1]['type'] = 'ValveDiode'
+        c['valves'][1]['params'] = {'R_forward':.02,'upstream_block':'VT','downstream_block':'ART'}
+    with pytest.raises(RuntimeError, match=message): svzerod.simulate(c)
 
 
 @pytest.mark.parametrize("rmyo", [.02, 1e-6])

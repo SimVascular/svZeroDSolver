@@ -3,6 +3,9 @@ offending block, config key, and value, and list the valid alternatives.
 
 Each test loads a working case from tests/cases/, introduces one mistake, and
 checks the error raised while the model is loaded.
+
+The files in tests/cases/connectivity are instead complete broken models, kept
+as examples of what the solver reports; test_connectivity_case runs them all.
 """
 
 import copy
@@ -59,6 +62,24 @@ def load_error_message(config):
     with pytest.raises(RuntimeError) as err:
         svzerod.simulate(config)
     return str(err.value)
+
+
+CONNECTIVITY_DIR = os.path.join(this_file_dir, "cases", "connectivity")
+
+
+@pytest.mark.parametrize(
+    "name", sorted(f for f in os.listdir(CONNECTIVITY_DIR) if f.endswith(".json"))
+)
+def test_connectivity_case(name):
+    """Every example in tests/cases/connectivity fails as the file records.
+
+    Each file states the error it expects under `description`, so a new example
+    needs no test of its own and the file cannot promise a message the solver
+    no longer gives.
+    """
+    with open(os.path.join(CONNECTIVITY_DIR, name)) as ff:
+        config = json.load(ff)
+    assert config["description"]["expected error"] in load_error_message(config)
 
 
 def test_misspelled_bc_type_connected_to_coupling_block():

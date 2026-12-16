@@ -1,0 +1,7 @@
+# Hashed benchmark text must have identical bytes on every checkout platform.
+*.f text eol=lf
+*.xml text eol=lf
+*.json text eol=lf
+# Preserve compressed VTK payloads byte for byte.
+*.vtp binary
+*.vtu binary

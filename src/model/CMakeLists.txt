@@ -6,6 +6,9 @@
 set(lib svzero_model_library)
 
 set(CXXSRCS
+  GenBCActivation.cpp
+  GenBCChamber.cpp
+  GenBCValves.cpp
   ActivationFunction.cpp
   ActiveStress.cpp
   ParameterHolder.cpp
@@ -42,6 +45,8 @@ set(CXXSRCS
 )
 
 set(HDRS
+  GenBCChamber.h
+  GenBCValves.h
   ActivationFunction.h
   ActiveStress.h
   ParameterHolder.h

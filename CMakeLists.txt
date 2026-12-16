@@ -313,3 +313,13 @@ if (WIN32)
             SUFFIX ".pyd"
     )
 endif()
+
+# Opt-in equation/Jacobian tests for the genBC components.
+option(BUILD_BLOCK_TESTS "Build isolated block equation tests" OFF)
+if(BUILD_BLOCK_TESTS)
+  enable_testing()
+  add_executable(test_genbc_blocks tests/test_genbc_blocks.cpp)
+  target_include_directories(test_genbc_blocks PRIVATE src/model src/algebra src/solve)
+  target_link_libraries(test_genbc_blocks PRIVATE svzero_model_library svzero_algebra_library Eigen3::Eigen nlohmann_json::nlohmann_json)
+  add_test(NAME genbc_blocks COMMAND test_genbc_blocks)
+endif()

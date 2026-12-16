@@ -35,7 +35,11 @@ enum class BlockType {
   blood_vessel_rc = 20,
   chamber_elastance_inductor_exponential = 21,
   impedance_bc = 22,
-  valve_diode = 23
+  valve_diode = 23,
+  genbc_chamber = 24,
+  genbc_av_valve = 25,
+  genbc_aortic_valve = 26,
+  genbc_ventricle = 27
 };
 
 /**

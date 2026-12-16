@@ -20,6 +20,10 @@ ActivationFunction::ActivationFunction(
 
 std::unique_ptr<ActivationFunction> ActivationFunction::create_default(
     const std::string& type_str, double cardiac_period) {
+  if (type_str == "genbc_fourier")
+    return std::make_unique<GenBCFourierActivation>(cardiac_period);
+  if (type_str == "genbc_atrial")
+    return std::make_unique<GenBCAtrialActivation>(cardiac_period);
   if (type_str == "half_cosine") {
     return std::make_unique<HalfCosineActivation>(cardiac_period);
   }
@@ -44,7 +48,8 @@ std::unique_ptr<ActivationFunction> ActivationFunction::create_default(
   throw std::runtime_error(
       "Unknown activation_function type '" + type_str +
       "'. Must be one of: half_cosine, piecewise_cosine, two_hill, "
-      "double_tanh, fourier, wrapping_cosine, piecewise_rate");
+      "double_tanh, fourier, wrapping_cosine, piecewise_rate, genbc_fourier, "
+      "genbc_atrial");
 }
 
 double HalfCosineActivation::compute(double time) {

@@ -263,6 +263,18 @@ class Block {
       const Eigen::Matrix<double, Eigen::Dynamic, 1>& dy);
 
   /**
+   * @brief Supply the accepted start state to endpoint-constrained blocks
+   *
+   * Nonsmooth blocks use this state and the interpolation weight to constrain
+   * the endpoint rather than only the generalized-alpha stage. The default
+   * implementation does nothing, preserving existing integration schemes.
+   *
+   * @param y Accepted solution at the start of the time step
+   * @param alpha_f Generalized-alpha state interpolation weight
+   */
+  virtual void begin_timestep(const Eigen::VectorXd& y, double alpha_f) {}
+
+  /**
    * @brief Modify the solution after solving it
    *
    * @param y Current solution

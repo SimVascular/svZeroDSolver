@@ -25,15 +25,15 @@
  * checks it against the chamber's ActivationFunction::signal_type.
  */
 enum class ActivationSignalType {
-  normalized,  ///< f(t) in [0, 1], used by most activation functions
-  rate         ///< Signed reaction-rate signal u(t), used by \ref
-               ///< PiecewiseRateActivation
+  normalized,   ///< f(t) in [0, 1], used by most activation functions
+  rate,         ///< Signed reaction-rate signal u(t)
+  unnormalized  ///< Unnormalized Fourier signal (genBC)
 };
 
 /**
  * @brief Base class for activation functions
  *
- * Activation functions compute the activation value (between 0 and 1) at a
+ * Activation functions compute an activation signal at a
  * given time point within a cardiac cycle. These are used to modulate
  * chamber elastance over time.
  */
@@ -74,7 +74,8 @@ class ActivationFunction : public ParameterHolder {
    * @brief Create a default activation function from activation function type
    *
    * @param type_str One of: "half_cosine", "piecewise_cosine", "two_hill",
-   * "double_tanh", "wrapping_cosine", "fourier", "piecewise_rate"
+   * "double_tanh", "wrapping_cosine", "fourier", "piecewise_rate",
+   * "genbc_atrial", "genbc_fourier"
    * @param cardiac_period Cardiac cycle period
    * @return Unique pointer to the created activation function
    */
@@ -332,6 +333,50 @@ class PiecewiseRateActivation : public ActivationFunction {
   ActivationSignalType signal_type() const override {
     return ActivationSignalType::rate;
   }
+};
+
+/** Unnormalized genBC Fourier activation; preserves coefficient amplitudes.
+ * Tsvs and phase_shift are seconds; cutoff is tau/Tsvs (default 3.33333).
+ * real_coefficients and imag_coefficients include the k=0 coefficient.
+ * Use with GenBCVentricle Emax=a, Epass=Eoffset, Vrest=Vsv0.
+ */
+class GenBCFourierActivation : public ActivationFunction {
+ public:
+  /**
+   * @brief Construct the unnormalized genBC Fourier activation
+   * @param period Cardiac period in seconds
+   */
+  explicit GenBCFourierActivation(double period)
+      : ActivationFunction(
+            period, {{"Tsvs", InputParameter()},
+                     {"real_coefficients", InputParameter(false, true)},
+                     {"imag_coefficients", InputParameter(false, true)},
+                     {"phase_shift", InputParameter(true, false, true, 0)},
+                     {"cutoff", InputParameter(true, false, true, 3.33333)},
+                     {"pi", InputParameter(true, false, true,
+                                           3.14159265358979323846)}}) {}
+  void finalize() override;
+  double compute(double time) override;
+  ActivationSignalType signal_type() const override {
+    return ActivationSignalType::unnormalized;
+  }
+};
+
+/** Source genBC wrapping atrial activation in seconds. */
+class GenBCAtrialActivation : public ActivationFunction {
+ public:
+  /**
+   * @brief Construct the wrapping genBC atrial activation
+   * @param period Cardiac period in seconds
+   */
+  explicit GenBCAtrialActivation(double period)
+      : ActivationFunction(period,
+                           {{"Tsas", InputParameter()},
+                            {"T1", InputParameter()},
+                            {"pi", InputParameter(true, false, true,
+                                                  3.14159265358979323846)}}) {}
+  void finalize() override;
+  double compute(double time) override;
 };
 
 #endif  // SVZERODSOLVER_MODEL_ACTIVATIONFUNCTION_HPP_

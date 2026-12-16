@@ -41,8 +41,9 @@ jobs:
         run: |
           mkdir Release
           cd Release
-          cmake -DCMAKE_BUILD_TYPE=Release -DENABLE_DISTRIBUTION=ON ..
+          cmake -DCMAKE_BUILD_TYPE=Release -DENABLE_DISTRIBUTION=ON -DBUILD_BLOCK_TESTS=ON ..
           make -j2
+          ctest --output-on-failure
 
       - name: Test interface POSIX-like Systems
         if: ${{!startsWith(matrix.os, 'windows')}}

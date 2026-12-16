@@ -1,0 +1,2655 @@
+{
+  "simulation_parameters": {
+    "cardiac_period": 0.45599634568358227,
+    "steady_initial": false,
+    "output_variable_based": true,
+    "output_derivative": true,
+    "output_all_cycles": true,
+    "absolute_tolerance": 1e-8,
+    "maximum_nonlinear_iterations": 100,
+    "rho_infty": 0.5,
+    "coupled_simulation": true,
+    "number_of_time_pts": 101,
+    "external_step_size": 0.000455996352029184,
+    "output_mean_only": false
+  },
+  "boundary_conditions": [],
+  "vessels": [
+    {
+      "vessel_id": 0,
+      "vessel_name": "C_SVC",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0007294273001143242,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 1,
+      "vessel_name": "C_UB",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.001568268800246483,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 2,
+      "vessel_name": "C_AORTA",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.00025529956174218495,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 3,
+      "vessel_name": "C_THAO",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 7.654280252363728e-5,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 4,
+      "vessel_name": "C_ABAO",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.00016191645317349297,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 5,
+      "vessel_name": "C_LEGA",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0007161152684527715,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 6,
+      "vessel_name": "C_LEGV",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.003647136545252764,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 7,
+      "vessel_name": "C_ABIVC",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0032824229622173164,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 8,
+      "vessel_name": "C_IVC",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0003647136500571621,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 9,
+      "vessel_name": "C_LIVER",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.002207502432312744,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 10,
+      "vessel_name": "C_KIDNEY",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0009190784222718657,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 11,
+      "vessel_name": "C_GUT",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0005494411113201409,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 12,
+      "vessel_name": "C_CON",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0003647136500571621,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 13,
+      "vessel_name": "C_PUL01",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 5.554020784605389e-5,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 14,
+      "vessel_name": "C_PUL02",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 6.67192622728791e-5,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 15,
+      "vessel_name": "C_PUL03",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 6.525772532959213e-5,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 16,
+      "vessel_name": "C_PUL04",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 7.845315037817433e-5,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 17,
+      "vessel_name": "C_PUL05",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 6.349951676700427e-5,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 18,
+      "vessel_name": "C_PUL06",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 5.0460503644671576e-5,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 19,
+      "vessel_name": "C_PUL07",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 4.243563910921117e-5,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 20,
+      "vessel_name": "C_PUL08",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 3.621153075476994e-5,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 21,
+      "vessel_name": "C_PUL09",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 5.1213676916963156e-5,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 22,
+      "vessel_name": "C_PUL10",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.00010574380050356062,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 23,
+      "vessel_name": "C_PUL11",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0002344361711656493,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 24,
+      "vessel_name": "C_PUL12",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.00022294375671260897,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 25,
+      "vessel_name": "C_PUL13",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.00023318896408023863,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 26,
+      "vessel_name": "C_PUL14",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.00025095391845417165,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 27,
+      "vessel_name": "C_PUL15",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0001415184167014069,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 28,
+      "vessel_name": "C_PUL16",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.00022164985783275278,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 29,
+      "vessel_name": "C_PUL17",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0003118807229323723,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 30,
+      "vessel_name": "C_PUL18",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0001863420367062181,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 31,
+      "vessel_name": "C_PUL19",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.00027813707691976155,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 32,
+      "vessel_name": "C_PUL20",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0002776174799076978,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 33,
+      "vessel_name": "C_PUL21",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.00022726835518226452,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 34,
+      "vessel_name": "C_PUL22",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0001654993446691819,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 35,
+      "vessel_name": "C_PUL23",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.00014775842875018827,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 36,
+      "vessel_name": "C_PUL24",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0005530793627520193,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 37,
+      "vessel_name": "R_UBA",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 1311.2221856117249,
+        "C": 0.0,
+        "L": 0.7310319757089019
+      }
+    },
+    {
+      "vessel_id": 38,
+      "vessel_name": "R_UBV",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 4579.8886432647705,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 39,
+      "vessel_name": "R_SVC",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 196.57714612,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 40,
+      "vessel_name": "R_THAO",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 156.17404946684837,
+        "C": 0.0,
+        "L": 1.7768880191724747
+      }
+    },
+    {
+      "vessel_id": 41,
+      "vessel_name": "R_ABAO",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 1184.9081573486328,
+        "C": 0.0,
+        "L": 1.7768880191724747
+      }
+    },
+    {
+      "vessel_id": 42,
+      "vessel_name": "R_LEGA",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 1560.4323136806488,
+        "C": 0.0,
+        "L": 1.7768880191724747
+      }
+    },
+    {
+      "vessel_id": 43,
+      "vessel_name": "R_LEGC",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 3690.10484457016,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 44,
+      "vessel_name": "R_ABIVC",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 114.49722403287888,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 45,
+      "vessel_name": "R_LA",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 16383.178594589233,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 46,
+      "vessel_name": "R_LV",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 102.67195171117783,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 47,
+      "vessel_name": "R_KA",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 11539.762308120728,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 48,
+      "vessel_name": "R_KV",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 1081.1285554170609,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 49,
+      "vessel_name": "R_IA",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 25300.221099853516,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 50,
+      "vessel_name": "R_IV",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 459.95822435617447,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 51,
+      "vessel_name": "RP01",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 11.578541754186153,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 52,
+      "vessel_name": "RD01",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 115.78541754186153,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 53,
+      "vessel_name": "RP02",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 9.638514915108681,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 54,
+      "vessel_name": "RD02",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 96.38514915108681,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 55,
+      "vessel_name": "RP03",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 9.854381674528122,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 56,
+      "vessel_name": "RD03",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 98.54381674528122,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 57,
+      "vessel_name": "RP04",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 8.19692570567131,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 58,
+      "vessel_name": "RD04",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 81.9692570567131,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 59,
+      "vessel_name": "RP05",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 10.127237099409102,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 60,
+      "vessel_name": "RD05",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 101.27237099409103,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 61,
+      "vessel_name": "RP06",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 12.744118888676166,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 62,
+      "vessel_name": "RD06",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 127.44118888676167,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 63,
+      "vessel_name": "RP07",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 15.15411784797907,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 64,
+      "vessel_name": "RD07",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 151.5411784797907,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 65,
+      "vessel_name": "RP08",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 17.758834210038184,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 66,
+      "vessel_name": "RD08",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 177.58834210038185,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 67,
+      "vessel_name": "RP09",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 12.556698754429817,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 68,
+      "vessel_name": "RD09",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 125.56698754429817,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 69,
+      "vessel_name": "RP10",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 6.081440408527851,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 70,
+      "vessel_name": "RD10",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 60.81440408527851,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 71,
+      "vessel_name": "RP11",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 81.32790050506593,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 72,
+      "vessel_name": "RD11",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 813.2790050506592,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 73,
+      "vessel_name": "RP12",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 85.52023394107819,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 74,
+      "vessel_name": "RD12",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 855.2023394107819,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 75,
+      "vessel_name": "RP13",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 81.76288211345673,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 76,
+      "vessel_name": "RD13",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 817.6288211345673,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 77,
+      "vessel_name": "RP14",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 75.9749058008194,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 78,
+      "vessel_name": "RD14",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 759.749058008194,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 79,
+      "vessel_name": "RP15",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 134.72593615055084,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 80,
+      "vessel_name": "RD15",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 1347.2593615055084,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 81,
+      "vessel_name": "RP16",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 86.01946967840195,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 82,
+      "vessel_name": "RD16",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 860.1946967840195,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 83,
+      "vessel_name": "RP17",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 61.13299316763878,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 84,
+      "vessel_name": "RD17",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 611.3299316763878,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 85,
+      "vessel_name": "RP18",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 102.31830353736878,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 86,
+      "vessel_name": "RD18",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 1023.1830353736877,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 87,
+      "vessel_name": "RP19",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 68.54965381622314,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 88,
+      "vessel_name": "RD19",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 685.4965381622314,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 89,
+      "vessel_name": "RP20",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 68.67796329259873,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 90,
+      "vessel_name": "RD20",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 686.7796329259872,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 91,
+      "vessel_name": "RP21",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 83.89289734363555,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 92,
+      "vessel_name": "RD21",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 838.9289734363556,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 93,
+      "vessel_name": "RP22",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 115.2040989637375,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 94,
+      "vessel_name": "RD22",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 1152.0409896373749,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 95,
+      "vessel_name": "RP23",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 129.03630896806717,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 96,
+      "vessel_name": "RD23",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 1290.3630896806717,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 97,
+      "vessel_name": "RP24",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 34.472813272476195,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 98,
+      "vessel_name": "RD24",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 344.72813272476196,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 99,
+      "vessel_name": "PORT_IVC",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 100,
+      "vessel_name": "PORT_CON",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 101,
+      "vessel_name": "PORT_LPA",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0,
+        "L": 0.0
+      }
+    },
+    {
+      "vessel_id": 102,
+      "vessel_name": "PORT_RPA",
+      "vessel_length": 1,
+      "zero_d_element_type": "BloodVesselCRL",
+      "zero_d_element_values": {
+        "R_poiseuille": 0.0,
+        "C": 0.0,
+        "L": 0.0
+      }
+    }
+  ],
+  "junctions": [
+    {
+      "junction_name": "I_SVC",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["R_UBV"],
+      "outlet_blocks": ["C_SVC"]
+    },
+    {
+      "junction_name": "O_SVC",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_SVC"],
+      "outlet_blocks": ["R_SVC"]
+    },
+    {
+      "junction_name": "I_UB",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["R_UBA"],
+      "outlet_blocks": ["C_UB"]
+    },
+    {
+      "junction_name": "O_UB",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_UB"],
+      "outlet_blocks": ["R_UBV"]
+    },
+    {
+      "junction_name": "I_AORTA",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": [],
+      "outlet_blocks": ["C_AORTA"]
+    },
+    {
+      "junction_name": "O_AORTA",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_AORTA"],
+      "outlet_blocks": ["R_UBA", "R_THAO"]
+    },
+    {
+      "junction_name": "I_THAO",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["R_THAO"],
+      "outlet_blocks": ["C_THAO"]
+    },
+    {
+      "junction_name": "O_THAO",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_THAO"],
+      "outlet_blocks": ["R_ABAO", "R_LA", "R_KA"]
+    },
+    {
+      "junction_name": "I_ABAO",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["R_ABAO"],
+      "outlet_blocks": ["C_ABAO"]
+    },
+    {
+      "junction_name": "O_ABAO",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_ABAO"],
+      "outlet_blocks": ["R_LEGA", "R_IA"]
+    },
+    {
+      "junction_name": "I_LEGA",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["R_LEGA"],
+      "outlet_blocks": ["C_LEGA"]
+    },
+    {
+      "junction_name": "O_LEGA",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_LEGA"],
+      "outlet_blocks": ["R_LEGC"]
+    },
+    {
+      "junction_name": "I_LEGV",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["R_LEGC"],
+      "outlet_blocks": ["C_LEGV"]
+    },
+    {
+      "junction_name": "O_LEGV",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_LEGV"],
+      "outlet_blocks": []
+    },
+    {
+      "junction_name": "I_ABIVC",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": [],
+      "outlet_blocks": ["C_ABIVC"]
+    },
+    {
+      "junction_name": "O_ABIVC",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_ABIVC"],
+      "outlet_blocks": ["R_ABIVC"]
+    },
+    {
+      "junction_name": "I_IVC",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["R_ABIVC", "R_LV", "R_KV"],
+      "outlet_blocks": ["C_IVC"]
+    },
+    {
+      "junction_name": "O_IVC",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_IVC"],
+      "outlet_blocks": ["PORT_IVC"]
+    },
+    {
+      "junction_name": "I_LIVER",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["R_LA", "R_IV"],
+      "outlet_blocks": ["C_LIVER"]
+    },
+    {
+      "junction_name": "O_LIVER",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_LIVER"],
+      "outlet_blocks": ["R_LV"]
+    },
+    {
+      "junction_name": "I_KIDNEY",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["R_KA"],
+      "outlet_blocks": ["C_KIDNEY"]
+    },
+    {
+      "junction_name": "O_KIDNEY",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_KIDNEY"],
+      "outlet_blocks": ["R_KV"]
+    },
+    {
+      "junction_name": "I_GUT",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["R_IA"],
+      "outlet_blocks": ["C_GUT"]
+    },
+    {
+      "junction_name": "O_GUT",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_GUT"],
+      "outlet_blocks": ["R_IV"]
+    },
+    {
+      "junction_name": "I_CON",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["R_SVC"],
+      "outlet_blocks": ["C_CON"]
+    },
+    {
+      "junction_name": "O_CON",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_CON"],
+      "outlet_blocks": ["PORT_CON"]
+    },
+    {
+      "junction_name": "I_PUL01",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP01"],
+      "outlet_blocks": ["C_PUL01"]
+    },
+    {
+      "junction_name": "O_PUL01",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL01"],
+      "outlet_blocks": ["RD01"]
+    },
+    {
+      "junction_name": "I_PUL02",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP02"],
+      "outlet_blocks": ["C_PUL02"]
+    },
+    {
+      "junction_name": "O_PUL02",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL02"],
+      "outlet_blocks": ["RD02"]
+    },
+    {
+      "junction_name": "I_PUL03",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP03"],
+      "outlet_blocks": ["C_PUL03"]
+    },
+    {
+      "junction_name": "O_PUL03",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL03"],
+      "outlet_blocks": ["RD03"]
+    },
+    {
+      "junction_name": "I_PUL04",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP04"],
+      "outlet_blocks": ["C_PUL04"]
+    },
+    {
+      "junction_name": "O_PUL04",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL04"],
+      "outlet_blocks": ["RD04"]
+    },
+    {
+      "junction_name": "I_PUL05",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP05"],
+      "outlet_blocks": ["C_PUL05"]
+    },
+    {
+      "junction_name": "O_PUL05",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL05"],
+      "outlet_blocks": ["RD05"]
+    },
+    {
+      "junction_name": "I_PUL06",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP06"],
+      "outlet_blocks": ["C_PUL06"]
+    },
+    {
+      "junction_name": "O_PUL06",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL06"],
+      "outlet_blocks": ["RD06"]
+    },
+    {
+      "junction_name": "I_PUL07",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP07"],
+      "outlet_blocks": ["C_PUL07"]
+    },
+    {
+      "junction_name": "O_PUL07",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL07"],
+      "outlet_blocks": ["RD07"]
+    },
+    {
+      "junction_name": "I_PUL08",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP08"],
+      "outlet_blocks": ["C_PUL08"]
+    },
+    {
+      "junction_name": "O_PUL08",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL08"],
+      "outlet_blocks": ["RD08"]
+    },
+    {
+      "junction_name": "I_PUL09",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP09"],
+      "outlet_blocks": ["C_PUL09"]
+    },
+    {
+      "junction_name": "O_PUL09",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL09"],
+      "outlet_blocks": ["RD09"]
+    },
+    {
+      "junction_name": "I_PUL10",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP10"],
+      "outlet_blocks": ["C_PUL10"]
+    },
+    {
+      "junction_name": "O_PUL10",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL10"],
+      "outlet_blocks": ["RD10"]
+    },
+    {
+      "junction_name": "I_PUL11",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP11"],
+      "outlet_blocks": ["C_PUL11"]
+    },
+    {
+      "junction_name": "O_PUL11",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL11"],
+      "outlet_blocks": ["RD11"]
+    },
+    {
+      "junction_name": "I_PUL12",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP12"],
+      "outlet_blocks": ["C_PUL12"]
+    },
+    {
+      "junction_name": "O_PUL12",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL12"],
+      "outlet_blocks": ["RD12"]
+    },
+    {
+      "junction_name": "I_PUL13",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP13"],
+      "outlet_blocks": ["C_PUL13"]
+    },
+    {
+      "junction_name": "O_PUL13",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL13"],
+      "outlet_blocks": ["RD13"]
+    },
+    {
+      "junction_name": "I_PUL14",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP14"],
+      "outlet_blocks": ["C_PUL14"]
+    },
+    {
+      "junction_name": "O_PUL14",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL14"],
+      "outlet_blocks": ["RD14"]
+    },
+    {
+      "junction_name": "I_PUL15",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP15"],
+      "outlet_blocks": ["C_PUL15"]
+    },
+    {
+      "junction_name": "O_PUL15",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL15"],
+      "outlet_blocks": ["RD15"]
+    },
+    {
+      "junction_name": "I_PUL16",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP16"],
+      "outlet_blocks": ["C_PUL16"]
+    },
+    {
+      "junction_name": "O_PUL16",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL16"],
+      "outlet_blocks": ["RD16"]
+    },
+    {
+      "junction_name": "I_PUL17",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP17"],
+      "outlet_blocks": ["C_PUL17"]
+    },
+    {
+      "junction_name": "O_PUL17",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL17"],
+      "outlet_blocks": ["RD17"]
+    },
+    {
+      "junction_name": "I_PUL18",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP18"],
+      "outlet_blocks": ["C_PUL18"]
+    },
+    {
+      "junction_name": "O_PUL18",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL18"],
+      "outlet_blocks": ["RD18"]
+    },
+    {
+      "junction_name": "I_PUL19",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP19"],
+      "outlet_blocks": ["C_PUL19"]
+    },
+    {
+      "junction_name": "O_PUL19",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL19"],
+      "outlet_blocks": ["RD19"]
+    },
+    {
+      "junction_name": "I_PUL20",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP20"],
+      "outlet_blocks": ["C_PUL20"]
+    },
+    {
+      "junction_name": "O_PUL20",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL20"],
+      "outlet_blocks": ["RD20"]
+    },
+    {
+      "junction_name": "I_PUL21",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP21"],
+      "outlet_blocks": ["C_PUL21"]
+    },
+    {
+      "junction_name": "O_PUL21",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL21"],
+      "outlet_blocks": ["RD21"]
+    },
+    {
+      "junction_name": "I_PUL22",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP22"],
+      "outlet_blocks": ["C_PUL22"]
+    },
+    {
+      "junction_name": "O_PUL22",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL22"],
+      "outlet_blocks": ["RD22"]
+    },
+    {
+      "junction_name": "I_PUL23",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP23"],
+      "outlet_blocks": ["C_PUL23"]
+    },
+    {
+      "junction_name": "O_PUL23",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL23"],
+      "outlet_blocks": ["RD23"]
+    },
+    {
+      "junction_name": "I_PUL24",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["RP24"],
+      "outlet_blocks": ["C_PUL24"]
+    },
+    {
+      "junction_name": "O_PUL24",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["C_PUL24"],
+      "outlet_blocks": ["RD24"]
+    },
+    {
+      "junction_name": "O_LPA",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["PORT_LPA"],
+      "outlet_blocks": [
+        "RP01",
+        "RP03",
+        "RP06",
+        "RP08",
+        "RP10",
+        "RP11",
+        "RP15",
+        "RP16",
+        "RP17",
+        "RP20",
+        "RP21",
+        "RP22"
+      ]
+    },
+    {
+      "junction_name": "O_RPA",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": ["PORT_RPA"],
+      "outlet_blocks": [
+        "RP02",
+        "RP04",
+        "RP05",
+        "RP07",
+        "RP09",
+        "RP12",
+        "RP13",
+        "RP14",
+        "RP18",
+        "RP19",
+        "RP23",
+        "RP24"
+      ]
+    },
+    {
+      "junction_name": "I_AT",
+      "junction_type": "NORMAL_JUNCTION",
+      "inlet_blocks": [
+        "RD01",
+        "RD02",
+        "RD03",
+        "RD04",
+        "RD05",
+        "RD06",
+        "RD07",
+        "RD08",
+        "RD09",
+        "RD10",
+        "RD11",
+        "RD12",
+        "RD13",
+        "RD14",
+        "RD15",
+        "RD16",
+        "RD17",
+        "RD18",
+        "RD19",
+        "RD20",
+        "RD21",
+        "RD22",
+        "RD23",
+        "RD24"
+      ],
+      "outlet_blocks": ["AT"]
+    }
+  ],
+  "chambers": [
+    {
+      "name": "AT",
+      "type": "GenBCChamber",
+      "values": {
+        "V0": 0.0,
+        "CC": 0.0005966266770770346,
+        "c": 16.617371009662747,
+        "d": 0.15198689699172974
+      },
+      "activation_function": {
+        "type": "genbc_atrial",
+        "Tsas": 0.20519858598709106,
+        "T1": 0.09119927138090134,
+        "pi": 3.1415927410125732
+      }
+    },
+    {
+      "name": "VT",
+      "type": "GenBCVentricle",
+      "values": {
+        "Vrest": -53.932518005371094,
+        "Emax": 1168.5211678743362,
+        "Epass": 265.46600127220154
+      },
+      "activation_function": {
+        "type": "genbc_fourier",
+        "Tsvs": 0.22799816727638245,
+        "pi": 3.1415927410125732,
+        "real_coefficients": [
+          0.22379165887832642, 0.041053541004657745, -0.23140111565589905,
+          0.017514608800411224, 0.013159473426640034, -0.04729332774877548,
+          -0.0013393709668889642, -3.991699850303121e-5, -0.012594069354236126,
+          -0.0011213619727641344, 0.0016007539816200733, -0.0029655189719051123,
+          0.00044508700375445187, 0.0009582649799995124, 4.164000074524665e-6,
+          4.150300082983449e-5, -1.4608000128646381e-5, -9.419099660590291e-5,
+          -3.556099909474142e-5, -3.991699850303121e-5
+        ],
+        "imag_coefficients": [
+          0.0, -0.4094845950603485, -0.026813529431819916, 0.08519016206264496,
+          -0.05010986328125, 0.00021048300550319254, 0.022154521197080612,
+          -0.005933290813118219, 0.0024557351134717464, 0.009165310300886631,
+          0.0005593280075117946, 0.00161013996694237, 0.003430949989706278,
+          0.00040949101094156504, 0.0005575640243478119, 0.00021744899277109653,
+          0.0003308079903945327, 0.00017029499576892704, 0.0001982749963644892,
+          0.0001470139977755025
+        ]
+      }
+    }
+  ],
+  "valves": [
+    {
+      "name": "LEG_DIODE",
+      "type": "GenBCAorticValve",
+      "params": {
+        "Rmyo": 860.0995202064514,
+        "Kao": 0.0,
+        "upstream_block": "O_LEGV",
+        "downstream_block": "I_ABIVC"
+      }
+    },
+    {
+      "name": "AV",
+      "type": "GenBCAVValve",
+      "params": {
+        "Lav": 0.015133823049836792,
+        "Kav": 0.014058091730476008,
+        "upstream_block": "AT",
+        "downstream_block": "VT"
+      }
+    },
+    {
+      "name": "AO",
+      "type": "GenBCAorticValve",
+      "params": {
+        "Rmyo": 0.00145301948,
+        "Kao": 0.015341,
+        "upstream_block": "VT",
+        "downstream_block": "I_AORTA"
+      }
+    }
+  ],
+  "initial_condition": {
+    "pressure:O_AORTA:R_UBA": 91395.48682656595,
+    "flow:O_AORTA:R_UBA": 5.911191075946564,
+    "pressure:R_UBA:I_UB": 83679.19748439803,
+    "flow:R_UBA:I_UB": 5.911191075946564,
+    "pressure:O_UB:R_UBV": 83679.19748439803,
+    "flow:O_UB:R_UBV": 13.106496245824008,
+    "pressure:R_UBV:I_SVC": 23652.9041751563,
+    "flow:R_UBV:I_SVC": 13.106496245824008,
+    "pressure:O_SVC:R_SVC": 23652.9041751563,
+    "flow:O_SVC:R_SVC": 3.597691274868031,
+    "pressure:R_SVC:I_CON": 22945.68029172192,
+    "flow:R_SVC:I_CON": 3.597691274868031,
+    "pressure:O_AORTA:R_THAO": 91395.48682656595,
+    "flow:O_AORTA:R_THAO": 11.062134657001918,
+    "pressure:R_THAO:I_THAO": 89698.12316820682,
+    "flow:R_THAO:I_THAO": 11.062134657001918,
+    "pressure:O_THAO:R_ABAO": 89698.12316820682,
+    "flow:O_THAO:R_ABAO": 6.344215433184164,
+    "pressure:R_ABAO:I_ABAO": 82224.32179813679,
+    "flow:R_ABAO:I_ABAO": 6.344215433184164,
+    "pressure:O_ABAO:R_LEGA": 82224.32179813679,
+    "flow:O_ABAO:R_LEGA": 9.693347359894396,
+    "pressure:R_LEGA:I_LEGA": 67138.21627981064,
+    "flow:R_LEGA:I_LEGA": 9.693347359894396,
+    "pressure:O_LEGA:R_LEGC": 67138.21627981064,
+    "flow:O_LEGA:R_LEGC": 10.120121864230429,
+    "pressure:R_LEGC:I_LEGV": 29793.905560973537,
+    "flow:R_LEGC:I_LEGV": 10.120121864230429,
+    "pressure:O_LEGV:LEG_DIODE": 29793.905560973537,
+    "flow:O_LEGV:LEG_DIODE": 9.629171308961183,
+    "pressure:LEG_DIODE:I_ABIVC": 21511.859938150294,
+    "flow:LEG_DIODE:I_ABIVC": 9.629171308961183,
+    "pressure:O_ABIVC:R_ABIVC": 21511.859938150294,
+    "flow:O_ABIVC:R_ABIVC": -12.522752107596016,
+    "pressure:R_ABIVC:I_IVC": 22945.68029172192,
+    "flow:R_ABIVC:I_IVC": -12.522752107596016,
+    "pressure:O_THAO:R_LA": 89698.12316820682,
+    "flow:O_THAO:R_LA": 4.171295310501008,
+    "pressure:R_LA:I_LIVER": 21359.04712549625,
+    "flow:R_LA:I_LIVER": 4.171295310501008,
+    "pressure:O_LIVER:R_LV": 21359.04712549625,
+    "flow:O_LIVER:R_LV": -15.453423644745381,
+    "pressure:R_LV:I_IVC": 22945.68029172192,
+    "flow:R_LV:I_IVC": -15.453423644745381,
+    "pressure:O_THAO:R_KA": 89698.12316820682,
+    "flow:O_THAO:R_KA": 5.452527876085114,
+    "pressure:R_KA:I_KIDNEY": 26777.247499782254,
+    "flow:R_KA:I_KIDNEY": 5.452527876085114,
+    "pressure:O_KIDNEY:R_KV": 26777.247499782254,
+    "flow:O_KIDNEY:R_KV": 3.5440440351538505,
+    "pressure:R_KV:I_IVC": 22945.68029172192,
+    "flow:R_KV:I_IVC": 3.5440440351538505,
+    "pressure:O_ABAO:R_IA": 82224.32179813679,
+    "flow:O_ABAO:R_IA": 2.388540595005669,
+    "pressure:R_IA:I_GUT": 21793.716638517697,
+    "flow:R_IA:I_GUT": 2.388540595005669,
+    "pressure:O_GUT:R_IV": 21793.716638517697,
+    "flow:O_GUT:R_IV": 0.9450195474379769,
+    "pressure:R_IV:I_LIVER": 21359.04712549625,
+    "flow:R_IV:I_LIVER": 0.9450195474379769,
+    "pressure:O_LPA:RP01": 22949.861782471915,
+    "flow:O_LPA:RP01": 1.1851419744942788,
+    "pressure:RP01:I_PUL01": 22936.139566635597,
+    "flow:RP01:I_PUL01": 1.1851419744942788,
+    "pressure:O_PUL01:RD01": 22936.139566635597,
+    "flow:O_PUL01:RD01": 2.164975324158684,
+    "pressure:RD01:I_AT": 22685.466994760056,
+    "flow:RD01:I_AT": 2.164975324158684,
+    "pressure:O_RPA:RP02": 22952.448276161384,
+    "flow:O_RPA:RP02": 1.6920355348766907,
+    "pressure:RP02:I_PUL02": 22936.13956642158,
+    "flow:RP02:I_PUL02": 1.6920355348766907,
+    "pressure:O_PUL02:RD02": 22936.13956642158,
+    "flow:O_PUL02:RD02": 2.600738535649195,
+    "pressure:RD02:I_AT": 22685.466994760056,
+    "flow:RD02:I_AT": 2.600738535649195,
+    "pressure:O_LPA:RP03": 22949.861782471915,
+    "flow:O_LPA:RP03": 1.3924989434732402,
+    "pressure:RP03:I_PUL03": 22936.139566401554,
+    "flow:RP03:I_PUL03": 1.3924989434732402,
+    "pressure:O_PUL03:RD03": 22936.139566401554,
+    "flow:O_PUL03:RD03": 2.543767634751187,
+    "pressure:RD03:I_AT": 22685.466994760056,
+    "flow:RD03:I_AT": 2.543767634751187,
+    "pressure:O_RPA:RP04": 22952.448276161384,
+    "flow:O_RPA:RP04": 1.9896128614543058,
+    "pressure:RP04:I_PUL04": 22936.139567352995,
+    "flow:RP04:I_PUL04": 1.9896128614543058,
+    "pressure:O_PUL04:RD04": 22936.139567352995,
+    "flow:O_PUL04:RD04": 3.058129127844902,
+    "pressure:RD04:I_AT": 22685.466994760056,
+    "flow:RD04:I_AT": 3.058129127844902,
+    "pressure:O_RPA:RP05": 22952.448276161384,
+    "flow:O_RPA:RP05": 1.6103808433951077,
+    "pressure:RP05:I_PUL05": 22936.139567539976,
+    "flow:RP05:I_PUL05": 1.6103808433951077,
+    "pressure:O_PUL05:RD05": 22936.139567539976,
+    "flow:O_PUL05:RD05": 2.4752315988982527,
+    "pressure:RD05:I_AT": 22685.466994760056,
+    "flow:RD05:I_AT": 2.4752315988982527,
+    "pressure:O_LPA:RP06": 22949.861782471915,
+    "flow:O_LPA:RP06": 1.076748765795607,
+    "pressure:RP06:I_PUL06": 22936.13956818738,
+    "flow:RP06:I_PUL06": 1.076748765795607,
+    "pressure:O_PUL06:RD06": 22936.13956818738,
+    "flow:O_PUL06:RD06": 1.9669666896317357,
+    "pressure:RD06:I_AT": 22685.466994760056,
+    "flow:RD06:I_AT": 1.9669666896317357,
+    "pressure:O_RPA:RP07": 22952.448276161384,
+    "flow:O_RPA:RP07": 1.0761898788601973,
+    "pressure:RP07:I_PUL07": 22936.139567910333,
+    "flow:RP07:I_PUL07": 1.0761898788601973,
+    "pressure:O_PUL07:RD07": 22936.139567910333,
+    "flow:O_PUL07:RD07": 1.6541548354377436,
+    "pressure:RD07:I_AT": 22685.466994760056,
+    "flow:RD07:I_AT": 1.6541548354377436,
+    "pressure:O_LPA:RP08": 22949.861782471915,
+    "flow:O_LPA:RP08": 0.7726980137936194,
+    "pressure:RP08:I_PUL08": 22936.13956655053,
+    "flow:RP08:I_PUL08": 0.7726980137936194,
+    "pressure:O_PUL08:RD08": 22936.13956655053,
+    "flow:O_PUL08:RD08": 1.4115373161644893,
+    "pressure:RD08:I_AT": 22685.466994760056,
+    "flow:RD08:I_AT": 1.4115373161644893,
+    "pressure:O_RPA:RP09": 22952.448276161384,
+    "flow:O_RPA:RP09": 1.298805374009369,
+    "pressure:RP09:I_PUL09": 22936.139568339313,
+    "flow:RP09:I_PUL09": 1.298805374009369,
+    "pressure:O_PUL09:RD09": 22936.139568339313,
+    "flow:O_PUL09:RD09": 1.9963254552939393,
+    "pressure:RD09:I_AT": 22685.466994760056,
+    "flow:RD09:I_AT": 1.9963254552939393,
+    "pressure:O_LPA:RP10": 22949.861782471915,
+    "flow:O_LPA:RP10": 2.2564087675386415,
+    "pressure:RP10:I_PUL10": 22936.13956701485,
+    "flow:RP10:I_PUL10": 2.2564087675386415,
+    "pressure:O_PUL10:RD10": 22936.13956701485,
+    "flow:O_PUL10:RD10": 4.121927625949981,
+    "pressure:RD10:I_AT": 22685.466994760056,
+    "flow:RD10:I_AT": 4.121927625949981,
+    "pressure:O_LPA:RP11": 22949.861782471915,
+    "flow:O_LPA:RP11": -0.9917606972819076,
+    "pressure:RP11:I_PUL11": 23030.519597785293,
+    "flow:RP11:I_PUL11": -0.9917606972819076,
+    "pressure:O_PUL11:RD11": 23030.519597785293,
+    "flow:O_PUL11:RD11": 0.42427334393532673,
+    "pressure:RD11:I_AT": 22685.466994760056,
+    "flow:RD11:I_AT": 0.42427334393532673,
+    "pressure:O_RPA:RP12": 22952.448276161384,
+    "flow:O_RPA:RP12": -0.912898802016036,
+    "pressure:RP12:I_PUL12": 23030.519595274327,
+    "flow:RP12:I_PUL12": -0.912898802016036,
+    "pressure:O_PUL12:RD12": 23030.519595274327,
+    "flow:O_PUL12:RD12": 0.40347480895808324,
+    "pressure:RD12:I_AT": 22685.466994760056,
+    "flow:RD12:I_AT": 0.40347480895808324,
+    "pressure:O_RPA:RP13": 22952.448276161384,
+    "flow:O_RPA:RP13": -0.9548505385281213,
+    "pressure:RP13:I_PUL13": 23030.51960817903,
+    "flow:RP13:I_PUL13": -0.9548505385281213,
+    "pressure:O_PUL13:RD13": 23030.51960817903,
+    "flow:O_PUL13:RD13": 0.4220162064984076,
+    "pressure:RD13:I_AT": 22685.466994760056,
+    "flow:RD13:I_AT": 0.4220162064984076,
+    "pressure:O_RPA:RP14": 22952.448276161384,
+    "flow:O_RPA:RP14": -1.0275937064564662,
+    "pressure:RP14:I_PUL14": 23030.51961121093,
+    "flow:RP14:I_PUL14": -1.0275937064564662,
+    "pressure:O_PUL14:RD14": 23030.51961121093,
+    "flow:O_PUL14:RD14": 0.45416656041073117,
+    "pressure:RD14:I_AT": 22685.466994760056,
+    "flow:RD14:I_AT": 0.45416656041073117,
+    "pressure:O_LPA:RP15": 22949.861782471915,
+    "flow:O_LPA:RP15": -0.5986807145176462,
+    "pressure:RP15:I_PUL15": 23030.519602190587,
+    "flow:RP15:I_PUL15": -0.5986807145176462,
+    "pressure:O_PUL15:RD15": 23030.519602190587,
+    "flow:O_PUL15:RD15": 0.2561144626562097,
+    "pressure:RD15:I_AT": 22685.466994760056,
+    "flow:RD15:I_AT": 0.2561144626562097,
+    "pressure:O_LPA:RP16": 22949.861782471915,
+    "flow:O_LPA:RP16": -0.9376691850215075,
+    "pressure:RP16:I_PUL16": 23030.519588501244,
+    "flow:RP16:I_PUL16": -0.9376691850215075,
+    "pressure:O_PUL16:RD16": 23030.519588501244,
+    "flow:O_PUL16:RD16": 0.40113313303514503,
+    "pressure:RD16:I_AT": 22685.466994760056,
+    "flow:RD16:I_AT": 0.40113313303514503,
+    "pressure:O_LPA:RP17": 22949.861782471915,
+    "flow:O_LPA:RP17": -1.3193827921549275,
+    "pressure:RP17:I_PUL17": 23030.519601690223,
+    "flow:RP17:I_PUL17": -1.3193827921549275,
+    "pressure:O_PUL17:RD17": 23030.519601690223,
+    "flow:O_PUL17:RD17": 0.5644294333568219,
+    "pressure:RD17:I_AT": 22685.466994760056,
+    "flow:RD17:I_AT": 0.5644294333568219,
+    "pressure:O_RPA:RP18": 22952.448276161384,
+    "flow:O_RPA:RP18": -0.7630240226110983,
+    "pressure:RP18:I_PUL18": 23030.51959971321,
+    "flow:RP18:I_PUL18": -0.7630240226110983,
+    "pressure:O_PUL18:RD18": 23030.51959971321,
+    "flow:O_PUL18:RD18": 0.3372344859364637,
+    "pressure:RD18:I_AT": 22685.466994760056,
+    "flow:RD18:I_AT": 0.3372344859364637,
+    "pressure:O_RPA:RP19": 22952.448276161384,
+    "flow:O_RPA:RP19": -1.1389018790026784,
+    "pressure:RP19:I_PUL19": 23030.519605697664,
+    "flow:RP19:I_PUL19": -1.1389018790026784,
+    "pressure:O_PUL19:RD19": 23030.519605697664,
+    "flow:O_PUL19:RD19": 0.5033615660010061,
+    "pressure:RD19:I_AT": 22685.466994760056,
+    "flow:RD19:I_AT": 0.5033615660010061,
+    "pressure:O_LPA:RP20": 22949.861782471915,
+    "flow:O_LPA:RP20": -1.1744352847869632,
+    "pressure:RP20:I_PUL20": 23030.519605850048,
+    "flow:RP20:I_PUL20": -1.1744352847869632,
+    "pressure:O_PUL20:RD20": 23030.519605850048,
+    "flow:O_PUL20:RD20": 0.502421147260752,
+    "pressure:RD20:I_AT": 22685.466994760056,
+    "flow:RD20:I_AT": 0.502421147260752,
+    "pressure:O_LPA:RP21": 22949.861782471915,
+    "flow:O_LPA:RP21": -0.9614380911952128,
+    "pressure:RP21:I_PUL21": 23030.519609558818,
+    "flow:RP21:I_PUL21": -0.9614380911952128,
+    "pressure:O_PUL21:RD21": 23030.519609558818,
+    "flow:O_PUL21:RD21": 0.4113013446005853,
+    "pressure:RD21:I_AT": 22685.466994760056,
+    "flow:RD21:I_AT": 0.4113013446005853,
+    "pressure:O_LPA:RP22": 22949.861782471915,
+    "flow:O_LPA:RP22": -0.7001297001405516,
+    "pressure:RP22:I_PUL22": 23030.51959373436,
+    "flow:RP22:I_PUL22": -0.7001297001405516,
+    "pressure:O_PUL22:RD22": 23030.51959373436,
+    "flow:O_PUL22:RD22": 0.29951416840030687,
+    "pressure:RD22:I_AT": 22685.466994760056,
+    "flow:RD22:I_AT": 0.29951416840030687,
+    "pressure:O_RPA:RP23": 22952.448276161384,
+    "flow:O_RPA:RP23": -0.605033783894444,
+    "pressure:RP23:I_PUL23": 23030.519602436107,
+    "flow:RP23:I_PUL23": -0.605033783894444,
+    "pressure:O_PUL23:RD23": 23030.519602436107,
+    "flow:O_PUL23:RD23": 0.2674073758274058,
+    "pressure:RD23:I_AT": 22685.466994760056,
+    "flow:RD23:I_AT": 0.2674073758274058,
+    "pressure:O_RPA:RP24": 22952.448276161384,
+    "flow:O_RPA:RP24": -2.264721760085671,
+    "pressure:RP24:I_PUL24": 23030.51960651093,
+    "flow:RP24:I_PUL24": -2.264721760085671,
+    "pressure:O_PUL24:RD24": 23030.51960651093,
+    "flow:O_PUL24:RD24": 1.0009412606495152,
+    "pressure:RD24:I_AT": 22685.466994760056,
+    "flow:RD24:I_AT": 1.0009412606495152,
+    "pressure:I_SVC:C_SVC": 23652.9041751563,
+    "flow:I_SVC:C_SVC": 13.106496245824008,
+    "pressure:C_SVC:O_SVC": 23652.9041751563,
+    "flow:C_SVC:O_SVC": 3.597691274868031,
+    "pressure:I_UB:C_UB": 83679.19748439803,
+    "flow:I_UB:C_UB": 5.911191075946564,
+    "pressure:C_UB:O_UB": 83679.19748439803,
+    "flow:C_UB:O_UB": 13.106496245824008,
+    "pressure:I_AORTA:C_AORTA": 91395.48682656595,
+    "flow:I_AORTA:C_AORTA": 0.0,
+    "pressure:C_AORTA:O_AORTA": 91395.48682656595,
+    "flow:C_AORTA:O_AORTA": 16.97332573294848,
+    "pressure:I_THAO:C_THAO": 89698.12316820682,
+    "flow:I_THAO:C_THAO": 11.062134657001918,
+    "pressure:C_THAO:O_THAO": 89698.12316820682,
+    "flow:C_THAO:O_THAO": 15.968038619770287,
+    "pressure:I_ABAO:C_ABAO": 82224.32179813679,
+    "flow:I_ABAO:C_ABAO": 6.344215433184164,
+    "pressure:C_ABAO:O_ABAO": 82224.32179813679,
+    "flow:C_ABAO:O_ABAO": 12.081887954900065,
+    "pressure:I_LEGA:C_LEGA": 67138.21627981064,
+    "flow:I_LEGA:C_LEGA": 9.693347359894396,
+    "pressure:C_LEGA:O_LEGA": 67138.21627981064,
+    "flow:C_LEGA:O_LEGA": 10.120121864230429,
+    "pressure:I_LEGV:C_LEGV": 29793.905560973537,
+    "flow:I_LEGV:C_LEGV": 10.120121864230429,
+    "pressure:C_LEGV:O_LEGV": 29793.905560973537,
+    "flow:C_LEGV:O_LEGV": 9.629171308961183,
+    "pressure:I_ABIVC:C_ABIVC": 21511.859938150294,
+    "flow:I_ABIVC:C_ABIVC": 9.629171308961183,
+    "pressure:C_ABIVC:O_ABIVC": 21511.859938150294,
+    "flow:C_ABIVC:O_ABIVC": -12.522752107596016,
+    "pressure:I_IVC:C_IVC": 22945.68029172192,
+    "flow:I_IVC:C_IVC": -24.43213171718755,
+    "pressure:C_IVC:O_IVC": 22945.68029172192,
+    "flow:C_IVC:O_IVC": 0.0,
+    "pressure:I_LIVER:C_LIVER": 21359.04712549625,
+    "flow:I_LIVER:C_LIVER": 5.116314857938985,
+    "pressure:C_LIVER:O_LIVER": 21359.04712549625,
+    "flow:C_LIVER:O_LIVER": -15.453423644745381,
+    "pressure:I_KIDNEY:C_KIDNEY": 26777.247499782254,
+    "flow:I_KIDNEY:C_KIDNEY": 5.452527876085114,
+    "pressure:C_KIDNEY:O_KIDNEY": 26777.247499782254,
+    "flow:C_KIDNEY:O_KIDNEY": 3.5440440351538505,
+    "pressure:I_GUT:C_GUT": 21793.716638517697,
+    "flow:I_GUT:C_GUT": 2.388540595005669,
+    "pressure:C_GUT:O_GUT": 21793.716638517697,
+    "flow:C_GUT:O_GUT": 0.9450195474379769,
+    "pressure:I_CON:C_CON": 22945.68029172192,
+    "flow:I_CON:C_CON": 3.597691274868031,
+    "pressure:C_CON:O_CON": 22945.68029172192,
+    "flow:C_CON:O_CON": 0.0,
+    "pressure:I_PUL01:C_PUL01": 22936.139566635597,
+    "flow:I_PUL01:C_PUL01": 1.1851419744942788,
+    "pressure:C_PUL01:O_PUL01": 22936.139566635597,
+    "flow:C_PUL01:O_PUL01": 2.164975324158684,
+    "pressure:I_PUL02:C_PUL02": 22936.13956642158,
+    "flow:I_PUL02:C_PUL02": 1.6920355348766907,
+    "pressure:C_PUL02:O_PUL02": 22936.13956642158,
+    "flow:C_PUL02:O_PUL02": 2.600738535649195,
+    "pressure:I_PUL03:C_PUL03": 22936.139566401554,
+    "flow:I_PUL03:C_PUL03": 1.3924989434732402,
+    "pressure:C_PUL03:O_PUL03": 22936.139566401554,
+    "flow:C_PUL03:O_PUL03": 2.543767634751187,
+    "pressure:I_PUL04:C_PUL04": 22936.139567352995,
+    "flow:I_PUL04:C_PUL04": 1.9896128614543058,
+    "pressure:C_PUL04:O_PUL04": 22936.139567352995,
+    "flow:C_PUL04:O_PUL04": 3.058129127844902,
+    "pressure:I_PUL05:C_PUL05": 22936.139567539976,
+    "flow:I_PUL05:C_PUL05": 1.6103808433951077,
+    "pressure:C_PUL05:O_PUL05": 22936.139567539976,
+    "flow:C_PUL05:O_PUL05": 2.4752315988982527,
+    "pressure:I_PUL06:C_PUL06": 22936.13956818738,
+    "flow:I_PUL06:C_PUL06": 1.076748765795607,
+    "pressure:C_PUL06:O_PUL06": 22936.13956818738,
+    "flow:C_PUL06:O_PUL06": 1.9669666896317357,
+    "pressure:I_PUL07:C_PUL07": 22936.139567910333,
+    "flow:I_PUL07:C_PUL07": 1.0761898788601973,
+    "pressure:C_PUL07:O_PUL07": 22936.139567910333,
+    "flow:C_PUL07:O_PUL07": 1.6541548354377436,
+    "pressure:I_PUL08:C_PUL08": 22936.13956655053,
+    "flow:I_PUL08:C_PUL08": 0.7726980137936194,
+    "pressure:C_PUL08:O_PUL08": 22936.13956655053,
+    "flow:C_PUL08:O_PUL08": 1.4115373161644893,
+    "pressure:I_PUL09:C_PUL09": 22936.139568339313,
+    "flow:I_PUL09:C_PUL09": 1.298805374009369,
+    "pressure:C_PUL09:O_PUL09": 22936.139568339313,
+    "flow:C_PUL09:O_PUL09": 1.9963254552939393,
+    "pressure:I_PUL10:C_PUL10": 22936.13956701485,
+    "flow:I_PUL10:C_PUL10": 2.2564087675386415,
+    "pressure:C_PUL10:O_PUL10": 22936.13956701485,
+    "flow:C_PUL10:O_PUL10": 4.121927625949981,
+    "pressure:I_PUL11:C_PUL11": 23030.519597785293,
+    "flow:I_PUL11:C_PUL11": -0.9917606972819076,
+    "pressure:C_PUL11:O_PUL11": 23030.519597785293,
+    "flow:C_PUL11:O_PUL11": 0.42427334393532673,
+    "pressure:I_PUL12:C_PUL12": 23030.519595274327,
+    "flow:I_PUL12:C_PUL12": -0.912898802016036,
+    "pressure:C_PUL12:O_PUL12": 23030.519595274327,
+    "flow:C_PUL12:O_PUL12": 0.40347480895808324,
+    "pressure:I_PUL13:C_PUL13": 23030.51960817903,
+    "flow:I_PUL13:C_PUL13": -0.9548505385281213,
+    "pressure:C_PUL13:O_PUL13": 23030.51960817903,
+    "flow:C_PUL13:O_PUL13": 0.4220162064984076,
+    "pressure:I_PUL14:C_PUL14": 23030.51961121093,
+    "flow:I_PUL14:C_PUL14": -1.0275937064564662,
+    "pressure:C_PUL14:O_PUL14": 23030.51961121093,
+    "flow:C_PUL14:O_PUL14": 0.45416656041073117,
+    "pressure:I_PUL15:C_PUL15": 23030.519602190587,
+    "flow:I_PUL15:C_PUL15": -0.5986807145176462,
+    "pressure:C_PUL15:O_PUL15": 23030.519602190587,
+    "flow:C_PUL15:O_PUL15": 0.2561144626562097,
+    "pressure:I_PUL16:C_PUL16": 23030.519588501244,
+    "flow:I_PUL16:C_PUL16": -0.9376691850215075,
+    "pressure:C_PUL16:O_PUL16": 23030.519588501244,
+    "flow:C_PUL16:O_PUL16": 0.40113313303514503,
+    "pressure:I_PUL17:C_PUL17": 23030.519601690223,
+    "flow:I_PUL17:C_PUL17": -1.3193827921549275,
+    "pressure:C_PUL17:O_PUL17": 23030.519601690223,
+    "flow:C_PUL17:O_PUL17": 0.5644294333568219,
+    "pressure:I_PUL18:C_PUL18": 23030.51959971321,
+    "flow:I_PUL18:C_PUL18": -0.7630240226110983,
+    "pressure:C_PUL18:O_PUL18": 23030.51959971321,
+    "flow:C_PUL18:O_PUL18": 0.3372344859364637,
+    "pressure:I_PUL19:C_PUL19": 23030.519605697664,
+    "flow:I_PUL19:C_PUL19": -1.1389018790026784,
+    "pressure:C_PUL19:O_PUL19": 23030.519605697664,
+    "flow:C_PUL19:O_PUL19": 0.5033615660010061,
+    "pressure:I_PUL20:C_PUL20": 23030.519605850048,
+    "flow:I_PUL20:C_PUL20": -1.1744352847869632,
+    "pressure:C_PUL20:O_PUL20": 23030.519605850048,
+    "flow:C_PUL20:O_PUL20": 0.502421147260752,
+    "pressure:I_PUL21:C_PUL21": 23030.519609558818,
+    "flow:I_PUL21:C_PUL21": -0.9614380911952128,
+    "pressure:C_PUL21:O_PUL21": 23030.519609558818,
+    "flow:C_PUL21:O_PUL21": 0.4113013446005853,
+    "pressure:I_PUL22:C_PUL22": 23030.51959373436,
+    "flow:I_PUL22:C_PUL22": -0.7001297001405516,
+    "pressure:C_PUL22:O_PUL22": 23030.51959373436,
+    "flow:C_PUL22:O_PUL22": 0.29951416840030687,
+    "pressure:I_PUL23:C_PUL23": 23030.519602436107,
+    "flow:I_PUL23:C_PUL23": -0.605033783894444,
+    "pressure:C_PUL23:O_PUL23": 23030.519602436107,
+    "flow:C_PUL23:O_PUL23": 0.2674073758274058,
+    "pressure:I_PUL24:C_PUL24": 23030.51960651093,
+    "flow:I_PUL24:C_PUL24": -2.264721760085671,
+    "pressure:C_PUL24:O_PUL24": 23030.51960651093,
+    "flow:C_PUL24:O_PUL24": 1.0009412606495152,
+    "pressure:O_IVC:PORT_IVC": 22945.68029172192,
+    "flow:O_IVC:PORT_IVC": -0.0,
+    "pressure:PORT_IVC:BC_IVC": 22945.68029172192,
+    "flow:PORT_IVC:BC_IVC": -0.0,
+    "pressure:O_CON:PORT_CON": 22945.68029172192,
+    "flow:O_CON:PORT_CON": -0.0,
+    "pressure:PORT_CON:BC_CON": 22945.68029172192,
+    "flow:PORT_CON:BC_CON": -0.0,
+    "pressure:BC_LPA:PORT_LPA": 22949.861782471915,
+    "flow:BC_LPA:PORT_LPA": 0.0,
+    "pressure:PORT_LPA:O_LPA": 22949.861782471915,
+    "flow:PORT_LPA:O_LPA": 0.0,
+    "pressure:BC_RPA:PORT_RPA": 22952.448276161384,
+    "flow:BC_RPA:PORT_RPA": 0.0,
+    "pressure:PORT_RPA:O_RPA": 22952.448276161384,
+    "flow:PORT_RPA:O_RPA": 0.0,
+    "pressure:I_AT:AT": 22685.466994760056,
+    "flow:I_AT:AT": 30.24154344130687,
+    "pressure:AT:AV": 22685.466994760056,
+    "flow:AT:AV": 0.0,
+    "pressure:AV:VT": 26762.50191753778,
+    "flow:AV:VT": 0.0,
+    "pressure:VT:AO": 26762.50191753778,
+    "flow:VT:AO": 0.0,
+    "pressure:AO:I_AORTA": 91395.48682656595,
+    "flow:AO:I_AORTA": 0.0,
+    "Vc:AT": 13.881494783429716,
+    "Vc:VT": 46.16256183716634
+  },
+  "initial_condition_d": {
+    "pressure:O_AORTA:R_UBA": -66483.9588750965,
+    "flow:O_AORTA:R_UBA": -47.324250029845416,
+    "pressure:R_UBA:I_UB": -4588.056117427186,
+    "flow:R_UBA:I_UB": -47.324250029845416,
+    "pressure:O_UB:R_UBV": -4588.056117427186,
+    "flow:O_UB:R_UBV": -3.848137808404317,
+    "pressure:R_UBV:I_SVC": 13035.987466736287,
+    "flow:R_UBV:I_SVC": -3.848137808404317,
+    "pressure:O_SVC:R_SVC": 13035.987466736287,
+    "flow:O_SVC:R_SVC": 16.133920688332637,
+    "pressure:R_SVC:I_CON": 9864.42738195592,
+    "flow:R_SVC:I_CON": 16.133920688332637,
+    "pressure:O_AORTA:R_THAO": -66483.9588750965,
+    "flow:O_AORTA:R_THAO": -17.026794374430665,
+    "pressure:R_THAO:I_THAO": -64093.60318855306,
+    "flow:R_THAO:I_THAO": -17.026794374430665,
+    "pressure:O_THAO:R_ABAO": -64093.60318855306,
+    "flow:O_THAO:R_ABAO": -24.487333050160487,
+    "pressure:R_ABAO:I_ABAO": -35436.00689539517,
+    "flow:R_ABAO:I_ABAO": -24.487333050160487,
+    "pressure:O_ABAO:R_LEGA": -35436.00689539517,
+    "flow:O_ABAO:R_LEGA": -22.346332073652775,
+    "pressure:R_LEGA:I_LEGA": -595.9581216075094,
+    "flow:R_LEGA:I_LEGA": -22.346332073652775,
+    "pressure:O_LEGA:R_LEGC": -595.9581216075094,
+    "flow:O_LEGA:R_LEGC": -0.19798100936441188,
+    "pressure:R_LEGC:I_LEGV": 134.61280303772583,
+    "flow:R_LEGC:I_LEGV": -0.19798100936441188,
+    "pressure:O_LEGV:LEG_DIODE": 134.61280303772583,
+    "flow:O_LEGV:LEG_DIODE": -7.6898510670275755,
+    "pressure:LEG_DIODE:I_ABIVC": 6748.6500419988715,
+    "flow:LEG_DIODE:I_ABIVC": -7.6898510670275755,
+    "pressure:O_ABIVC:R_ABIVC": 6748.6500419988715,
+    "flow:O_ABIVC:R_ABIVC": 644.020436446624,
+    "pressure:R_ABIVC:I_IVC": -66989.90214317746,
+    "flow:R_ABIVC:I_IVC": 644.020436446624,
+    "pressure:O_THAO:R_LA": -64093.60318855306,
+    "flow:O_THAO:R_LA": -4.480919635341252,
+    "pressure:R_LA:I_LIVER": 9318.104633138091,
+    "flow:R_LA:I_LIVER": -4.480919635341252,
+    "pressure:O_LIVER:R_LV": 9318.104633138091,
+    "flow:O_LIVER:R_LV": 743.2215468838876,
+    "pressure:R_LV:I_IVC": -66989.90214317746,
+    "flow:R_LV:I_IVC": 743.2215468838876,
+    "pressure:O_THAO:R_KA": -64093.60318855306,
+    "flow:O_THAO:R_KA": -5.7340975523345605,
+    "pressure:R_KA:I_KIDNEY": 2076.5188608606877,
+    "flow:R_KA:I_KIDNEY": -5.7340975523345605,
+    "pressure:O_KIDNEY:R_KV": 2076.5188608606877,
+    "flow:O_KIDNEY:R_KV": 63.88363407161535,
+    "pressure:R_KV:I_IVC": -66989.90214317746,
+    "flow:R_KV:I_IVC": 63.88363407161535,
+    "pressure:O_ABAO:R_IA": -35436.00689539517,
+    "flow:O_ABAO:R_IA": -1.5044635759409175,
+    "pressure:R_IA:I_GUT": 2627.253442710753,
+    "flow:R_IA:I_GUT": -1.5044635759409175,
+    "pressure:O_GUT:R_IV": 2627.253442710753,
+    "flow:O_GUT:R_IV": -14.546649751423502,
+    "pressure:R_IV:I_LIVER": 9318.104633138091,
+    "flow:R_IV:I_LIVER": -14.546649751423502,
+    "pressure:O_LPA:RP01": -16255.55875932605,
+    "flow:O_LPA:RP01": 119.73140696674989,
+    "pressure:RP01:I_PUL01": -17641.87385404625,
+    "flow:RP01:I_PUL01": 119.73140696674989,
+    "pressure:O_PUL01:RD01": -17641.87385404625,
+    "flow:O_PUL01:RD01": 469.85276780375784,
+    "pressure:RD01:I_AT": -72043.97275728524,
+    "flow:RD01:I_AT": 469.85276780375784,
+    "pressure:O_RPA:RP02": -12576.055413404674,
+    "flow:O_RPA:RP02": 108.28890704139837,
+    "pressure:RP02:I_PUL02": -13619.799658926013,
+    "flow:RP02:I_PUL02": 108.28890704139837,
+    "pressure:O_PUL02:RD02": -13619.799658926013,
+    "flow:O_PUL02:RD02": 606.1532675349923,
+    "pressure:RD02:I_AT": -72043.97275728524,
+    "flow:RD02:I_AT": 606.1532675349923,
+    "pressure:O_LPA:RP03": -16255.55875932605,
+    "flow:O_LPA:RP03": 140.6802614623004,
+    "pressure:RP03:I_PUL03": -17641.87574977427,
+    "flow:RP03:I_PUL03": 140.6802614623004,
+    "pressure:O_PUL03:RD03": -17641.87574977427,
+    "flow:O_PUL03:RD03": 552.059974978647,
+    "pressure:RD03:I_AT": -72043.97275728524,
+    "flow:RD03:I_AT": 552.059974978647,
+    "pressure:O_RPA:RP04": -12576.055413404674,
+    "flow:O_RPA:RP04": 127.33373837559014,
+    "pressure:RP04:I_PUL04": -13619.800606790022,
+    "flow:RP04:I_PUL04": 127.33373837559014,
+    "pressure:O_PUL04:RD04": -13619.800606790022,
+    "flow:O_PUL04:RD04": 712.7571268306099,
+    "pressure:RD04:I_AT": -72043.97275728524,
+    "flow:RD04:I_AT": 712.7571268306099,
+    "pressure:O_RPA:RP05": -12576.055413404674,
+    "flow:O_RPA:RP05": 103.06317341779447,
+    "pressure:RP05:I_PUL05": -13619.800606790022,
+    "flow:RP05:I_PUL05": 103.06317341779447,
+    "pressure:O_PUL05:RD05": -13619.800606790022,
+    "flow:O_PUL05:RD05": 576.901395499263,
+    "pressure:RD05:I_AT": -72043.97275728524,
+    "flow:RD05:I_AT": 576.901395499263,
+    "pressure:O_LPA:RP06": -16255.55875932605,
+    "flow:O_LPA:RP06": 108.78092104871229,
+    "pressure:RP06:I_PUL06": -17641.87574977427,
+    "flow:RP06:I_PUL06": 108.78092104871229,
+    "pressure:O_PUL06:RD06": -17641.87574977427,
+    "flow:O_PUL06:RD06": 426.8800180007304,
+    "pressure:RD06:I_AT": -72043.97275728524,
+    "flow:RD06:I_AT": 426.8800180007304,
+    "pressure:O_RPA:RP07": -12576.055413404674,
+    "flow:O_RPA:RP07": 68.87538277489114,
+    "pressure:RP07:I_PUL07": -13619.801080722027,
+    "flow:RP07:I_PUL07": 68.87538277489114,
+    "pressure:O_PUL07:RD07": -13619.801080722027,
+    "flow:O_PUL07:RD07": 385.5333069457956,
+    "pressure:RD07:I_AT": -72043.97275728524,
+    "flow:RD07:I_AT": 385.5333069457956,
+    "pressure:O_LPA:RP08": -16255.55875932605,
+    "flow:O_LPA:RP08": 78.06348660821527,
+    "pressure:RP08:I_PUL08": -17641.875275842267,
+    "flow:RP08:I_PUL08": 78.06348660821527,
+    "pressure:O_PUL08:RD08": -17641.875275842267,
+    "flow:O_PUL08:RD08": 306.3382248980062,
+    "pressure:RD08:I_AT": -72043.97275728524,
+    "flow:RD08:I_AT": 306.3382248980062,
+    "pressure:O_RPA:RP09": -12576.055413404674,
+    "flow:O_RPA:RP09": 83.1226174780042,
+    "pressure:RP09:I_PUL09": -13619.801080722027,
+    "flow:RP09:I_PUL09": 83.1226174780042,
+    "pressure:O_PUL09:RD09": -13619.801080722027,
+    "flow:O_PUL09:RD09": 465.2828965445721,
+    "pressure:RD09:I_AT": -72043.97275728524,
+    "flow:RD09:I_AT": 465.2828965445721,
+    "pressure:O_LPA:RP10": -16255.55875932605,
+    "flow:O_LPA:RP10": 227.95842355982643,
+    "pressure:RP10:I_PUL10": -17641.874327978257,
+    "flow:RP10:I_PUL10": 227.95842355982643,
+    "pressure:O_PUL10:RD10": -17641.874327978257,
+    "flow:O_PUL10:RD10": 894.5594262677048,
+    "pressure:RD10:I_AT": -72043.97275728524,
+    "flow:RD10:I_AT": 894.5594262677048,
+    "pressure:O_LPA:RP11": -16255.55875932605,
+    "flow:O_LPA:RP11": -125.60744936385149,
+    "pressure:RP11:I_PUL11": -6040.168614163122,
+    "flow:RP11:I_PUL11": -125.60744936385149,
+    "pressure:O_PUL11:RD11": -6040.168614163122,
+    "flow:O_PUL11:RD11": 81.15763930338638,
+    "pressure:RD11:I_AT": -72043.97275728524,
+    "flow:RD11:I_AT": 81.15763930338638,
+    "pressure:O_RPA:RP12": -12576.055413404674,
+    "flow:O_RPA:RP12": -78.01131103324366,
+    "pressure:RP12:I_PUL12": -5904.509843190908,
+    "flow:RP12:I_PUL12": -78.01131103324366,
+    "pressure:O_PUL12:RD12": -5904.509843190908,
+    "flow:O_PUL12:RD12": 77.33779465723956,
+    "pressure:RD12:I_AT": -72043.97275728524,
+    "flow:RD12:I_AT": 77.33779465723956,
+    "pressure:O_RPA:RP13": -12576.055413404674,
+    "flow:O_RPA:RP13": -81.59625064507736,
+    "pressure:RP13:I_PUL13": -5904.510791054918,
+    "flow:RP13:I_PUL13": -81.59625064507736,
+    "pressure:O_PUL13:RD13": -5904.510791054918,
+    "flow:O_PUL13:RD13": 80.89179375225797,
+    "pressure:RD13:I_AT": -72043.97275728524,
+    "flow:RD13:I_AT": 80.89179375225797,
+    "pressure:O_RPA:RP14": -12576.055413404674,
+    "flow:O_RPA:RP14": -87.81247016198535,
+    "pressure:RP14:I_PUL14": -5904.5112649869225,
+    "flow:RP14:I_PUL14": -87.81247016198535,
+    "pressure:O_PUL14:RD14": -5904.5112649869225,
+    "flow:O_PUL14:RD14": 87.05435142752904,
+    "pressure:RD14:I_AT": -72043.97275728524,
+    "flow:RD14:I_AT": 87.05435142752904,
+    "pressure:O_LPA:RP15": -16255.55875932605,
+    "flow:O_LPA:RP15": -75.82348257040294,
+    "pressure:RP15:I_PUL15": -6040.169088095126,
+    "flow:RP15:I_PUL15": -75.82348257040294,
+    "pressure:O_PUL15:RD15": -6040.169088095126,
+    "flow:O_PUL15:RD15": 48.99116350931543,
+    "pressure:RD15:I_AT": -72043.97275728524,
+    "flow:RD15:I_AT": 48.99116350931543,
+    "pressure:O_LPA:RP16": -16255.55875932605,
+    "flow:O_LPA:RP16": -118.75673182615287,
+    "pressure:RP16:I_PUL16": -6040.167666299112,
+    "flow:RP16:I_PUL16": -118.75673182615287,
+    "pressure:O_PUL16:RD16": -6040.167666299112,
+    "flow:O_PUL16:RD16": 76.73123926243974,
+    "pressure:RD16:I_AT": -72043.97275728524,
+    "flow:RD16:I_AT": 76.73123926243974,
+    "pressure:O_LPA:RP17": -16255.55875932605,
+    "flow:O_LPA:RP17": -167.10109576045795,
+    "pressure:RP17:I_PUL17": -6040.168614163122,
+    "flow:RP17:I_PUL17": -167.10109576045795,
+    "pressure:O_PUL17:RD17": -6040.168614163122,
+    "flow:O_PUL17:RD17": 107.96756501063598,
+    "pressure:RD17:I_AT": -72043.97275728524,
+    "flow:RD17:I_AT": 107.96756501063598,
+    "pressure:O_RPA:RP18": -12576.055413404674,
+    "flow:O_RPA:RP18": -65.20382830332849,
+    "pressure:RP18:I_PUL18": -5904.510317122913,
+    "flow:RP18:I_PUL18": -65.20382830332849,
+    "pressure:O_PUL18:RD18": -5904.510317122913,
+    "flow:O_PUL18:RD18": 64.64089039037724,
+    "pressure:RD18:I_AT": -72043.97275728524,
+    "flow:RD18:I_AT": 64.64089039037724,
+    "pressure:O_RPA:RP19": -12576.055413404674,
+    "flow:O_RPA:RP19": -97.32425734210182,
+    "pressure:RP19:I_PUL19": -5904.5112649869225,
+    "flow:RP19:I_PUL19": -97.32425734210182,
+    "pressure:O_PUL19:RD19": -5904.5112649869225,
+    "flow:O_PUL19:RD19": 96.4840197070771,
+    "pressure:RD19:I_AT": -72043.97275728524,
+    "flow:RD19:I_AT": 96.4840197070771,
+    "pressure:O_LPA:RP20": -16255.55875932605,
+    "flow:O_LPA:RP20": -148.743347283542,
+    "pressure:RP20:I_PUL20": -6040.168614163122,
+    "flow:RP20:I_PUL20": -148.743347283542,
+    "pressure:O_PUL20:RD20": -6040.168614163122,
+    "flow:O_PUL20:RD20": 96.10623404876506,
+    "pressure:RD20:I_AT": -72043.97275728524,
+    "flow:RD20:I_AT": 96.10623404876506,
+    "pressure:O_LPA:RP21": -16255.55875932605,
+    "flow:O_LPA:RP21": -121.76703297894775,
+    "pressure:RP21:I_PUL21": -6040.169562027131,
+    "flow:RP21:I_PUL21": -121.76703297894775,
+    "pressure:O_PUL21:RD21": -6040.169562027131,
+    "flow:O_PUL21:RD21": 78.67627092039697,
+    "pressure:RD21:I_AT": -72043.97275728524,
+    "flow:RD21:I_AT": 78.67627092039697,
+    "pressure:O_LPA:RP22": -16255.55875932605,
+    "flow:O_LPA:RP22": -88.67211072072223,
+    "pressure:RP22:I_PUL22": -6040.168140231117,
+    "flow:RP22:I_PUL22": -88.67211072072223,
+    "pressure:O_PUL22:RD22": -6040.168140231117,
+    "flow:O_PUL22:RD22": 57.29293072742614,
+    "pressure:RD22:I_AT": -72043.97275728524,
+    "flow:RD22:I_AT": 57.29293072742614,
+    "pressure:O_RPA:RP23": -12576.055413404674,
+    "flow:O_RPA:RP23": -51.70285131139707,
+    "pressure:RP23:I_PUL23": -5904.510317122913,
+    "flow:RP23:I_PUL23": -51.70285131139707,
+    "pressure:O_PUL23:RD23": -5904.510317122913,
+    "flow:O_PUL23:RD23": 51.25647422055124,
+    "pressure:RD23:I_AT": -72043.97275728524,
+    "flow:RD23:I_AT": 51.25647422055124,
+    "pressure:O_RPA:RP24": -12576.055413404674,
+    "flow:O_RPA:RP24": -193.53061122551196,
+    "pressure:RP24:I_PUL24": -5904.510791054918,
+    "flow:RP24:I_PUL24": -193.53061122551196,
+    "pressure:O_PUL24:RD24": -5904.510791054918,
+    "flow:O_PUL24:RD24": 191.85977495617124,
+    "pressure:RD24:I_AT": -72043.97275728524,
+    "flow:RD24:I_AT": 191.85977495617124,
+    "pressure:I_SVC:C_SVC": 13035.987466736287,
+    "flow:I_SVC:C_SVC": -3.848137808404317,
+    "pressure:C_SVC:O_SVC": 13035.987466736287,
+    "flow:C_SVC:O_SVC": 16.133920688332637,
+    "pressure:I_UB:C_UB": -4588.056117427186,
+    "flow:I_UB:C_UB": -47.324250029845416,
+    "pressure:C_UB:O_UB": -4588.056117427186,
+    "flow:C_UB:O_UB": -3.848137808404317,
+    "pressure:I_AORTA:C_AORTA": -66483.9588750965,
+    "flow:I_AORTA:C_AORTA": 0.0,
+    "pressure:C_AORTA:O_AORTA": -66483.9588750965,
+    "flow:C_AORTA:O_AORTA": -64.35104431545824,
+    "pressure:I_THAO:C_THAO": -64093.60318855306,
+    "flow:I_THAO:C_THAO": -17.026794374430665,
+    "pressure:C_THAO:O_THAO": -64093.60318855306,
+    "flow:C_THAO:O_THAO": -34.702350504289825,
+    "pressure:I_ABAO:C_ABAO": -35436.00689539517,
+    "flow:I_ABAO:C_ABAO": -24.487333050160487,
+    "pressure:C_ABAO:O_ABAO": -35436.00689539517,
+    "flow:C_ABAO:O_ABAO": -23.850795649593692,
+    "pressure:I_LEGA:C_LEGA": -595.9581216075094,
+    "flow:I_LEGA:C_LEGA": -22.346332073652775,
+    "pressure:C_LEGA:O_LEGA": -595.9581216075094,
+    "flow:C_LEGA:O_LEGA": -0.19798100936441188,
+    "pressure:I_LEGV:C_LEGV": 134.61280303772583,
+    "flow:I_LEGV:C_LEGV": -0.19798100936441188,
+    "pressure:C_LEGV:O_LEGV": 134.61280303772583,
+    "flow:C_LEGV:O_LEGV": -7.6898510670275755,
+    "pressure:I_ABIVC:C_ABIVC": 6748.6500419988715,
+    "flow:I_ABIVC:C_ABIVC": -7.6898510670275755,
+    "pressure:C_ABIVC:O_ABIVC": 6748.6500419988715,
+    "flow:C_ABIVC:O_ABIVC": 644.020436446624,
+    "pressure:I_IVC:C_IVC": -66989.90214317746,
+    "flow:I_IVC:C_IVC": 1451.125617890625,
+    "pressure:C_IVC:O_IVC": -66989.90214317746,
+    "flow:C_IVC:O_IVC": 354.3716995314026,
+    "pressure:I_LIVER:C_LIVER": 9318.104633138091,
+    "flow:I_LIVER:C_LIVER": -19.027569386764753,
+    "pressure:C_LIVER:O_LIVER": 9318.104633138091,
+    "flow:C_LIVER:O_LIVER": 743.2215468838876,
+    "pressure:I_KIDNEY:C_KIDNEY": 2076.5188608606877,
+    "flow:I_KIDNEY:C_KIDNEY": -5.7340975523345605,
+    "pressure:C_KIDNEY:O_KIDNEY": 2076.5188608606877,
+    "flow:C_KIDNEY:O_KIDNEY": 63.88363407161535,
+    "pressure:I_GUT:C_GUT": 2627.253442710753,
+    "flow:I_GUT:C_GUT": -1.5044635759409175,
+    "pressure:C_GUT:O_GUT": 2627.253442710753,
+    "flow:C_GUT:O_GUT": -14.546649751423502,
+    "pressure:I_CON:C_CON": 9864.42738195592,
+    "flow:I_CON:C_CON": 16.133920688332637,
+    "pressure:C_CON:O_CON": 9864.42738195592,
+    "flow:C_CON:O_CON": 170.02338008602902,
+    "pressure:I_PUL01:C_PUL01": -17641.87385404625,
+    "flow:I_PUL01:C_PUL01": 119.73140696674989,
+    "pressure:C_PUL01:O_PUL01": -17641.87385404625,
+    "flow:C_PUL01:O_PUL01": 469.85276780375784,
+    "pressure:I_PUL02:C_PUL02": -13619.799658926013,
+    "flow:I_PUL02:C_PUL02": 108.28890704139837,
+    "pressure:C_PUL02:O_PUL02": -13619.799658926013,
+    "flow:C_PUL02:O_PUL02": 606.1532675349923,
+    "pressure:I_PUL03:C_PUL03": -17641.87574977427,
+    "flow:I_PUL03:C_PUL03": 140.6802614623004,
+    "pressure:C_PUL03:O_PUL03": -17641.87574977427,
+    "flow:C_PUL03:O_PUL03": 552.059974978647,
+    "pressure:I_PUL04:C_PUL04": -13619.800606790022,
+    "flow:I_PUL04:C_PUL04": 127.33373837559014,
+    "pressure:C_PUL04:O_PUL04": -13619.800606790022,
+    "flow:C_PUL04:O_PUL04": 712.7571268306099,
+    "pressure:I_PUL05:C_PUL05": -13619.800606790022,
+    "flow:I_PUL05:C_PUL05": 103.06317341779447,
+    "pressure:C_PUL05:O_PUL05": -13619.800606790022,
+    "flow:C_PUL05:O_PUL05": 576.901395499263,
+    "pressure:I_PUL06:C_PUL06": -17641.87574977427,
+    "flow:I_PUL06:C_PUL06": 108.78092104871229,
+    "pressure:C_PUL06:O_PUL06": -17641.87574977427,
+    "flow:C_PUL06:O_PUL06": 426.8800180007304,
+    "pressure:I_PUL07:C_PUL07": -13619.801080722027,
+    "flow:I_PUL07:C_PUL07": 68.87538277489114,
+    "pressure:C_PUL07:O_PUL07": -13619.801080722027,
+    "flow:C_PUL07:O_PUL07": 385.5333069457956,
+    "pressure:I_PUL08:C_PUL08": -17641.875275842267,
+    "flow:I_PUL08:C_PUL08": 78.06348660821527,
+    "pressure:C_PUL08:O_PUL08": -17641.875275842267,
+    "flow:C_PUL08:O_PUL08": 306.3382248980062,
+    "pressure:I_PUL09:C_PUL09": -13619.801080722027,
+    "flow:I_PUL09:C_PUL09": 83.1226174780042,
+    "pressure:C_PUL09:O_PUL09": -13619.801080722027,
+    "flow:C_PUL09:O_PUL09": 465.2828965445721,
+    "pressure:I_PUL10:C_PUL10": -17641.874327978257,
+    "flow:I_PUL10:C_PUL10": 227.95842355982643,
+    "pressure:C_PUL10:O_PUL10": -17641.874327978257,
+    "flow:C_PUL10:O_PUL10": 894.5594262677048,
+    "pressure:I_PUL11:C_PUL11": -6040.168614163122,
+    "flow:I_PUL11:C_PUL11": -125.60744936385149,
+    "pressure:C_PUL11:O_PUL11": -6040.168614163122,
+    "flow:C_PUL11:O_PUL11": 81.15763930338638,
+    "pressure:I_PUL12:C_PUL12": -5904.509843190908,
+    "flow:I_PUL12:C_PUL12": -78.01131103324366,
+    "pressure:C_PUL12:O_PUL12": -5904.509843190908,
+    "flow:C_PUL12:O_PUL12": 77.33779465723956,
+    "pressure:I_PUL13:C_PUL13": -5904.510791054918,
+    "flow:I_PUL13:C_PUL13": -81.59625064507736,
+    "pressure:C_PUL13:O_PUL13": -5904.510791054918,
+    "flow:C_PUL13:O_PUL13": 80.89179375225797,
+    "pressure:I_PUL14:C_PUL14": -5904.5112649869225,
+    "flow:I_PUL14:C_PUL14": -87.81247016198535,
+    "pressure:C_PUL14:O_PUL14": -5904.5112649869225,
+    "flow:C_PUL14:O_PUL14": 87.05435142752904,
+    "pressure:I_PUL15:C_PUL15": -6040.169088095126,
+    "flow:I_PUL15:C_PUL15": -75.82348257040294,
+    "pressure:C_PUL15:O_PUL15": -6040.169088095126,
+    "flow:C_PUL15:O_PUL15": 48.99116350931543,
+    "pressure:I_PUL16:C_PUL16": -6040.167666299112,
+    "flow:I_PUL16:C_PUL16": -118.75673182615287,
+    "pressure:C_PUL16:O_PUL16": -6040.167666299112,
+    "flow:C_PUL16:O_PUL16": 76.73123926243974,
+    "pressure:I_PUL17:C_PUL17": -6040.168614163122,
+    "flow:I_PUL17:C_PUL17": -167.10109576045795,
+    "pressure:C_PUL17:O_PUL17": -6040.168614163122,
+    "flow:C_PUL17:O_PUL17": 107.96756501063598,
+    "pressure:I_PUL18:C_PUL18": -5904.510317122913,
+    "flow:I_PUL18:C_PUL18": -65.20382830332849,
+    "pressure:C_PUL18:O_PUL18": -5904.510317122913,
+    "flow:C_PUL18:O_PUL18": 64.64089039037724,
+    "pressure:I_PUL19:C_PUL19": -5904.5112649869225,
+    "flow:I_PUL19:C_PUL19": -97.32425734210182,
+    "pressure:C_PUL19:O_PUL19": -5904.5112649869225,
+    "flow:C_PUL19:O_PUL19": 96.4840197070771,
+    "pressure:I_PUL20:C_PUL20": -6040.168614163122,
+    "flow:I_PUL20:C_PUL20": -148.743347283542,
+    "pressure:C_PUL20:O_PUL20": -6040.168614163122,
+    "flow:C_PUL20:O_PUL20": 96.10623404876506,
+    "pressure:I_PUL21:C_PUL21": -6040.169562027131,
+    "flow:I_PUL21:C_PUL21": -121.76703297894775,
+    "pressure:C_PUL21:O_PUL21": -6040.169562027131,
+    "flow:C_PUL21:O_PUL21": 78.67627092039697,
+    "pressure:I_PUL22:C_PUL22": -6040.168140231117,
+    "flow:I_PUL22:C_PUL22": -88.67211072072223,
+    "pressure:C_PUL22:O_PUL22": -6040.168140231117,
+    "flow:C_PUL22:O_PUL22": 57.29293072742614,
+    "pressure:I_PUL23:C_PUL23": -5904.510317122913,
+    "flow:I_PUL23:C_PUL23": -51.70285131139707,
+    "pressure:C_PUL23:O_PUL23": -5904.510317122913,
+    "flow:C_PUL23:O_PUL23": 51.25647422055124,
+    "pressure:I_PUL24:C_PUL24": -5904.510791054918,
+    "flow:I_PUL24:C_PUL24": -193.53061122551196,
+    "pressure:C_PUL24:O_PUL24": -5904.510791054918,
+    "flow:C_PUL24:O_PUL24": 191.85977495617124,
+    "pressure:O_IVC:PORT_IVC": -66989.90214317746,
+    "flow:O_IVC:PORT_IVC": 354.3716995314026,
+    "pressure:PORT_IVC:BC_IVC": -66989.90214317746,
+    "flow:PORT_IVC:BC_IVC": 354.3716995314026,
+    "pressure:O_CON:PORT_CON": 9864.42738195592,
+    "flow:O_CON:PORT_CON": 170.02338008602902,
+    "pressure:PORT_CON:BC_CON": 9864.42738195592,
+    "flow:PORT_CON:BC_CON": 170.02338008602902,
+    "pressure:BC_LPA:PORT_LPA": -16255.55875932605,
+    "flow:BC_LPA:PORT_LPA": -171.25676716319276,
+    "pressure:PORT_LPA:O_LPA": -16255.55875932605,
+    "flow:PORT_LPA:O_LPA": -171.25676716319276,
+    "pressure:BC_RPA:PORT_RPA": -12576.055413404674,
+    "flow:BC_RPA:PORT_RPA": -164.49789720913694,
+    "pressure:PORT_RPA:O_RPA": -12576.055413404674,
+    "flow:PORT_RPA:O_RPA": -164.49789720913694,
+    "pressure:I_AT:AT": -72043.97275728524,
+    "flow:I_AT:AT": 6592.766547441897,
+    "pressure:AT:AV": -72043.97275728524,
+    "flow:AT:AV": 0.0,
+    "pressure:AV:VT": 114087.77473320697,
+    "flow:AV:VT": 0.0,
+    "pressure:VT:AO": 114087.77473320697,
+    "flow:VT:AO": 0.0,
+    "pressure:AO:I_AORTA": -66483.9588750965,
+    "flow:AO:I_AORTA": 0.0,
+    "Vc:AT": 30.241543491627,
+    "Vc:VT": 0.0
+  },
+  "external_solver_coupling_blocks": [
+    {
+      "name": "BC_IVC",
+      "type": "FLOW",
+      "location": "outlet",
+      "periodic": false,
+      "connected_block": "PORT_IVC",
+      "values": {
+        "t": [0.0, 0.000455996352029184],
+        "Q": [0.0, 0.0]
+      }
+    },
+    {
+      "name": "BC_CON",
+      "type": "FLOW",
+      "location": "outlet",
+      "periodic": false,
+      "connected_block": "PORT_CON",
+      "values": {
+        "t": [0.0, 0.000455996352029184],
+        "Q": [0.0, 0.0]
+      }
+    },
+    {
+      "name": "BC_LPA",
+      "type": "FLOW",
+      "location": "inlet",
+      "periodic": false,
+      "connected_block": "PORT_LPA",
+      "values": {
+        "t": [0.0, 0.000455996352029184],
+        "Q": [0.0, 0.0]
+      }
+    },
+    {
+      "name": "BC_RPA",
+      "type": "FLOW",
+      "location": "inlet",
+      "periodic": false,
+      "connected_block": "PORT_RPA",
+      "values": {
+        "t": [0.0, 0.000455996352029184],
+        "Q": [0.0, 0.0]
+      }
+    }
+  ]
+}

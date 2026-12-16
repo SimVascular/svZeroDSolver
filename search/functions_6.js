@@ -37,5 +37,6 @@ var searchData=
   ['get_5fstep_5ftimes_34',['get_step_times',['../class_solver.html#a1901d60649981a2fd832b00170bcfa36',1,'Solver']]],
   ['get_5ftime_5fstep_5fsize_35',['get_time_step_size',['../class_model.html#a4d1e614908f0d715d3d7944eb37d1ed5',1,'Model']]],
   ['get_5ftimes_36',['get_times',['../class_solver.html#ac12a4bb26d17f412029796323eaf8070',1,'Solver']]],
-  ['get_5fvariable_5findex_37',['get_variable_index',['../class_d_o_f_handler.html#ab996789b9211f7253ecc1e5600e2f730',1,'DOFHandler']]]
+  ['get_5fvariable_5findex_37',['get_variable_index',['../class_d_o_f_handler.html#ab996789b9211f7253ecc1e5600e2f730',1,'DOFHandler']]],
+  ['get_5fvessel_5fname_38',['get_vessel_name',['../_simulation_parameters_8h.html#aec4a8ba607c3986220813cb10e5e16a5',1,'SimulationParameters.h']]]
 ];

@@ -39,11 +39,12 @@ var searchData=
   ['get_5ftime_5fstep_5fsize_36',['get_time_step_size',['../class_model.html#a4d1e614908f0d715d3d7944eb37d1ed5',1,'Model']]],
   ['get_5ftimes_37',['get_times',['../class_solver.html#ac12a4bb26d17f412029796323eaf8070',1,'Solver']]],
   ['get_5fvariable_5findex_38',['get_variable_index',['../class_d_o_f_handler.html#ab996789b9211f7253ecc1e5600e2f730',1,'DOFHandler']]],
-  ['global_5feqn_5fids_39',['global_eqn_ids',['../class_block.html#a7851447ef34b1f916a056b572713e9db',1,'Block']]],
-  ['global_5fparam_5fids_40',['global_param_ids',['../class_block.html#a1340395052b260178d7dcca13bc9fc62',1,'Block']]],
-  ['global_5fvar_5fids_41',['global_var_ids',['../class_block.html#ab64718f69f658fd3f66eb959f9349b9e',1,'Block']]],
-  ['guess_20or_20bounds_42',['Bad Initial Guess or Bounds',['../tuner_troubleshooting.html#autotoc_md41',1,'']]],
-  ['gui_20guide_43',['GUI Guide',['../_g_u_i.html',1,'']]],
-  ['guide_44',['Guide',['../developer_guide.html',1,'Developer Guide'],['../index.html#autotoc_md11',1,'Developer Guide'],['../_g_u_i.html',1,'GUI Guide'],['../tuner.html',1,'svZeroDTuner Guide'],['../visualization.html',1,'Visualization Guide']]],
-  ['guide_45',['User guide',['../_g_u_i.html#autotoc_md10',1,'']]]
+  ['get_5fvessel_5fname_39',['get_vessel_name',['../_simulation_parameters_8h.html#aec4a8ba607c3986220813cb10e5e16a5',1,'SimulationParameters.h']]],
+  ['global_5feqn_5fids_40',['global_eqn_ids',['../class_block.html#a7851447ef34b1f916a056b572713e9db',1,'Block']]],
+  ['global_5fparam_5fids_41',['global_param_ids',['../class_block.html#a1340395052b260178d7dcca13bc9fc62',1,'Block']]],
+  ['global_5fvar_5fids_42',['global_var_ids',['../class_block.html#ab64718f69f658fd3f66eb959f9349b9e',1,'Block']]],
+  ['guess_20or_20bounds_43',['Bad Initial Guess or Bounds',['../tuner_troubleshooting.html#autotoc_md41',1,'']]],
+  ['gui_20guide_44',['GUI Guide',['../_g_u_i.html',1,'']]],
+  ['guide_45',['Guide',['../developer_guide.html',1,'Developer Guide'],['../index.html#autotoc_md11',1,'Developer Guide'],['../_g_u_i.html',1,'GUI Guide'],['../tuner.html',1,'svZeroDTuner Guide'],['../visualization.html',1,'Visualization Guide']]],
+  ['guide_46',['User guide',['../_g_u_i.html#autotoc_md10',1,'']]]
 ];

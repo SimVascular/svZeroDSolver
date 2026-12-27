@@ -1,4 +1,13 @@
+# SPDX-FileCopyrightText: Copyright (c) Stanford University, The Regents of the University of California, and others.
+# SPDX-License-Identifier: BSD-3-Clause
+
+import json
+from pathlib import Path
+
 import numpy as np
+import pytest
+
+import svzerod
 
 from .utils import run_test_case_by_name, RTOL_FLOW, RTOL_PRES
 
@@ -121,3 +130,30 @@ def test_pulsatile_flow_r_rcr_mean_derivative_variable():
             rt = np.mean(np.gradient(res_time[f + "_" + k], dt))
             rm = res_mean["ydot"][res_mean["name"] == f + ":" + v]
             assert np.isclose(rt, rm, atol=ATOL_MEAN[f[0]])
+
+
+@pytest.mark.parametrize(
+    "cycles, interval, extended", [(2, 1, True), (20, 7, True), (40, 7, False)]
+)
+def test_last_cycle_output_with_cycle_error(cycles, interval, extended):
+    """Sample the last simulated cycle, including its starting boundary."""
+    case = Path(__file__).parent / "cases" / "pulsatileFlow_R_coronary_cycle_error.json"
+    config = json.loads(case.read_text())
+    params = config["simulation_parameters"]
+    params.update(
+        number_of_cardiac_cycles=cycles, output_all_cycles=True, output_interval=1
+    )
+    points = params["number_of_time_pts_per_cardiac_cycle"]
+    full = svzerod.simulate(config)
+
+    # This case has one vessel and shares a sample at each cycle boundary.
+    requested = cycles * (points - 1) + 1
+    assert len(full) >= requested
+    assert (len(full) > requested) == extended
+
+    params.update(output_all_cycles=False, output_interval=interval)
+    last = svzerod.simulate(config)
+    fields = ["pressure_in", "pressure_out", "flow_in", "flow_out"]
+    # Last-only times start at zero, while values come from the end of the run.
+    np.testing.assert_allclose(last["time"], full["time"].iloc[:points:interval])
+    np.testing.assert_allclose(last[fields], full[fields].iloc[-points::interval])

@@ -174,6 +174,16 @@ void Solver::run_integration() {
             states_last_two_cycles.begin() + simparams.sim_pts_per_cycle - 1,
             states_last_two_cycles.end());
 
+        if (!simparams.output_all_cycles) {
+          // The next cycle starts at the current state, which may fall
+          // between saved samples when output_interval is greater than one.
+          times.clear();
+          states.clear();
+          times.push_back(0.0);
+          states.push_back(state);
+          interval_counter = 0;
+        }
+
         last_two_cycles_time_pt_counter = simparams.sim_pts_per_cycle;
         for (size_t i = 1; i < simparams.sim_pts_per_cycle; i++) {
           state = integrator.step(state, time);
@@ -183,12 +193,9 @@ void Solver::run_integration() {
           interval_counter += 1;
           time = simparams.sim_time_step_size * double(i);
 
-          if ((interval_counter == simparams.output_interval) ||
-              (!simparams.output_all_cycles && (i == start_last_cycle))) {
-            if (simparams.output_all_cycles || (i >= start_last_cycle)) {
-              times.push_back(time);
-              states.push_back(std::move(state));
-            }
+          if (interval_counter == simparams.output_interval) {
+            times.push_back(time);
+            states.push_back(state);
             interval_counter = 0;
           }
         }

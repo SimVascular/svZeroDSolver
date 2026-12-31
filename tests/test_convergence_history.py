@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: Copyright (c) Stanford University, The Regents of the University of California, and others.
+# SPDX-License-Identifier: BSD-3-Clause
+
 """Tests for the Newton convergence history reported for every time step."""
 
 import json
@@ -92,6 +95,30 @@ def test_history_without_steady_initial():
         "number_of_time_pts_per_cardiac_cycle"
     ]
     assert len(phases) == (num_per_cycle - 1) * num_cycles
+
+
+@pytest.mark.parametrize("interval", [1, 7])
+def test_extra_cycles_keep_continuous_time(interval):
+    """Extended and fixed runs should use the same step and output times."""
+    # Coronary example reported by mettavector in SimVascular/svZeroDSolver#276.
+    case = "pulsatileFlow_R_coronary_cycle_error"
+    extended, config = run_case(case, output_all_cycles=True, output_interval=interval)
+    params = config["simulation_parameters"]
+    steps_per_cycle = params["number_of_time_pts_per_cardiac_cycle"] - 1
+    # This case has no steady initialization, so every step is transient.
+    cycles, remainder = divmod(len(extended.get_step_times()), steps_per_cycle)
+    assert remainder == 0
+    assert cycles > params["number_of_cardiac_cycles"]
+
+    fixed, _ = run_case(
+        case,
+        number_of_cardiac_cycles=cycles,
+        use_cycle_to_cycle_error=False,
+        output_all_cycles=True,
+        output_interval=interval,
+    )
+    assert extended.get_step_times() == fixed.get_step_times()
+    assert extended.get_times() == fixed.get_times()
 
 
 def test_history_as_dataframe():

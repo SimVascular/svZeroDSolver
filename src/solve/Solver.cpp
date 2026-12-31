@@ -167,6 +167,8 @@ void Solver::run_integration() {
       double converged = check_vessel_cap_convergence(states_last_two_cycles,
                                                       vessel_caps_dof_indices);
       int extra_num_cycles = 0;
+      // Continue on the same time grid as a fixed-length run.
+      size_t step_index = simparams.sim_num_time_steps - 1;
 
       while (!converged) {
         std::rotate(
@@ -181,7 +183,8 @@ void Solver::run_integration() {
           states_last_two_cycles[last_two_cycles_time_pt_counter] = state;
           last_two_cycles_time_pt_counter += 1;
           interval_counter += 1;
-          time = simparams.sim_time_step_size * double(i);
+          ++step_index;
+          time = simparams.sim_time_step_size * double(step_index);
 
           if ((interval_counter == simparams.output_interval) ||
               (!simparams.output_all_cycles && (i == start_last_cycle))) {
